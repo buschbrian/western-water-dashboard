@@ -198,6 +198,72 @@
         ],
         "source": "Source: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard)."
       }
+    },
+    {
+      "week": "2026-11-30",
+      "published": "2026-12-01T05:37:35.656Z",
+      "through": "2026-11-30",
+      "scope": "Storage covers 421 reservoirs, Lake Powell included, Lake Mead included.",
+      "notes": [
+        "These are changes over the last seven days.",
+        "Readings are from Nov 1, 2026 to Nov 30, 2026.",
+        "23 reservoirs have late readings.",
+        "Reservoir data file: Dec 1, 2026. Latest reservoir reading: Nov 30, 2026.",
+        "Snow measurements to Nov 30, 2026.",
+        "Drought map for Nov 24, 2026."
+      ],
+      "sourceDates": {
+        "storage": "2026-12-01T01:38:47+00:00",
+        "snow": "2026-11-30",
+        "drought": "2026-11-24"
+      },
+      "sections": [
+        {
+          "heading": "Reservoir storage — 421 reservoirs",
+          "lines": [
+            "The measured reservoirs gained 37,352 acre-feet between them.",
+            "Their seasonal storage moved from 45.1% full to 45.1%, no change.",
+            "121 fell, 173 rose and 17 did not move.",
+            "This covers the 311 reservoirs that report every day. The other 110 report once a month and cannot show a weekly change."
+          ]
+        },
+        {
+          "heading": "The week's movers, same reservoirs",
+          "lines": [
+            "Largest fall by volume: Franklin D. Roosevelt Lake fell 172,200 acre-feet, which is 1.8% of its own full level.",
+            "Largest rise by volume: San Luis Reservoir rose 59,964 acre-feet, which is 2.9% of its own full level.",
+            "Largest move for its own size: Lake McSwain rose 1,730 acre-feet, which is 17.8% of its own full level. That is 24.4% of what it held a week earlier."
+          ]
+        },
+        {
+          "heading": "Mountain snow, whole region — 525 reporting sites",
+          "lines": [
+            "Snow lost ground against normal: 129.2% of normal on Nov 22, 2026, 84.8% on Nov 29, 2026.",
+            "Measured across 525 sites with a fair value that day."
+          ]
+        },
+        {
+          "heading": "Drought, whole region — 75 drainage areas",
+          "lines": [
+            "The drought map for the week of Nov 24, 2026 was published on Nov 25, 2026.",
+            "The most severe class with land in it is exceptional drought (D4). 32 of 75 drainage areas have land in severe drought or worse.",
+            "9 areas lost some since Nov 17, 2026.",
+            "The largest change is Great Salt Lake, down 42.5 points of its land at that class."
+          ]
+        }
+      ],
+      "caption": "Week ending Nov 30, 2026\n\nStorage covers 421 reservoirs, Lake Powell included, Lake Mead included.\n\nThese are changes over the last seven days.\n\nReadings are from Nov 1, 2026 to Nov 30, 2026.\n\n23 reservoirs have late readings.\n\nReservoir data file: Dec 1, 2026. Latest reservoir reading: Nov 30, 2026.\n\nSnow measurements to Nov 30, 2026.\n\nDrought map for Nov 24, 2026.\n\nReservoir storage — 421 reservoirs\n\nThe measured reservoirs gained 37,352 acre-feet between them.\n\nTheir seasonal storage moved from 45.1% full to 45.1%, no change.\n\n121 fell, 173 rose and 17 did not move.\n\nThis covers the 311 reservoirs that report every day. The other 110 report once a month and cannot show a weekly change.\n\nThe week's movers, same reservoirs\n\nLargest fall by volume: Franklin D. Roosevelt Lake fell 172,200 acre-feet, which is 1.8% of its own full level.\n\nLargest rise by volume: San Luis Reservoir rose 59,964 acre-feet, which is 2.9% of its own full level.\n\nLargest move for its own size: Lake McSwain rose 1,730 acre-feet, which is 17.8% of its own full level. That is 24.4% of what it held a week earlier.\n\nMountain snow, whole region — 525 reporting sites\n\nSnow lost ground against normal: 129.2% of normal on Nov 22, 2026, 84.8% on Nov 29, 2026.\n\nMeasured across 525 sites with a fair value that day.\n\nDrought, whole region — 75 drainage areas\n\nThe drought map for the week of Nov 24, 2026 was published on Nov 25, 2026.\n\nThe most severe class with land in it is exceptional drought (D4). 32 of 75 drainage areas have land in severe drought or worse.\n\n9 areas lost some since Nov 17, 2026.\n\nThe largest change is Great Salt Lake, down 42.5 points of its land at that class.\n\nSource: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard).\n\nThis is a saved weekly summary. The live dashboard can show newer readings.",
+      "frame": {
+        "name": "Week ending Nov 30, 2026",
+        "figure": "+37,352 acre-feet",
+        "stored": "Net change over seven days",
+        "lines": [
+          "311 of 421 reservoirs reported a weekly change.",
+          "Snow: 84.8% of normal on Nov 29, 2026.",
+          "Drought map: Nov 24, 2026. All figures describe the whole region."
+        ],
+        "source": "Source: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard)."
+      }
     }
   ]
 }
