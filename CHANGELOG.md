@@ -417,6 +417,15 @@ carry their own `schema_version`, and the seasonal estimator carries its own
   and now says 87.2%. Each corrected week quotes its first figures, and the
   feeds mark it as updated.
 
+- **"What is above it" counts only the reservoirs published today** (ADR-127).
+  The sentence counted every reservoir in the committed upstream trace as
+  published, so a reservoir withdrawn since the trace was taken was counted
+  twice: once in "published" and again in "N more are above it but not
+  published today". Lake Powell's page said 67 published over 65 rows. The
+  sentence, the map's "Upstream of it" row and the rows now take one count,
+  and a reservoir with no published reservoir above it still says how many
+  are not published today.
+
 - **Two false record lows are excluded** (ADR-116): Barrett's July 2024
   month-end of 1,607 acre-feet, between 32,598 and 29,306, and Box Canyon's
   60 acre-feet on 16 June 2020, between 41,880 and 43,220. Each names its

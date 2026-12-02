@@ -6518,7 +6518,8 @@ for (const failure of [
           rows: document.querySelectorAll("#reservoir-main .upstream-row").length,
           rowsWithBars: document.querySelectorAll("#reservoir-main .upstream-row .upstream-bar").length,
           chips: document.querySelectorAll("#reservoir-main .upstream-links a").length,
-          total: /Together they hold [\d,]+ acre-feet/.test(document.body.innerText)
+          total: /Together they hold [\d,]+ acre-feet/.test(document.body.innerText),
+          counted: Number(/(\d+) published reservoirs? and/.exec(document.body.innerText)?.[1] ?? NaN)
         }));
         console.log(`  upstream (${viewport.name}):`, JSON.stringify(upstream));
         if (upstream.traced) {
@@ -6526,6 +6527,10 @@ for (const failure of [
             && upstream.chips === 0 && upstream.total,
             `Reservoir page (${viewport.name}): Lake Powell's upstream set is not grouped `
             + `as stored water (${JSON.stringify(upstream)})`);
+          /* The sentence counts what is published today, the rows below it. */
+          check(upstream.counted === upstream.rows,
+            `Reservoir page (${viewport.name}): Lake Powell's upstream sentence counts `
+            + `${upstream.counted} published reservoirs over ${upstream.rows} rows`);
         }
       }
       if (label === "found") {

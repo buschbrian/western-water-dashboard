@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { validateReservoirPayload } from "./data/validate";
 import type { Reservoir } from "./types";
-import { upstreamSummary } from "./upstream-model";
+import { publishedUpstream, upstreamSummary } from "./upstream-model";
 
 /* Built from a real published record so the fixture keeps the payload's
  * shape; every number the tests read is set here, not taken from today. */
@@ -40,5 +40,15 @@ describe("what is above a reservoir", () => {
     const summary = upstreamSummary(["a", "gone"], roster, (r) => r.name);
     expect(summary.rows).toHaveLength(1);
     expect(summary.notPublished).toBe(1);
+  });
+
+  it("counts as published only what the rows show, so the two agree", () => {
+    const stations = ["a", "gone", "c", "withdrawn"];
+    const summary = upstreamSummary(stations, roster, (r) => r.name);
+    const published = publishedUpstream(stations, roster);
+    expect(published.map((r) => r.source_station_id)).toEqual(["a", "c"]);
+    expect(published).toHaveLength(summary.rows.length);
+    expect(summary.groups.reduce((sum, group) => sum + group.rows.length, 0)).toBe(published.length);
+    expect(published.length + summary.notPublished).toBe(stations.length);
   });
 });

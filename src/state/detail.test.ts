@@ -5,7 +5,7 @@ import { headlinePercent } from "../viz/symbols";
 import {
   CAPACITY_BASIS_KEYS, capacityBasisName, capacityBasisShortName, changeLabel, describeReservoir,
   describeSinceLow, lateMessage, monthlyDetail, operatingCharacterSentence, percentFullBasis,
-  providerName, rankPosition, rankWithYears
+  providerName, rankPosition, rankWithYears, upstreamRows
 } from "./detail";
 import { createSelectionStore, findReservoir, normalizeSelectionValue } from "./selection";
 import { loadLegacyApi } from "../data/legacy-harness";
@@ -667,5 +667,18 @@ describe("how a reservoir is run (ADR-114)", () => {
         source_url: "https://example.gov/ruling" } }, "#000");
     expect(pool.percent).toBe(plain.percent);
     expect(pool.rows.filter((row) => row.label !== "How it is run")).toEqual(plain.rows);
+  });
+});
+
+describe("what the panel says is upstream", () => {
+  it("counts the reservoirs published today, not every station the trace names", () => {
+    const [first, second] = reservoirs;
+    const trace = {
+      name: "Example", screen: null, upstream_snow_sites: ["s1"],
+      upstream_reservoirs: [first!.source_station_id!, second!.source_station_id!, "withdrawn:XX:NONE"]
+    };
+    expect(upstreamRows(trace, reservoirs)).toEqual([
+      { label: "Upstream of it", value: "2 published reservoirs, 1 snow-measuring site" }
+    ]);
   });
 });

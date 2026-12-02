@@ -22,6 +22,7 @@ import type {
 import {
   activeBaseline, baselineRowLabel, describeBaseline, FALLBACK_CHOICES
 } from "./baseline";
+import { publishedUpstream } from "../upstream-model";
 import { storageColor } from "../viz/classes";
 import { formatAcreFeet, formatDate, formatPercent } from "../viz/format";
 import { headlineBasis, headlinePercent } from "../viz/symbols";
@@ -347,11 +348,13 @@ const SCHEDULE_NAMES: Record<string, string> = {
  * entirely (ADR-077). A screen means no set could be produced, which is
  * stated rather than shown as an empty count.
  */
-export function upstreamRows(trace: UpstreamTrace): DetailRow[] {
+export function upstreamRows(trace: UpstreamTrace, roster: readonly Reservoir[]): DetailRow[] {
   if (trace.screen != null) {
     return [{ label: "Upstream of it", value: "Not traced." }];
   }
-  const reservoirs = trace.upstream_reservoirs.length;
+  /* Published today, the count the reservoir page gives: the trace can
+   * name a reservoir withdrawn since it was taken (ADR-127). */
+  const reservoirs = publishedUpstream(trace.upstream_reservoirs, roster).length;
   const sites = trace.upstream_snow_sites.length;
   return [{
     label: "Upstream of it",
@@ -445,7 +448,7 @@ export function describeReservoir(
   baseline: BaselineId = "recent",
   choices: readonly BaselineChoice[] = FALLBACK_CHOICES,
   minimumYears = 0,
-  upstream?: UpstreamTrace,
+  upstream?: { trace: UpstreamTrace; roster: readonly Reservoir[] },
   locationRows: readonly DetailRow[] = []
 ): DetailView {
   const active = activeBaseline(reservoir, baseline, minimumYears);
@@ -518,7 +521,7 @@ export function describeReservoir(
       },
       { label: "Measured by", value: providerName(reservoir) },
       ...locationRows,
-      ...(upstream ? upstreamRows(upstream) : [])
+      ...(upstream ? upstreamRows(upstream.trace, upstream.roster) : [])
     ],
     late: lateMessage(reservoir),
     color,
