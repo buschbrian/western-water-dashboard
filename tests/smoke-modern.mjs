@@ -970,6 +970,10 @@ if (process.argv.includes("--embeds")) {
         .map((button) => button.textContent?.trim()),
       subjectColumns: new Set([...dialog.querySelectorAll(".splash-subjects label")]
         .map((label) => Math.round(label.getBoundingClientRect().left))).size,
+      subjects: [...dialog.querySelectorAll(".splash-subjects label")].map((label) => ({
+        name: label.textContent?.trim() ?? "",
+        width: label.getBoundingClientRect().width
+      })),
       shortestPlaceButton: Math.min(...[...dialog.querySelectorAll(".splash-place")]
         .map((button) => button.getBoundingClientRect().height))
     };
@@ -989,7 +993,15 @@ if (process.argv.includes("--embeds")) {
     `${label}: the region buttons repeat their group or lose a roster name `
       + `(${opened.regionButtons.join(", ")})`);
   check(opened.subjectColumns === 2,
-    `${label}: the four subject choices do not form two aligned columns`);
+    `${label}: the subject choices do not share two column edges`);
+  const drought = opened.subjects.at(-1);
+  const firstSubject = opened.subjects[0];
+  check(opened.subjects.length === 5
+      && drought?.name === "Drought"
+      && firstSubject
+      && drought.width > firstSubject.width * 1.5,
+    `${label}: Drought does not take its own row `
+      + `(${opened.subjects.map((subject) => `${subject.name} ${Math.round(subject.width)}px`).join(", ")})`);
   check(opened.shortestPlaceButton >= 44,
     `${label}: a place button is only ${opened.shortestPlaceButton}px high`);
 
