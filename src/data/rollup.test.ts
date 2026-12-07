@@ -23,6 +23,14 @@ const legacy = loadLegacyApi();
  * covers -- and the parity below is exact again. */
 const seasonalRows = payload.reservoirs.filter(isSeasonalStorage);
 const legacyAll = legacy.statewideSummary(seasonalRows);
+/* Class counts and the under-half count include every reservoir in the area
+ * (ADR-156). The volume tests stay on the seasonal rows above, because those
+ * figures do. The frozen oracle has no operating character, so this comparison
+ * hands it the whole roster. Comparing those counts to the seasonal summary
+ * fails on a morning when steady pools and flood basins outnumber the
+ * reservoirs sitting on a class break, and a red build then freezes the
+ * published numbers. */
+const legacyRoster = legacy.statewideSummary(payload.reservoirs);
 /* Every dominant-reservoir control open.
  *
  * `shared/reservoir-viz.js` is frozen and predates Lake Mead's admission
@@ -117,10 +125,10 @@ describe("statewide rollup parity with shared/reservoir-viz.js", () => {
     expect(ported.classes.map((entry) => entry.color))
       .toEqual(legacyAll.classes.map((entry) => entry.color));
     for (const [index, entry] of ported.classes.entries()) {
-      expect(Math.abs(entry.count - (legacyAll.classes[index]?.count ?? -1)))
+      expect(Math.abs(entry.count - (legacyRoster.classes[index]?.count ?? -1)))
         .toBeLessThanOrEqual(drift);
     }
-    expect(Math.abs(ported.belowHalf - legacyAll.below_half)).toBeLessThanOrEqual(drift);
+    expect(Math.abs(ported.belowHalf - legacyRoster.below_half)).toBeLessThanOrEqual(drift);
   });
 
   /* This was once the one aggregate deliberately *not* a parity port: the
