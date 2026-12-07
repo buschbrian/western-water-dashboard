@@ -1436,9 +1436,10 @@ arcgis-scale-bar {
 }
 .splash-intro { margin: 0 0 1rem; text-align: center; color: var(--app-muted); }
 
-/* Four subjects stay in a balanced two-by-two grid at every tested width.
- * An auto-fit row made the wide dialog three-and-one, so its last choice
- * looked detached from the other three. */
+/* Five subjects. The first four stay a two-by-two at every tested width.
+ * Drought is the fifth, and a half-width cell beside an empty one reads as
+ * a leftover, so it takes the whole row. An auto-fit row made the wide
+ * dialog three-and-one, which is why the columns stay fixed at two. */
 .splash-subjects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1447,6 +1448,9 @@ arcgis-scale-bar {
   padding: 0;
   margin: 0 0 .75rem;
   min-width: 0;
+}
+.splash-subjects label:last-child {
+  grid-column: 1 / -1;
 }
 .splash-subjects legend + label { margin-top: 0; }
 .splash-subjects legend {
@@ -1465,8 +1469,7 @@ arcgis-scale-bar {
   border-radius: .5rem;
   background: var(--app-surface);
   cursor: pointer;
-  /* Keeps a label and its radio on one line, so "Drought" never wraps to a
-   * row of its own while the two beside it sit half empty. */
+  /* A label and its radio stay on one line inside the cell. */
   white-space: nowrap;
 }
 .splash-subjects label:hover {
