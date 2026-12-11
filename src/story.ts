@@ -265,20 +265,15 @@ async function showPrecipitation(view: "precip" | "strip", place: StoryPlace): P
 
 /* ---- What is above a reservoir ------------------------------------------- */
 
-function upstreamPlan(lead: HTMLElement[], section: HTMLElement, more: HTMLElement): FitPlan {
-  const items = (): HTMLElement[] => [...section.querySelectorAll<HTMLElement>(".upstream-list > li")];
+function upstreamPlan(section: HTMLElement, more: HTMLElement): FitPlan {
+  const links = [...section.querySelectorAll<HTMLElement>(":scope > .reservoir-links")];
+  /* Keep the largest store on screen and keep the notes if the rows can give enough room. */
+  const rows = [...section.querySelectorAll<HTMLElement>(".upstream-list > li")].slice(1).reverse();
+  const notes = [...section.querySelectorAll<HTMLElement>(".upstream-storage-notes")];
   return {
-    drops: () => {
-      const list = items();
-      /* The last row first, and never the first row: the largest store of
-       * water above the reservoir stays on screen. */
-      return [
-        ...lead.map((element) => ({ elements: [element] })),
-        ...list.slice(1).reverse().map((element) => ({ elements: [element] }))
-      ];
-    },
+    drops: () => [...links, ...rows, ...notes].map((element) => ({ elements: [element] })),
     dropped: (count) => {
-      const hidden = Math.max(0, count - lead.length);
+      const hidden = Math.min(rows.length, Math.max(0, count - links.length));
       const grouped = section.querySelector(".upstream-group-name") !== null;
       more.textContent = hidden === 0 ? "" : `${hidden} more ${grouped
         ? `drainage area${hidden === 1 ? " is" : "s are"}`
@@ -356,8 +351,7 @@ async function showUpstream(requested: string): Promise<void> {
   more.hidden = true;
   section.replaceChildren(...built, more);
   section.setAttribute("aria-busy", "false");
-  const lead = [...section.querySelectorAll<HTMLElement>(":scope > .reservoir-links")];
-  plan = upstreamPlan(lead, section, more);
+  plan = upstreamPlan(section, more);
   finish("ready", {
     reservoir: "found",
     upstreamItems: section.querySelectorAll(".upstream-list > li").length
