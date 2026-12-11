@@ -163,12 +163,16 @@ export function upstreamStorage(
     : total.seasonalCount === 0 ? "They hold no seasonal storage."
       : `Their seasonal storage is ${formatAcreFeet(total.storageAf)} acre-feet` +
         (total.percentFull === null ? "." : `, ${Math.round(total.percentFull)}% of what it can hold.`);
-  const out: HTMLElement[] = [note(
-    lead + (split === null ? "" : ` ${split.slice(1).join(" ")}`) +
+  const totalNote = note(lead);
+  const notes = document.createElement("span");
+  notes.className = "upstream-storage-notes";
+  notes.textContent = (split === null ? "" : ` ${split.slice(1).join(" ")}`) +
     " Their readings are not all from the same day." +
     (summary.notPublished > 0
       ? ` ${summary.notPublished} more ${summary.notPublished === 1 ? "is" : "are"} above it but not published today.`
-      : ""), "reservoir-note")];
+      : "");
+  totalNote.append(notes);
+  const out: HTMLElement[] = [totalNote];
   const list = (rows: readonly UpstreamRow[]): HTMLUListElement => {
     const ul = document.createElement("ul");
     ul.className = "upstream-list";

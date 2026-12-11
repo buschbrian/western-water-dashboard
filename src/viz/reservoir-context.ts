@@ -3,6 +3,8 @@ import { formatDate } from "./format";
 import { renderResponsiveChart } from "./responsive";
 
 const SVG = "http://www.w3.org/2000/svg";
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const MIN_AXIS_LABEL_GAP = 15;
 function node<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number>, text?: string): SVGElementTagNameMap[K] {
   const element = document.createElementNS(SVG, tag);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
@@ -54,10 +56,14 @@ export function renderReservoirContext(host: HTMLElement, context: ReservoirCont
       const y = (value: number): number => bottom - (value - low) / (high - low) * (bottom - top);
       const svg = node("svg", { viewBox: `0 0 ${width} ${height}`, role: "img",
         "aria-label": `${row.label}, ${row.unit}, from ${formatDate(context.dates[0]!)} to ${formatDate(context.dates[29]!)}. Daily values are in the list below.` });
+      const minLabel = compact.format(min);
       for (const value of new Set([min, max])) {
-        svg.append(node("line", { class: "elevation-grid", x1: left, x2: right, y1: y(value), y2: y(value) }),
-          node("text", { class: "elevation-axis", x: left - 5, y: y(value) + 4, "text-anchor": "end" },
-            new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value)));
+        const tickY = y(value);
+        const label = compact.format(value);
+        svg.append(node("line", { class: "elevation-grid", x1: left, x2: right, y1: tickY, y2: tickY }));
+        if (value === min || (label !== minLabel && y(min) - tickY >= MIN_AXIS_LABEL_GAP)) {
+          svg.append(node("text", { class: "elevation-axis", x: left - 5, y: tickY + 4, "text-anchor": "end" }, label));
+        }
       }
       let points: string[] = [];
       const flush = (): void => {
