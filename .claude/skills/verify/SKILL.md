@@ -21,23 +21,15 @@ which checks a change requires.
 Run the smallest target that can fail on your change. Do not assemble the
 underlying commands by hand; the targets are what CI runs.
 
-## Before the browser target
+## Browser checks
 
-```bash
-npm install --no-save --no-package-lock playwright   # if npm install pruned it
-export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-```
+Read [Browser prerequisites](../../../docs/operations/verification.md#browser-prerequisites)
+before `verify:browser` or `verify:all`. Use the existing suite with system
+Chrome. If a prerequisite is missing, report the blocked target and run
+applicable non-browser checks.
 
-`verify:browser` rebuilds first on purpose: both suites serve `dist/`, so a run
-after an un-built edit tests the previous build.
-
-## What the suites cannot prove
-
-- The ArcGIS canvas is **blank in headless Chromium**. A screenshot is not
-  evidence that a map drew. Say so instead of implying a visual check.
-- Hover is unexercisable in a hidden pane: `requestAnimationFrame` never fires
-  and `view.hitTest()` never settles.
-- Colour balance, density and visual hierarchy need a human at a real browser.
+Use [Visible map checks](../../../docs/operations/verification.md#two-things-automated-tests-cannot-do)
+for map rendering or hover. Report visual evidence separately from suite results.
 
 ## Done means
 

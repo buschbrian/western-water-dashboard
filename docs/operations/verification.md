@@ -39,16 +39,16 @@ that never compiled.
 
 ## Browser prerequisites
 
-**Playwright is not in `package.json` on purpose, so `npm install` deletes
-it.** The installer uses a separate dependency directory under `node_modules`
-and links Playwright into the test runner's import path. This avoids resolving
-the application graph again, which made npm crash with `edgesOut` during CI
-setup. The application lockfile stays exactly what `npm ci` produced. Put the
-browser tool back with the same installer CI runs:
+Local agents run the existing suite only when `node_modules/playwright` and
+system Chrome are already present. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`
+to that Chrome binary. If either is missing, report the browser target as
+blocked, run the applicable non-browser targets, and use Chrome DevTools MCP
+for any available manual checks. A manual check cannot certify the suite.
+Do not install Playwright or download browsers on the workstation.
 
-```bash
-bash scripts/install-playwright.sh
-```
+CI provisions Playwright separately with `scripts/install-playwright.sh`.
+It lives outside the application dependency graph to avoid npm's `edgesOut`
+failure during CI setup. A local dependency refresh can prune the package.
 
 The share pictures (ADR-154) are the third use of it: after a build,
 `npm run share:images` captures `dist/share/*.png` the way the deploy does,
@@ -128,13 +128,17 @@ perfect score from a renderer that never drew. Leave the window in front.
 
 ## Two things automated tests cannot do
 
-- The ArcGIS map canvas **can render blank in headless Chromium**, CI included,
-  depending on its graphics renderer. A screenshot or a readiness flag alone
-  cannot establish that every map mark is correct. The
-  storage charts are different: their SVG and 2D canvases do paint headless.
-  Colour balance, density and visual hierarchy need a human at a real browser.
-- Hover cannot be exercised in a hidden pane: `requestAnimationFrame` never
-  fires there and `view.hitTest()` never settles.
+**Map rendering.** Inspect the visible page through Chrome DevTools MCP. A headless ArcGIS
+canvas may be blank even when the storage charts render. A readiness flag
+alone cannot establish that the basemap, drainage boundaries and reservoir
+marks drew. Check the expected layers, density, colour and labels directly.
+
+**Hover and screenshots.** Allow about 30 seconds for the map to settle. Inspect the map component's
+shadow root and the individual layer views. The portal refusal in ADR-004
+can leave `view.updating` true after those views settle. Keep the page visible
+during hover checks and captures because a hidden page can suspend animation
+frames, stall hit testing or return a stale frame. Report any inconclusive
+check and the evidence that was missing.
 
 ## Focused wave-three check
 
