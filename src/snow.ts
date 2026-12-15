@@ -114,7 +114,6 @@ import {
 import { coordinateText } from "./viz/coordinates";
 import { createSnowMap, type SnowMapController } from "./ui/snow-map";
 import { createViewMap, mapStatusNote } from "./ui/view-map";
-import { nameSliderHandle } from "./ui/slider-label";
 import { wireMobileFilterDisclosure } from "./ui/mobile-filter-disclosure";
 import { wireTheme } from "./ui/theme";
 import {
@@ -283,7 +282,8 @@ function renderSnow(
       <div class="snow-day-row">
         <label class="snow-day-label" for="snow-day">Day shown</label>
         <calcite-slider id="snow-day" min="0" max="${Math.max(0, days.length - 1)}"
-          step="1" snap label-handles="false" aria-label="Day of the snow season shown on the map"></calcite-slider>
+          step="1" snap label-handles="false"
+          label="Day of the snow season shown on the map"></calcite-slider>
         <span id="snow-day-reading" class="snow-day-reading">—</span>
       </div>
       <p id="snow-season-route" class="snow-season-route" hidden></p>
@@ -383,9 +383,6 @@ function renderSnow(
   const spreadHost = document.querySelector<HTMLElement>("#snow-spread");
   const mapHost = document.querySelector<HTMLElement>("#snow-map-host");
   const daySlider = document.querySelector<HTMLElement & { value?: number }>("#snow-day");
-  /* The focusable control is the handle inside the component's shadow root,
-   * and Calcite 5.1 leaves it unnamed whatever the host carries. */
-  nameSliderHandle(daySlider, "Day of the snow season shown on the map");
   const dayReading = document.querySelector<HTMLElement>("#snow-day-reading");
   const sitePicker = document.querySelector<HTMLSelectElement>("#snow-site");
   const siteDetail = document.querySelector<HTMLElement>("#snow-site-detail");

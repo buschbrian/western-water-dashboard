@@ -3295,24 +3295,24 @@ for (const viewport of [VIEWPORTS[0], VIEWPORTS[2]]) {
   await context.close();
 }
 
-/* The drawn check, tested against the failure it exists for (E1). Calcite
- * 5.2 declares its colour tokens as `light-dark()`, which the charts' colour
- * parser cannot read; the component throws inside itself and draws nothing.
- * That is reproduced here without Calcite 5.2 by setting one token the
- * charts read to a `light-dark()` value, at two moments:
+/* The drawn check, tested against the failure mode E1 revealed. Calcite 5.2's
+ * own `light-dark()` tokens are now resolved by `@arcgis/charts-components` 5.2
+ * via `@arcgis/toolkit/dom/color`, so every chart draws cleanly under normal
+ * page styles. To keep the unreadable-colour fallback proved, inject a CSS
+ * colour syntax (`oklch(...)`) that `getCssColor` passes straight through to
+ * amCharts' parser, at two moments:
  *
- * - at page start, which is what Calcite 5.2's own tokens do: every chart
- *   throws on its first update and `componentOnReady` rejects;
- * - after the first chart is ready, the case where the throw comes on the
- *   update after `layer` and `model` are set, so no promise of ours rejects.
- *   That is how 1.1.0 published readiness over blank charts.
+ * - at page start, where every chart throws on its first update and
+ *   `componentOnReady` rejects;
+ * - after the first chart is ready, where the throw comes on the update after
+ *   `layer` and `model` are set, so no promise of ours rejects.
  *
  * Both have to end as the failure message, counted in readiness. */
 for (const timing of ["page-start", "after-first-chart"]) {
   const context = await newPageContext(browser, VIEWPORTS[0]);
   await context.addInitScript((late) => {
     const unreadable = () => document.documentElement.style.setProperty(
-      "--calcite-color-foreground-1", "light-dark( #ffffff, #2b2b2b )");
+      "--calcite-color-foreground-1", "oklch(0.95 0.02 90)");
     const watch = setInterval(() => {
       if (!late) {
         if (!document.documentElement) return;
@@ -3362,9 +3362,10 @@ for (const timing of ["page-start", "after-first-chart"]) {
       check(host.charts === 0, `${label}: #${host.id} still holds the blank chart`);
       check(host.busy === "false", `${label}: #${host.id} still reports aria-busy`);
     }
-    /* Proof the injection reproduced E1 rather than some other failure: the
-     * parser's own message, and nothing else uncaught. */
-    check(pageErrors.some((message) => message.includes("Unknown color syntax: light-dark(")),
+    /* Proof the injection reproduced the unreadable-colour parser failure
+     * rather than some other error: the parser's own message, and nothing
+     * else uncaught. */
+    check(pageErrors.some((message) => message.includes("Unknown color syntax: oklch(")),
       `${label}: the charts never reported the colour they could not read`);
     const unexpected = pageErrors.filter((message) =>
       !message.includes("Unknown color syntax") && !message.includes("getComputedStyle"));

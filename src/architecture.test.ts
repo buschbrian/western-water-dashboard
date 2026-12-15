@@ -85,7 +85,7 @@ describe("SDK architecture boundaries", () => {
     expect(offenders, "use one side-effect import per custom element").toEqual([]);
   });
 
-  it("locks a single Calcite installation for the app and ArcGIS peers", async () => {
+  it("locks a single Calcite installation and one Esri minor across all peers", async () => {
     const lock = JSON.parse(await readFile(resolve(root, "package-lock.json"), "utf8")) as {
       packages: Record<string, { version?: string }>;
     };
@@ -95,14 +95,22 @@ describe("SDK architecture boundaries", () => {
 
     expect(calciteInstallations).toHaveLength(1);
     expect(calciteInstallations[0]?.path).toBe("node_modules/@esri/calcite-components");
-    /* Held on 5.1. Calcite 5.2 writes its theme colours with CSS
-     * `light-dark()`, and the charts SDK (@arcgis/charts-components 5.1.27)
-     * reads those colours and cannot parse that syntax: every chart threw
-     * "Unknown color syntax" and drew its legend with no marks. The browser
-     * suite cannot see chart drawing, so this test is the guard. Move to 5.2
-     * only with a charts release that draws under it, checked in a real
-     * browser. */
-    expect(calciteInstallations[0]?.version).toMatch(/^5\.1\./);
+
+    const esriPackages = [
+      "@arcgis/core",
+      "@arcgis/map-components",
+      "@arcgis/charts-components",
+      "@arcgis/common-components",
+      "@esri/calcite-components"
+    ];
+    const minors = new Set<string>();
+    for (const pkg of esriPackages) {
+      const version = lock.packages[`node_modules/${pkg}`]?.version ?? "";
+      const match = /^(\d+\.\d+)\./.exec(version);
+      expect(match, `${pkg} must be locked at root`).not.toBeNull();
+      minors.add(match![1]!);
+    }
+    expect([...minors]).toEqual(["5.2"]);
   });
 
   it("ships the small local Calcite asset contract used by the shell", async () => {
@@ -166,7 +174,7 @@ describe("SDK architecture boundaries", () => {
     for (const file of files) {
       // The module that owns both names is where they are defined, and where
       // `rollupOfScoped` is built out of them.
-      if (file.endsWith("src/data/rollup.ts")) continue;
+      if (file.replace(/\\/g, "/").endsWith("src/data/rollup.ts")) continue;
       const source = await readFile(file, "utf8");
       if (source.includes("statewideRollup(") && source.includes("WIDEST_SCOPE")) {
         offenders.push(file);
