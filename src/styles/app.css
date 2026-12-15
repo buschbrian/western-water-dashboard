@@ -54,6 +54,11 @@
   --app-control-label: .72rem;
   --app-control-text: .9rem;
   --calcite-color-brand: var(--app-accent);
+  --calcite-color-background: var(--app-surface);
+  --calcite-color-foreground-1: var(--app-surface-raised);
+  --calcite-color-foreground-2: var(--app-surface);
+  --calcite-color-text-1: var(--app-text);
+  --calcite-color-text-2: var(--app-muted);
   font-family: var(--app-font);
 }
 
@@ -108,10 +113,11 @@ arcgis-map { width: 100%; height: 100%; min-width: 0; }
   overflow: hidden;
   background: #ded8cd;
   /* Updated with the shell panels. The map view already uses the same
-     insets as padding; these two keep its slotted controls and inset key in
+     insets as padding; these three keep its slotted controls and inset key in
      that visible rectangle as well. */
   --map-left-inset: 0px;
   --map-right-inset: 0px;
+  --map-bottom-inset: 0px;
   /* The height of the SDK's own attribution strip along the bottom of a view.
      Anything the page pins to the bottom of the map has to clear it. */
   --map-attribution-height: 16px;
@@ -121,13 +127,17 @@ arcgis-map { width: 100%; height: 100%; min-width: 0; }
  * not follow the view's padding. `translate` leaves the component's own
  * transform free for its open and close behavior while moving the complete
  * control, including an expand popover's anchor, clear of the shell panels. */
-arcgis-map > [slot="top-left"],
-arcgis-map > [slot="bottom-left"] {
+arcgis-map > [slot="top-left"] {
   translate: var(--map-left-inset) 0;
 }
-arcgis-map > [slot="top-right"],
-arcgis-map > [slot="bottom-right"] {
+arcgis-map > [slot="bottom-left"] {
+  translate: var(--map-left-inset) calc(-1 * var(--map-bottom-inset));
+}
+arcgis-map > [slot="top-right"] {
   translate: calc(-1 * var(--map-right-inset)) 0;
+}
+arcgis-map > [slot="bottom-right"] {
+  translate: calc(-1 * var(--map-right-inset)) calc(-1 * var(--map-bottom-inset));
 }
 
 arcgis-scale-bar {
@@ -360,7 +370,7 @@ arcgis-scale-bar {
    * upper half of "Esri | GEBCO | Garmin | NaturalVue" at every width, not
    * only on a phone. Attribution the reader cannot read is attribution the
    * map does not carry. */
-  inset-block-end: calc(.5rem + var(--map-attribution-height));
+  inset-block-end: calc(.5rem + var(--map-attribution-height) + var(--map-bottom-inset));
   inset-inline-start: calc(var(--map-left-inset) + .5rem);
   max-inline-size: min(21rem,
     calc(100% - var(--map-left-inset) - var(--map-right-inset) - 5rem));
@@ -1210,22 +1220,21 @@ arcgis-scale-bar {
      rows below the tools get the remaining height rather than a share. */
   block-size: 100%;
   box-sizing: border-box;
+  container-type: inline-size;
+  overflow-y: auto;
 }
-/* The ranking chart and the table share the row: two columns while the row
-   is wide enough for both to be read, stacked with the row's own copy
-   scrolling below that. Both columns need `min-width: 0` for the same
-   reason the panel's selects do -- each carries content that will not
-   break, and either one can otherwise widen the page. */
+/* The ranking chart and the table share the row: two columns while the panel
+   itself is wide enough for both to be read (when one or both side panels are
+   closed), and stacked cleanly at full width when both side panels narrow the
+   bottom row. Both columns need `min-width: 0` for the same reason the
+   panel's selects do. */
 .bottom-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: .75rem;
-  flex: 1 1 auto;
+  flex: none;
   min-width: 0;
   min-block-size: 0;
-}
-@media (min-width: 48rem) {
-  .bottom-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
 .ranking-region,
 .table-region {
@@ -1248,7 +1257,8 @@ arcgis-scale-bar {
   overflow: auto;
   min-width: 0;
   min-block-size: 0;
-  flex: 1 1 auto;
+  flex: none;
+  max-block-size: 38vh;
   border: 1px solid var(--app-border);
   border-radius: .25rem;
   background: var(--app-surface-raised);
@@ -1278,17 +1288,6 @@ arcgis-scale-bar {
   color: var(--app-muted);
   font-size: .8125rem;
 }
-@media (max-width: 47.99rem) {
-  /* Stacked, so the row's copy becomes the scroller and each region keeps a
-     bounded share -- a chart that takes the whole 45vh row would leave the
-     table it ranks unreachable. The grid must take its content's height
-     here: left shrinkable, it was squeezed to the row's height and the
-     chart's box was painted straight through the table region below it. */
-  .table-copy { overflow-y: auto; }
-  .bottom-row { flex: none; }
-  .ranking-scroll,
-  .table-scroll { flex: none; max-block-size: 38vh; }
-}
 /* The caption and the export control on one line while there is room for
    them, and stacked when there is not. `min-width: 0` on the caption because
    it is a flex child holding an unbreakable sentence, which is the same rule
@@ -1312,10 +1311,19 @@ arcgis-scale-bar {
   overflow: auto;
   min-width: 0;
   min-block-size: 0;
-  flex: 1 1 auto;
+  flex: none;
+  max-block-size: 38vh;
   border: 1px solid var(--app-border);
   border-radius: .25rem;
   background: var(--app-surface-raised);
+}
+@container (min-width: 52rem) {
+  .bottom-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    flex: 1 1 auto;
+  }
+  .ranking-scroll,
+  .table-scroll { flex: 1 1 auto; max-block-size: none; }
 }
 .table-scroll:focus-visible {
   outline: 2px solid var(--app-accent);

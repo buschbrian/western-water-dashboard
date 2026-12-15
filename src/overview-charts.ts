@@ -241,6 +241,7 @@ function chartThemeSymbols(): {
 interface ThemedChartModel {
   backgroundColor: [number, number, number, number] | undefined;
   axisLabelsSymbol: { type: "esriTS"; color: [number, number, number, number] } | undefined;
+  dataLabelsSymbol: { type: "esriTS"; color: [number, number, number, number] } | undefined;
   axisLinesSymbol: {
     type: "esriSLS"; style: "esriSLSSolid"; color: [number, number, number, number]; width: number;
   } | undefined;
@@ -262,6 +263,7 @@ function applyChartTheme(chartModel: ChartModel): void {
   const theme = chartThemeSymbols();
   model.backgroundColor = theme.background;
   model.axisLabelsSymbol = { type: "esriTS", color: theme.text };
+  model.dataLabelsSymbol = { type: "esriTS", color: theme.text };
   model.axisLinesSymbol = { type: "esriSLS", style: "esriSLSSolid", color: theme.line, width: 1 };
   model.setGridLinesSymbol({ type: "esriSLS", style: "esriSLSSolid", color: theme.grid, width: 1 });
   model.setAxisTitleSymbol({ type: "esriTS", color: theme.text }, 0);

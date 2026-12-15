@@ -578,10 +578,16 @@ async function renderOverview(
   const menuRosters = openingRosters.areas.length > 0
     ? openingRosters
     : overviewDrainageRosters(allReservoirs, regions, subregions, subbasins);
+  const matchesDrainage = (reservoir: Reservoir, code: string | null): boolean => {
+    if (code === null) return true;
+    const area = reservoir.huc8 ?? reservoir.huc6;
+    if (!area || area.length < code.length) return false;
+    return withinOpeningArea(area, code);
+  };
   const drainageHasReservoir = (code: string, state = chosenState): boolean =>
     widestScope.some((reservoir) =>
       reservoirInState(reservoir, state)
-        && withinOpeningArea(reservoir.huc8 ?? reservoir.huc6, code));
+        && matchesDrainage(reservoir, code));
   const reflectDrainage = (): void => {
     drainageMenu?.set({ state: chosenState, area: chosenDrainage });
   };
@@ -885,7 +891,7 @@ async function renderOverview(
     /* One drainage axis at any of its three widths. Prefix matching is the
      * level contract: region, subregion and basin codes nest exactly. */
     const inChosenDrainage = (reservoir: Reservoir): boolean =>
-      withinOpeningArea(reservoir.huc8 ?? reservoir.huc6, chosenDrainage);
+      matchesDrainage(reservoir, chosenDrainage);
     const scoped = overviewScope(allReservoirs, {
       lakePowell: lakePowell.checked ? "include" : "exclude",
       lakeMead: lakeMead.checked ? "include" : "exclude"
