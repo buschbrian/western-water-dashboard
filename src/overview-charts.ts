@@ -56,6 +56,8 @@ export interface BarChartOptions {
   /** Given the labels the reader clicked. The page decides whether that
    * selection filters this view or opens the selected subject elsewhere. */
   onSelect?: (labels: string[]) => void;
+  /** Labels currently selected on the map, highlighted on the chart after draw. */
+  selectedLabels?: readonly string[];
 }
 
 /**
@@ -272,7 +274,10 @@ function applyChartTheme(chartModel: ChartModel): void {
 
 function chartLayer(records: readonly OverviewChartRecord[]): FeatureLayer {
   const source = records.map((record) => new Graphic({
-    geometry: new Point({ longitude: -111, latitude: 39 }),
+    geometry: new Point({
+      longitude: record.lon ?? -111,
+      latitude: record.lat ?? 39
+    }),
     attributes: {
       ObjectID: record.id,
       label: displayLabel(record),
@@ -673,6 +678,16 @@ export async function renderArcgisBarChart(
   const chart = await mountChart(host, layer, model, ariaLabel,
     options.onSelect ? ActionModes.MonoSelection : ActionModes.Zoom,
     barTooltipFormatter(records, options.measure ?? "percent"));
+
+  if (options.selectedLabels && options.selectedLabels.length > 0) {
+    const selectedSet = new Set(options.selectedLabels);
+    const selectionOIDs = records
+      .filter((record) => selectedSet.has(record.label))
+      .map((record) => record.id);
+    if (selectionOIDs.length > 0) {
+      chart.selectionData = { selectionOIDs };
+    }
+  }
 
   if (options.onSelect) {
     /* The SDK reports the selection as object IDs against the layer it was

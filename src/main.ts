@@ -57,6 +57,7 @@ import {
   type FilterState
 } from "./state/filters";
 import { describeRanking, rankingRecords } from "./state/ranking";
+import { rowsInMapBounds, type MapBounds } from "./state/map-selection";
 import { createSelectionStore, findReservoir, reservoirLabel } from "./state/selection";
 import { setupPlaceSearch } from "./ui/place-search";
 import {
@@ -671,9 +672,37 @@ let baselineMinimumYears = 0;
  * combination of controls that leaves it describing a different view from
  * the circles above it.
  */
+let tableExtentFilter = false;
+let tableSelectionFilter = false;
+let activeMapBounds: MapBounds | null = null;
+let mapSelectedLabels: string[] = [];
+
+function syncTableMapControls(): void {
+  const extentBtn = document.getElementById("table-map-filter");
+  if (extentBtn) {
+    extentBtn.setAttribute("aria-pressed", String(tableExtentFilter));
+    extentBtn.setAttribute("appearance", tableExtentFilter ? "solid" : "outline");
+    extentBtn.setAttribute("kind", tableExtentFilter ? "brand" : "neutral");
+  }
+  const selectionBtn = document.getElementById("table-selection-filter");
+  if (selectionBtn) {
+    const hasMulti = mapSelectedLabels.length > 1;
+    selectionBtn.hidden = !hasMulti;
+    if (!hasMulti) tableSelectionFilter = false;
+    selectionBtn.setAttribute("aria-pressed", String(tableSelectionFilter));
+    selectionBtn.setAttribute("appearance", tableSelectionFilter ? "solid" : "outline");
+    selectionBtn.textContent = hasMulti
+      ? `Only selected on the map (${mapSelectedLabels.length})`
+      : "Only selected on the map";
+  }
+  if (window.__dashboardReady) {
+    window.__dashboardReady.tableExtentFilter = tableExtentFilter;
+  }
+}
+
 function renderReservoirTable(): void {
   const month = selectedMonth();
-  shownRows = tableRows({
+  let rows = tableRows({
     reservoirs: inScope,
     filter: filterState,
     sort: tableSort,
@@ -686,6 +715,14 @@ function renderReservoirTable(): void {
       minimumYears: baselineMinimumYears
     }
   });
+  if (tableExtentFilter && activeMapBounds) {
+    rows = rowsInMapBounds(rows, activeMapBounds);
+  }
+  if (tableSelectionFilter && mapSelectedLabels.length > 1) {
+    const selectedSet = new Set(mapSelectedLabels);
+    rows = rows.filter((row) => selectedSet.has(row.name));
+  }
+  shownRows = rows;
   const host = document.querySelector<HTMLElement>('[data-table="rows"]');
   if (host) {
     renderTable(host, shownRows, tableSort, selection.get(), {
@@ -701,8 +738,13 @@ function renderReservoirTable(): void {
       onSelect: (name: string) => selection.set(name, { source: "table" })
     });
   }
-  setTableCaption(describeTable(
-    shownRows.length, inScope.length, month, month === null ? "" : monthLabel(month)));
+  const baseCaption = describeTable(
+    shownRows.length, inScope.length, month, month === null ? "" : monthLabel(month));
+  const extraScope = [
+    tableExtentFilter ? "Limited to the visible map area." : "",
+    tableSelectionFilter && mapSelectedLabels.length > 1 ? "Limited to the map selection." : ""
+  ].filter(Boolean).join(" ");
+  setTableCaption(extraScope ? `${baseCaption} ${extraScope}` : baseCaption);
   if (window.__dashboardReady) {
     window.__dashboardReady.tableRows = shownRows.length;
     window.__dashboardReady.tableSort = `${tableSort.key}-${tableSort.direction}`;
@@ -741,10 +783,17 @@ async function renderRankingChart(): Promise<void> {
   const host = document.querySelector<HTMLElement>('[data-ranking="host"]');
   if (!host) return;
   const records = rankingRecords(shownRows);
-  const key = JSON.stringify(records);
+  const key = JSON.stringify({
+    records,
+    extent: tableExtentFilter,
+    selected: mapSelectedLabels
+  });
   if (key === lastRankingKey && host.querySelector("arcgis-chart")) return;
   const revision = ++rankingRevision;
-  setRankingCaption(describeRanking(records.length, shownRows.length));
+  const baseRankCaption = describeRanking(records.length, shownRows.length);
+  setRankingCaption(tableExtentFilter
+    ? `${baseRankCaption} Updates as you pan or zoom the map.`
+    : baseRankCaption);
   /* Busy only while a draw is actually in flight, and every way out of the
    * draw -- drawn, superseded, failed -- has to clear it. `mountChart`'s own
    * deadline bounds the wait, so this cannot be announced forever. */
@@ -780,6 +829,7 @@ async function renderRankingChart(): Promise<void> {
       {
         measure: "percent",
         categoryTitle: "Reservoir",
+        selectedLabels: mapSelectedLabels,
         /* A bar is the reservoir it ranks: clicking one selects it, the same
          * selection the map, the list and the table set. Clearing the bar
          * clears the selection rather than leaving the details panel open on
@@ -1537,6 +1587,39 @@ if (!supportsDashboard(browserCapabilities())) {
     wireTableGeoJson(() => downloadText(
       tableGeoJson(shownRows), reservoirGeoJsonFilename(publishedAt),
       "application/geo+json"));
+    document.getElementById("table-map-filter")?.addEventListener("click", () => {
+      tableExtentFilter = !tableExtentFilter;
+      activeMapBounds = map.currentBounds();
+      syncTableMapControls();
+      renderReservoirTable();
+      lastRankingKey = null;
+      scheduleRankingChart();
+    });
+    document.getElementById("table-selection-filter")?.addEventListener("click", () => {
+      tableSelectionFilter = !tableSelectionFilter;
+      syncTableMapControls();
+      renderReservoirTable();
+      lastRankingKey = null;
+      scheduleRankingChart();
+    });
+    map.onExtentChange((bounds) => {
+      activeMapBounds = bounds;
+      if (!tableExtentFilter) return;
+      renderReservoirTable();
+      if (tableOpen) scheduleRankingChart();
+    });
+    map.onMapSelectionChange((selected) => {
+      mapSelectedLabels = selected.map((reservoir) => reservoirLabel(reservoir, inScope));
+      const wasSelectionFiltered = tableSelectionFilter;
+      syncTableMapControls();
+      if (tableSelectionFilter || wasSelectionFiltered) {
+        renderReservoirTable();
+      }
+      if (tableOpen) {
+        lastRankingKey = null;
+        scheduleRankingChart();
+      }
+    });
     wireFilters(map);
     setMonthControl(months, (index) => {
       monthIndex = Math.max(0, Math.min(months.length, index));
@@ -1699,7 +1782,10 @@ if (!supportsDashboard(browserCapabilities())) {
     openingScopeResolved: openingRosters.areas.length > 0,
     /* The summary's own facts (ADR-153): the headline and its comparison
      * with normal, and the filtered subtotal beside it. */
-    ...summaryReadiness()
+    ...summaryReadiness(),
+    focusRegionShortcut: map.status.focusRegionShortcut,
+    mapSelected: map.status.mapSelected,
+    tableExtentFilter
   };
 
   /* The boot reached its end, so a later rejection is somebody else's. */

@@ -141,6 +141,9 @@ export interface OverviewChartRecord {
    * the same table the map is drawn from (ADR-008). */
   classLabel: string;
   classColor: string;
+  /** Published reservoir coordinates, carried when the bar chart links to a map view. */
+  lon?: number;
+  lat?: number;
   /**
    * What a hover on this mark adds beyond the bar's own number.
    *

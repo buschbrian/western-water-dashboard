@@ -363,6 +363,8 @@ export function createReservoirLayer(
 
   const layer = new FeatureLayer({
     id: "reservoirs",
+    title: "Reservoirs",
+    displayField: NAME_FIELD,
     listMode: "hide",
     source,
     fields: RESERVOIR_FIELDS,
@@ -386,8 +388,10 @@ export function createReservoirLayer(
     outFields: ["*"],
     // The details panel is the page's own surface and is already wired to
     // selection. An SDK popup would open a second, unstyled description of
-    // the same reservoir over the map.
+    // the same reservoir over the map. The template title alone still names
+    // each selected feature cleanly inside `arcgis-selection-list`.
     popupEnabled: false,
+    popupTemplate: { title: `{${NAME_FIELD}}` },
     /* Draw order, so a large reservoir cannot bury a small neighbour it
      * happens to be listed before. The circles are proportional and they
      * overlap wherever reservoirs are close together -- Deer Creek sits
