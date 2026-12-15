@@ -76,7 +76,7 @@ def test_main_writes_the_places_index_beside_the_others(monkeypatch, tmp_path):
     sources = dict(SOURCES)
     sources["upstream_index.json"] = {"traces": {}}
     sources["snowpack.json"] = {**SOURCES["snowpack.json"], "as_of": "2026-01-02",
-                                "generated_at": "x", "rollups": [], "source": "s",
+                                "generated_at": "x", "rollups": [], "source": "s", "series_dates": [],
                                 "normal_period": {}}
     for level in (2, 4, 6, 8):
         sources[f"data/drought/usdm-huc{level}.json"] = drought

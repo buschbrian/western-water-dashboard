@@ -35,14 +35,15 @@ def read(path: str) -> dict:
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-def latest_value(site: dict) -> dict:
+def latest_value(site: dict, dates: list[str]) -> dict:
+    """The newest reading, dated. `series_days` holds positions in `dates`."""
     days = site.get("series_days") or []
     values = site.get("series_values") or []
     normals = site.get("series_normals") or []
     for index in range(min(len(days), len(values)) - 1, -1, -1):
         if values[index] is not None:
             return {
-                "date": days[index], "snow_water_equivalent_inches": values[index],
+                "date": dates[days[index]], "snow_water_equivalent_inches": values[index],
                 "normal_inches": normals[index] if index < len(normals) else None,
             }
     return {"date": None, "snow_water_equivalent_inches": None,
@@ -91,7 +92,7 @@ def snow_index() -> dict:
         "station": site["station"], "name": site["name"],
         "state": site.get("state"), "county": site.get("county"),
         "huc6": site.get("huc6"), "huc6_name": site.get("huc6_name"),
-        "late": site.get("late"), **latest_value(site)
+        "late": site.get("late"), **latest_value(site, payload["series_dates"])
     } for site in payload["sites"]]
     rollups = [{
         "huc6": item["huc6"], "huc6_name": item["huc6_name"],
