@@ -16,6 +16,7 @@ import "@esri/calcite-components/components/calcite-panel";
 import "@esri/calcite-components/components/calcite-sheet";
 import "@esri/calcite-components/components/calcite-shell";
 import "@esri/calcite-components/components/calcite-shell-panel";
+import "@esri/calcite-components/components/calcite-tooltip";
 
 import { brandMarkup, pageLinksMarkup } from "./page-header";
 
@@ -188,10 +189,16 @@ export function renderShell(root: HTMLElement): void {
           icon="table" label="Show or hide the reservoir table and chart"></calcite-action>
         <calcite-action id="theme-toggle" slot="content-end" text="Theme: system"
           icon="brightness" label="Change color theme"></calcite-action>
+        <calcite-tooltip reference-element="controls-toggle" placement="bottom">Storage summary</calcite-tooltip>
+        <calcite-tooltip reference-element="detail-toggle" placement="bottom">Reservoir details</calcite-tooltip>
+        <calcite-tooltip reference-element="table-toggle" placement="bottom">Table and chart</calcite-tooltip>
+        <calcite-tooltip reference-element="theme-toggle" placement="bottom">Change color theme</calcite-tooltip>
       </calcite-navigation>
 
       <calcite-shell-panel id="start-panel" slot="panel-start" width="m">
         <calcite-panel heading="Storage summary" heading-level="2">
+          <calcite-action id="start-panel-close" slot="header-actions-end" icon="x"
+            text="Close storage summary" label="Close storage summary"></calcite-action>
           ${panelContents("desktop")}
         </calcite-panel>
       </calcite-shell-panel>
@@ -297,6 +304,8 @@ export function renderShell(root: HTMLElement): void {
 
       <calcite-shell-panel id="detail-panel" slot="panel-end" width="m" collapsed>
         <calcite-panel heading="Reservoir details" heading-level="2">
+          <calcite-action id="detail-panel-close" slot="header-actions-end" icon="x"
+            text="Close reservoir details" label="Close reservoir details"></calcite-action>
           ${detailContents("desktop")}
         </calcite-panel>
       </calcite-shell-panel>

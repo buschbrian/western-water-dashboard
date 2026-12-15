@@ -168,7 +168,19 @@ function panelPadding(): ViewPadding {
     // wide and a sheet is at the bottom, which the map does not centre on.
     return Math.max(0, Math.min(panel.right, stage.right) - Math.max(panel.left, stage.left));
   };
-  return { top: 0, right: overlap("detail-panel"), bottom: 0, left: overlap("start-panel") };
+  function overlapBottom(id: string): number {
+    const el = document.getElementById(id);
+    if (!stage || !el || el.hasAttribute("collapsed")) return 0;
+    const panel = el.getBoundingClientRect();
+    if (panel.height === 0) return 0;
+    return Math.max(0, Math.min(panel.bottom, stage.bottom) - Math.max(panel.top, stage.top));
+  }
+  return {
+    top: 0,
+    right: overlap("detail-panel"),
+    bottom: overlapBottom("table-row"),
+    left: overlap("start-panel")
+  };
 }
 
 /** Keeps light-DOM map furniture in the same visible rectangle as the view.
@@ -181,6 +193,7 @@ function setMapStageInsets(padding: ViewPadding): void {
   if (!stage) return;
   stage.style.setProperty("--map-left-inset", `${padding.left}px`);
   stage.style.setProperty("--map-right-inset", `${padding.right}px`);
+  stage.style.setProperty("--map-bottom-inset", `${padding.bottom}px`);
 }
 
 type MapElement = HTMLElement & {
@@ -663,10 +676,19 @@ export async function loadMap(
   }
 
   const shellResize = new ResizeObserver(() => syncPadding());
-  for (const id of ["start-panel", "detail-panel"]) {
+  for (const id of ["start-panel", "detail-panel", "table-row"]) {
     const panel = document.getElementById(id);
-    if (panel) shellResize.observe(panel);
+    if (panel) {
+      shellResize.observe(panel);
+      const innerPanel = panel.querySelector("calcite-panel");
+      if (innerPanel) shellResize.observe(innerPanel);
+    }
   }
+  document.addEventListener("dashboard-layout-change", () => {
+    syncPadding();
+    requestAnimationFrame(() => syncPadding());
+  });
+  window.addEventListener("resize", () => syncPadding());
 
   function applyFilter(where: string | null): void {
     // Held until the layer exists rather than dropped: the reader can reach

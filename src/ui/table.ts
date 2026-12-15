@@ -143,6 +143,20 @@ function bodyRow(row: TableRow, selected: string | null,
  * above it looks like a page that failed rather than a filter that matched
  * nothing.
  */
+function scrollRowIntoTable(row: HTMLElement): void {
+  const scroller = row.closest<HTMLElement>(".table-scroll");
+  if (!scroller || scroller.clientHeight <= 0) return;
+  const rowRect = row.getBoundingClientRect();
+  const boxRect = scroller.getBoundingClientRect();
+  const headerHeight = scroller.querySelector("thead")?.getBoundingClientRect().height ?? 0;
+  const visibleTop = boxRect.top + headerHeight;
+  if (rowRect.top < visibleTop) {
+    scroller.scrollTop += rowRect.top - visibleTop;
+  } else if (rowRect.bottom > boxRect.bottom) {
+    scroller.scrollTop += rowRect.bottom - boxRect.bottom;
+  }
+}
+
 export function renderTable(
   host: HTMLElement,
   rows: readonly TableRow[],
@@ -177,19 +191,33 @@ export function renderTable(
   head.append(headRow);
 
   const body = document.createElement("tbody");
-  for (const row of rows) body.append(bodyRow(row, selected, callbacks.onSelect));
+  let chosenRow: HTMLElement | null = null;
+  for (const row of rows) {
+    const tr = bodyRow(row, selected, callbacks.onSelect);
+    if (row.name === selected) chosenRow = tr;
+    body.append(tr);
+  }
 
   table.append(head, body);
   host.replaceChildren(table);
+  if (chosenRow) {
+    const target = chosenRow;
+    requestAnimationFrame(() => scrollRowIntoTable(target));
+  }
 }
 
 /** Moves the pressed state without rebuilding the rows. */
 export function markSelectedInTable(selected: string | null): void {
+  let chosenRow: HTMLElement | null = null;
   document.querySelectorAll<HTMLElement>(".reservoir-table tr[data-reservoir]")
     .forEach((row) => {
-      row.classList.toggle("table-row-selected", row.dataset.reservoir === selected);
+      const isSelected = row.dataset.reservoir === selected;
+      row.classList.toggle("table-row-selected", isSelected);
+      if (isSelected) chosenRow = row;
     });
   document.querySelectorAll<HTMLElement>(".table-name").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.reservoir === selected));
   });
+  const target = chosenRow as HTMLElement | null;
+  if (target) scrollRowIntoTable(target);
 }

@@ -162,6 +162,14 @@ export function wirePanels(): void {
   elementById("detail-toggle").addEventListener("click", () => {
     setSurfaceOpen("detail", !isOpen(activeSurface("detail")));
   });
+  elementById("start-panel-close").addEventListener("click", () => {
+    setSurfaceOpen("start", false);
+    void elementById<CalciteFocusable>("controls-toggle").setFocus();
+  });
+  elementById("detail-panel-close").addEventListener("click", () => {
+    setSurfaceOpen("detail", false);
+    void elementById<CalciteFocusable>("detail-toggle").setFocus();
+  });
   elementById("start-sheet-close").addEventListener("click", () => {
     setOpen(startSheet, false);
     reportToggle(SURFACE_TOGGLES.start, false);
@@ -270,24 +278,36 @@ function wireTableRowSplit(row: HTMLElement): void {
     if (Math.abs(fraction - last) < 0.01) return;
     last = fraction;
     writeStoredSplit(fraction);
+    document.dispatchEvent(new CustomEvent("dashboard-layout-change"));
   };
 
   /* On the window for the pointer, because a drag can end anywhere including
    * outside the row, and on the row for the key, because that is where the
    * separator lives and a composed event reaches its host. */
-  window.addEventListener("pointerup", remember);
-  window.addEventListener("pointercancel", remember);
-  row.addEventListener("keyup", remember);
+  const syncAfterGesture = (): void => {
+    remember();
+    document.dispatchEvent(new CustomEvent("dashboard-layout-change"));
+  };
+  window.addEventListener("pointerup", syncAfterGesture);
+  window.addEventListener("pointercancel", syncAfterGesture);
+  row.addEventListener("keyup", syncAfterGesture);
 }
 
 export function setTableRowOpen(open: boolean): void {
   setOpen(elementById<ToggleSurface>("table-row"), open);
+  if (open) {
+    /* Opening the bottom row leaves less vertical room on the map; collapse the
+     * inset key so the map stays readable until the reader re-opens it. */
+    const legend = document.querySelector<HTMLDetailsElement>("#storage-map-legend");
+    if (legend) legend.open = false;
+  }
   /* The header action reports its own state. It is the only way back to a
    * closed row, so a reader using a screen reader has to be able to tell
    * which way pressing it goes. */
   const toggle = elementById("table-toggle");
   toggle.setAttribute("aria-pressed", String(open));
   toggle.toggleAttribute("active", open);
+  document.dispatchEvent(new CustomEvent("dashboard-layout-change"));
 }
 
 export function setTableCaption(caption: string): void {

@@ -283,7 +283,7 @@ body {
   margin: 0;
 }
 .map-mode-control { min-width: 0; }
-.reset-button {
+button.reset-button {
   min-height: 2.5rem;
   padding: .45rem .85rem;
   color: var(--app-text);
@@ -293,7 +293,7 @@ body {
   font: 700 .82rem var(--app-font);
   cursor: pointer;
 }
-.reset-button:hover { background: color-mix(in srgb, var(--app-accent) 10%, transparent); }
+button.reset-button:hover { background: color-mix(in srgb, var(--app-accent) 10%, transparent); }
 .filter-status { margin: .5rem .15rem 0; color: var(--app-muted); font-size: .78rem; }
 /* Sits between the weekly digest and the filter bar it precedes -- the same
  * small, muted treatment as #filter-status below it, so the two read as one
@@ -339,10 +339,16 @@ body {
 @media (min-width: 40rem) {
   .overview-kpis:has(> .overview-kpi:nth-child(6)),
   .overview-kpis:has(> .overview-kpi:last-child:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Seven cards on three columns: hero card spans the whole first row,
+   * followed by two full rows of three (zero orphan holes). */
+  .overview-kpis:has(> .overview-kpi:last-child:nth-child(7)) > .overview-kpi:first-child { grid-column: 1 / -1; }
 }
 @media (min-width: 56rem) {
   .overview-kpis:has(> .overview-kpi:last-child:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .overview-kpis:has(> .overview-kpi:last-child:nth-child(4)) > .overview-kpi:first-child { grid-column: auto; }
+  /* Seven cards on four columns: the first spans two of four, so two full rows. */
+  .overview-kpis:has(> .overview-kpi:last-child:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .overview-kpis:has(> .overview-kpi:last-child:nth-child(7)) > .overview-kpi:first-child { grid-column: span 2; }
 }
 @media (min-width: 64rem) {
   .overview-kpis:has(> .overview-kpi:last-child:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -350,8 +356,8 @@ body {
 }
 @media (min-width: 72rem) {
   .overview-kpis:has(> .overview-kpi:nth-child(6)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  /* Seven cards: the first spans two of four, so two full rows. */
-  .overview-kpis:has(> .overview-kpi:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Seven cards stay on four columns so the first spans two of four (two full rows). */
+  .overview-kpis:has(> .overview-kpi:last-child:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .overview-kpi, .overview-card {
   background: var(--app-surface-raised);

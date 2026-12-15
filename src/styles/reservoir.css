@@ -49,10 +49,17 @@ body {
 .reservoir-note { color: var(--calcite-color-text-2); }
 
 .detail-late {
-  border: 1px solid var(--app-border);
-  border-inline-start-width: 3px;
+  margin: 0 0 .75rem;
   padding: 0.5rem 0.75rem;
-  background: var(--calcite-color-surface-highlight);
+  border: 1px solid var(--app-border);
+  border-inline-start: .25rem solid #b45309;
+  border-radius: .35rem;
+  background: var(--app-surface);
+}
+.copy-figures .reservoir-subhead {
+  margin-block: 0 .25rem;
+  padding-block-start: 0;
+  border-block-start: 0;
 }
 
 /* The answer block: storage first and largest, then percent full, then
@@ -126,9 +133,10 @@ body {
 
 .reservoir-withdrawn {
   border: 1px solid var(--app-border);
-  border-inline-start-width: 3px;
+  border-inline-start: .25rem solid #b45309;
+  border-radius: .35rem;
   padding: 0.75rem 1rem;
-  background: var(--calcite-color-surface-highlight);
+  background: var(--app-surface);
 }
 
 .reservoir-error { color: var(--calcite-color-status-danger); }
