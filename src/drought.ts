@@ -70,6 +70,7 @@ import {
   changeCounts,
   changesByArea,
   droughtChanges,
+  droughtHeadline,
   orderUnits,
   regionWorst,
   storageAgainstDrought,
@@ -88,6 +89,7 @@ import {
 } from "./state/drought-url";
 import { levelFromSearch, writeLevel } from "./state/level";
 import { placeInSlot } from "./ui/dom";
+import { droughtRowStorage } from "./ui/hover-content";
 import { createLevelControl } from "./ui/level-control";
 import {
   createDroughtCountyControl,
@@ -388,6 +390,7 @@ function renderDrought(
   const age = daysOld(payload.release_date, today);
   const late = isLateRelease(payload.release_date, today);
   const worst = regionWorst(scopedUnits);
+  const headline = droughtHeadline(scopedUnits);
   const extremeAreas = areasAtOrWorse(scopedUnits, "d3");
   /* Marking, not filtering: how many areas in view are measured over only
    * part of their land, so the tile that counts them can say what its own
@@ -443,7 +446,7 @@ function renderDrought(
     </section>
     <p id="drought-status" class="filter-status" role="status"></p>
     <section class="overview-kpis drought-summary" aria-label="Drought summary">
-      <article class="overview-kpi overview-kpi-primary"><span>Worst conditions</span><strong>${worst ? worst.label : "None"}</strong><small>${worst ? `Highest class with land in it (${worst.code})` : "No drainage area has land in a drought class"}</small></article>
+      <article class="overview-kpi overview-kpi-primary"><span>Worst conditions</span><strong>${headline.value}</strong><small>${headline.note}</small></article>
       <article class="overview-kpi"><span>Extreme or exceptional areas</span><strong>${extremeAreas} of ${scopedUnits.length}</strong><small>Land at D3 or D4${thinlyMeasured > 0 ? `. ${thinlyMeasured} areas use partial coverage` : ""}.</small></article>
       <article class="overview-kpi"><span>Map week</span><strong>${formatDate(payload.map_date)}</strong><small>Published ${formatDate(payload.release_date)}</small></article>
       <article class="overview-kpi"><span>Map age</span><strong${late ? ' class="late-badge"' : ""}>${age} ${age === 1 ? "day" : "days"}</strong><small>${late ? "Late data: a new weekly map has been missed" : "A new map is published each Thursday"}</small></article>
@@ -692,12 +695,9 @@ function renderDrought(
       const name = document.createElement("h3");
       name.textContent = unit.huc6_name;
       head.append(name);
-      const context = storage?.get(unit.huc6);
       const aside = document.createElement("span");
       aside.className = "drought-row-storage";
-      aside.textContent = context
-        ? `Reservoirs: ${formatPercent(context.percent)} full across ${context.reservoirCount}`
-        : "Reservoir storage is not available just now";
+      aside.textContent = droughtRowStorage(storage, unit.huc6);
       head.append(aside);
 
       const bar = document.createElement("div");

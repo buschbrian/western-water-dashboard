@@ -124,6 +124,17 @@ export function regionWorst(units: readonly DroughtUnit[]): DroughtClass | null 
   return worst;
 }
 
+/** The worst-conditions tile. Land the monitor does not measure is not land
+ * without drought (ADR-059). */
+export function droughtHeadline(units: readonly DroughtUnit[]): { value: string; note: string } {
+  const worst = regionWorst(units);
+  if (worst) return { value: worst.label, note: `Highest class with land in it (${worst.code})` };
+  if (units.length > 0 && !units.some(isMeasured)) {
+    return { value: "Not measured", note: "The drought monitor does not measure land here" };
+  }
+  return { value: "None", note: "No drainage area has land in a drought class" };
+}
+
 /** The fields of a reservoir this page actually reads, so the tests can
  * build fixtures without fabricating forty unrelated fields. */
 export type StorageSource = Pick<

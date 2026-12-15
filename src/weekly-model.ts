@@ -260,6 +260,8 @@ export interface WeeklyDrought {
   /** Areas with any land in severe drought or worse. */
   areasAtOrWorse: number;
   units: number;
+  /** How many of them the monitor measures (ADR-059). */
+  measured: number;
   /**
    * Whether a week-over-week comparison is possible at all.
    *
@@ -332,6 +334,7 @@ export function weeklyDrought(payload: DroughtCoveragePayload): WeeklyDrought {
     worst,
     areasAtOrWorse: areas,
     units: payload.units.length,
+    measured: payload.units.filter(isMeasured).length,
     comparable: previous !== null,
     previousDate: previous?.map_date ?? null,
     areasWorse,

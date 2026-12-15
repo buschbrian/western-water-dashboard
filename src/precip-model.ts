@@ -257,12 +257,19 @@ export function precipitationView(
 
   const april1 = stepDate(daily.water_year, "04-01");
   const april1Step = bands.find((band) => band.date === april1);
-  const toApril1 = april1Step && dayNumber(newest.date) < dayNumber(april1)
+  /* What falls before 1 April in a median year is the median of each year's
+   * own fall. The gap between the two medians is a different number. */
+  const falls = yearCurves.flatMap((curve) => {
+    const on = valueOnDate(curve, stepDates, newest.date);
+    const end = valueOnDate(curve, stepDates, april1);
+    return on === null || end === null ? [] : [end - on];
+  }).sort((a, b) => a - b);
+  const toApril1 = april1Step && falls.length > 0 && dayNumber(newest.date) < dayNumber(april1)
     && april1Step.median > newest.inches
     ? {
       medianInches: roundTenth(april1Step.median),
       neededInches: roundTenth(april1Step.median - newest.inches),
-      medianGainInches: roundTenth(april1Step.median - medianOnDate)
+      medianGainInches: roundTenth(quantile(falls, 0.5))
     }
     : null;
 

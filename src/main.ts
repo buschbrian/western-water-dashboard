@@ -757,9 +757,11 @@ function renderReservoirTable(): void {
  * construction -- the same rows, ranked instead of sorted. */
 let rankingRevision = 0;
 let rankingTimer = 0;
-/** The records the chart last drew, as a key. Rebuilding an SDK chart takes
- * whole seconds, so a change that produces the same records -- a table sort,
- * a filter set and unset -- must not pay for one. */
+/** The records of the newest draw asked for, finished or not, as a key.
+ * Rebuilding an SDK chart takes whole seconds, so a change that produces the
+ * same records -- a table sort, a filter set and unset -- must not pay for
+ * one. Set when a draw starts, not when it ends: otherwise a filter changed
+ * and changed back during a draw leaves the other filter's bars. */
 let lastRankingKey: string | null = null;
 /** Bars the ranking chart is holding. 0 until it has drawn: the row opens
  * closed, and the chart is not built until the reader opens it. */
@@ -790,6 +792,7 @@ async function renderRankingChart(): Promise<void> {
   });
   if (key === lastRankingKey && host.querySelector("arcgis-chart")) return;
   const revision = ++rankingRevision;
+  lastRankingKey = key;
   const baseRankCaption = describeRanking(records.length, shownRows.length);
   setRankingCaption(tableExtentFilter
     ? `${baseRankCaption} Updates as you pan or zoom the map.`
@@ -840,6 +843,7 @@ async function renderRankingChart(): Promise<void> {
   } catch (error) {
     console.error("The ranking chart could not be drawn:", error);
     if (revision === rankingRevision) {
+      lastRankingKey = null;
       host.setAttribute("aria-busy", "false");
       const failed = document.createElement("p");
       failed.className = "chart-empty";
@@ -852,7 +856,6 @@ async function renderRankingChart(): Promise<void> {
   }
   if (revision !== rankingRevision) return;
   host.setAttribute("aria-busy", "false");
-  lastRankingKey = key;
   rankingBars = records.length;
   if (window.__dashboardReady) window.__dashboardReady.rankingBars = rankingBars;
 }
