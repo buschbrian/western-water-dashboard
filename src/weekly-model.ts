@@ -31,7 +31,7 @@ import { isLakeMead, isLakePowell } from "./data/rollup";
 import { isSeasonalStorage } from "./data/area-line";
 import type { DroughtCoveragePayload, Reservoir, SnowpackPayload } from "./types";
 import { isMeasured, shareAtOrWorse, worstClass, type StorageSource } from "./drought-model";
-import { MEANINGFUL_NORMAL_INCHES, percentOfNormal } from "./snow-model";
+import { percentIsMeaningful, regionCurve, type CurvePoint } from "./snow-model";
 import type { DroughtClass } from "./viz/drought-classes";
 
 /** How many days back a "week" reaches. The reservoir payload publishes a
@@ -188,7 +188,7 @@ export interface WeeklySnow {
   previousDay: string | null;
   percentNow: number | null;
   percentBefore: number | null;
-  /** Sites with a fair value on the newer day. */
+  /** Sites with a reading and a normal on the newer day. */
   reporting: number;
 }
 
@@ -198,34 +198,19 @@ function isoDaysBefore(date: string, days: number): string {
   return value.toISOString().slice(0, 10);
 }
 
-/** The mean percent of normal across every site with a fair value that day. */
+/**
+ * The region's percent of normal on one day, as the snowpack page states it
+ * (ADR-176): `regionCurve` divides the summed water by the summed normals
+ * once, and a day whose normal is too small to divide by has no percent.
+ */
 function regionalPercentOn(
-  payload: SnowpackPayload, date: string
+  curve: readonly CurvePoint[], date: string
 ): { percent: number | null; reporting: number } {
-  const values: number[] = [];
-  const normals: number[] = [];
-  for (const site of payload.sites) {
-    const row = site.series.find((entry) => entry[0] === date);
-    if (!row) continue;
-    const percent = percentOfNormal(row[1], row[2]);
-    if (percent === null) continue;
-    values.push(percent);
-    normals.push(row[2] as number);
-  }
-  if (values.length === 0) return { percent: null, reporting: 0 };
-  /* The same denominator floor the snow page holds its headlines to
-   * (`MEANINGFUL_NORMAL_INCHES`): in October the sites' normals are tiny but
-   * positive, so every per-site ratio exists and their mean is a number --
-   * the same "266% of normal" the snow page refuses to headline. A digest
-   * line is a headline, so it holds the same floor, and the two surfaces
-   * cannot contradict each other over one payload. */
-  const meanNormal = normals.reduce((sum, value) => sum + value, 0) / normals.length;
-  if (meanNormal < MEANINGFUL_NORMAL_INCHES) {
-    return { percent: null, reporting: values.length };
-  }
+  const point = curve.find((entry) => entry.date === date);
+  if (!point) return { percent: null, reporting: 0 };
   return {
-    percent: values.reduce((sum, value) => sum + value, 0) / values.length,
-    reporting: values.length
+    percent: percentIsMeaningful(point) ? point.percent : null,
+    reporting: point.reportingSites
   };
 }
 
@@ -234,10 +219,9 @@ function regionalPercentOn(
  *
  * Undefined out of season rather than zero, and that is the whole subtlety.
  * Percent of normal divides by the normal median for the same day, which is
- * zero once the sites have melted out, so `percentOfNormal` correctly answers
- * null and a mean over nothing is not a number. In August every site is in
- * that state, so the honest report is "there is no snow season to compare",
- * not "snow did not change".
+ * zero once the sites have melted out, so there is nothing to divide by. In
+ * August every site is in that state, so the honest report is "there is no
+ * snow season to compare", not "snow did not change".
  */
 export function weeklySnow(payload: SnowpackPayload): WeeklySnow {
   /* The newest day any site published, rather than the payload's `as_of`:
@@ -256,8 +240,9 @@ export function weeklySnow(payload: SnowpackPayload): WeeklySnow {
     };
   }
   const previousDay = isoDaysBefore(day, WEEK_DAYS);
-  const now = regionalPercentOn(payload, day);
-  const before = regionalPercentOn(payload, previousDay);
+  const curve = regionCurve(payload);
+  const now = regionalPercentOn(curve, day);
+  const before = regionalPercentOn(curve, previousDay);
   return {
     comparable: now.percent !== null && before.percent !== null,
     day,

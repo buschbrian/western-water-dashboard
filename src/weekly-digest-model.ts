@@ -1,6 +1,6 @@
 import type { DroughtCoveragePayload, ReservoirPayload, SnowpackPayload } from "./types";
-import { weeklyScopeText, weeklySummary, type WeeklySnow } from "./weekly-model";
-import { describeWeek, type WeeklySection } from "./viz/weekly-summary";
+import { weeklyScopeText, weeklySnow, weeklySummary, type WeeklySnow } from "./weekly-model";
+import { describeWeek, snowSection, type WeeklySection } from "./viz/weekly-summary";
 import { formatAcreFeet, formatDate, formatPercent } from "./viz/format";
 import { creditLine, weeklyReadingNotes } from "./state/figures-text";
 import { providerName } from "./state/detail";
@@ -9,6 +9,8 @@ import type { FrameContent } from "./build/share-frame";
 export interface WeeklyDigestEntry {
   week: string;
   published: string;
+  /** When an announced correction changed this entry (ADR-176); absent otherwise. */
+  corrected?: string;
   through: string;
   scope: string;
   notes: string[];
@@ -46,6 +48,8 @@ export function validateDigestLedger(value: unknown): WeeklyDigestLedger {
     if (!object(entry) || !isDay(entry.week) || weekOf(entry.week) !== entry.week || entry.week <= prior || weeks.has(entry.week)
         || typeof entry.published !== "string" || !Number.isFinite(Date.parse(entry.published))
         || new Date(entry.published).toISOString() !== entry.published
+        || !(entry.corrected === undefined || (typeof entry.corrected === "string" && Number.isFinite(Date.parse(entry.corrected))
+          && new Date(entry.corrected).toISOString() === entry.corrected && entry.corrected > entry.published))
         || !isDay(entry.through) || !text(entry.scope) || !texts(entry.notes) || !text(entry.caption) || !object(entry.sourceDates)
         || typeof entry.sourceDates.storage !== "string" || !Number.isFinite(Date.parse(entry.sourceDates.storage))
         || ![entry.sourceDates.snow, entry.sourceDates.drought].every((date) => date === null || isDay(date))
@@ -98,6 +102,38 @@ export function digestEntry(payload: ReservoirPayload, snow: SnowpackPayload | n
         drought ? `Drought map: ${formatDate(drought.map_date)}. All figures describe the whole region.`
           : "No drought map was available for this summary."
       ], source } };
+}
+
+const captionHead = (entry: Pick<WeeklyDigestEntry, "frame" | "scope" | "notes" | "sections">): string =>
+  [entry.frame.name, entry.scope, ...entry.notes,
+    ...entry.sections.flatMap((section) => [section.heading, ...section.lines])].join("\n\n");
+
+/**
+ * One saved week with its snow figures restated by the summed ratio (ADR-176).
+ *
+ * `snow` must be the payload the week was captured from, so only the method
+ * changes and never the readings. The first published sentence stays in the
+ * entry as a note. A week whose words already agree is returned unchanged.
+ */
+export function correctSnow(entry: WeeklyDigestEntry, snow: SnowpackPayload, corrected: string): WeeklyDigestEntry {
+  if (snow.as_of !== entry.sourceDates.snow) throw new Error(`Week ${entry.week} was not captured from this snow payload`);
+  const week = weeklySnow(snow);
+  const section = snowSection(week);
+  const index = entry.sections.findIndex((saved) => saved.heading.startsWith("Mountain snow"));
+  const lineIndex = entry.frame.lines.findIndex((line) => line.startsWith("Snow: "));
+  const saved = entry.sections[index];
+  if (!saved || lineIndex < 0) throw new Error(`Week ${entry.week} has no snow section to correct`);
+  const frameLine = snowFrameLine(week);
+  if (saved.lines[0] === section.lines[0] && entry.frame.lines[lineIndex] === frameLine) return entry;
+  const head = captionHead(entry);
+  if (!entry.caption.startsWith(head)) throw new Error(`Week ${entry.week} has a caption its parts do not explain`);
+  const next = { ...entry,
+    notes: [...entry.notes, `Corrected on ${formatDate(corrected.slice(0, 10))}. The snow figures first said: “${saved.lines[0]}” `
+      + "Those figures were the mean of each site's own percent. The figures now divide the total snow water by the total normal, as the snowpack page does."],
+    sections: entry.sections.map((each, at) => at === index ? section : each),
+    frame: { ...entry.frame, lines: entry.frame.lines.map((each, at) => at === lineIndex ? frameLine : each) } };
+  const { week: key, published, ...rest } = next;
+  return { week: key, published, corrected, ...rest, caption: captionHead(next) + entry.caption.slice(head.length) };
 }
 
 /** Existing weeks are evidence: a rerun never revises their text or figures. */

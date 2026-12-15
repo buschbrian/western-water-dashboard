@@ -753,6 +753,8 @@ storage charts' weekly model, and a selectable caption and picture download.
 Old pages are never recomputed from today's payloads. Atom and JSON Feed 1.1
 are available at `feed.xml` and `feed.json`, with 52 newest entries and
 permanent page URLs as item identities. Older pages remain in the archive.
+A corrected week shows its note on the page and in the caption, and its
+`corrected` time is the feeds' updated time (ADR-176).
 The seven main data-page addresses advertise the feeds with alternate links.
 
 The weekly picture uses `build/share-frame.ts`, with frame kind `weekly`.
