@@ -117,6 +117,13 @@ export default defineConfig({
   build: {
     outDir,
     emptyOutDir: true,
+    /* Calcite 5.2 defines its color tokens with CSS `light-dark(...)`. Vite's
+     * default CSS target asks LightningCSS to polyfill `light-dark(...)` with
+     * `--lightningcss-light`/`--lightningcss-dark` toggles, which are omitted
+     * across separate stylesheets so every token degrades to two concatenated
+     * colours (e.g. `#0000#fff0`, invalid CSS). ArcGIS Maps SDK 5.2 already
+     * requires evergreen browsers where `light-dark()` is native. */
+    cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"],
     rollupOptions: {
       input: Object.fromEntries(published.pages
         .map((page) => [page.replace(/\.html$/, ""), resolve(root, page)]))
