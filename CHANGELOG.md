@@ -387,6 +387,16 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Two excluded readings are gone from the storage histories** (ADR-116,
+  ADR-160). Homestake's 0 acre-feet on 13 June 2023 and Box Canyon's 60
+  acre-feet on 16 June 2020 were excluded from the summary but stayed in the
+  water-year charts and the CSV. Retained history now applies the exclusions
+  of every provider that has them, and both days are gaps.
+
+- **The compact snow file dates its readings.** Each site in
+  `data/assistant/snow.json` gave its reading's position in the season, such
+  as 74, as the `date`. It is now a calendar date.
+
 - **The weekly snow percent averaged each site's own percent** (ADR-176). It
   now divides the total snow water by the total normal and holds the same floor
   as the snowpack page. Five saved weeks are corrected from the readings they

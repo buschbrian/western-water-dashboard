@@ -329,20 +329,28 @@ RISE_EXCLUDED_READINGS = load_excluded_readings(ADMITTED_RISE_RESERVOIRS_PATH, N
 #: `sensor` and its stamp as the service's UTC instant.
 CWMS_EXCLUDED_READINGS = load_excluded_readings(ADMITTED_CWMS_RESERVOIRS_PATH, None)
 
+#: The zone the admitted Corps series report. A fetch reads it from the
+#: response; a retained observation no longer carries it.
+CWMS_TIME_ZONE = "US/Pacific"
+
 
 def exclude_cached_storage_readings(days: dict, record: dict) -> None:
     """Apply the same reviewed identities to observations retained in a cache.
 
     A newly excluded day is absent from the fetch, which must not leave its
-    old cached value published. CDEC monthly stamps name the month's start;
-    the retained observation already carries the corrected month-end date.
+    old cached value published. Monthly stamps name the month; the retained
+    observation already carries the month-end date. Corps stamps are UTC
+    instants; the retained observation carries the local day.
     """
     source = record["source_key"]
-    table = (RISE_EXCLUDED_READINGS if source == "rise" else
-             CDEC_EXCLUDED_READINGS if source == "cdec" else {})
+    table = {"rise": RISE_EXCLUDED_READINGS, "cdec": CDEC_EXCLUDED_READINGS,
+             "awdb": AWDB_EXCLUDED_READINGS, "cwms": CWMS_EXCLUDED_READINGS}.get(source, {})
     for excluded in table.get(str(record["source_station_id"]), ()):
-        day = pd.Timestamp(excluded["stamp"]).normalize()
-        if source == "cdec" and record["data_frequency"] == "monthly":
+        day = pd.Timestamp(excluded["stamp"])
+        if source == "cwms":
+            day = day.tz_convert(CWMS_TIME_ZONE)
+        day = day.normalize()
+        if source in {"cdec", "awdb"} and record["data_frequency"] == "monthly":
             day += pd.offsets.MonthEnd(0)
         row = days.get(day.date().isoformat())
         if row is not None and row.get("values") == excluded["value"]:

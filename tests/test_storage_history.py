@@ -96,6 +96,42 @@ def test_monthly_cached_exclusion_uses_the_same_calendar_correction(monkeypatch)
     assert merged["values"][0] is None
 
 
+def test_cached_nrcs_exclusion_removes_the_reading_but_keeps_a_correction(monkeypatch):
+    r = {**record("a"), "source_key": "awdb"}
+    previous = H.entry(r, frame(("2025-09-28", 50), ("2025-09-29", 0), ("2025-09-30", 51)))
+    monkeypatch.setattr(H.providers, "AWDB_EXCLUDED_READINGS", {"a": [{"stamp": "2025-09-29", "value": 0}]})
+    assert H.entry(r, frame(("2025-10-01", 52)), previous)["values"] == [50, None, 51, 52]
+    assert H.entry(r, frame(("2025-09-29", 49)), previous)["values"] == [50, 49, 51]
+
+
+def test_monthly_nrcs_exclusion_uses_the_month_end_the_adapter_publishes(monkeypatch):
+    r = {**record("a", "monthly"), "source_key": "awdb"}
+    previous = H.entry(r, frame(("2025-09-30", 99), ("2025-10-31", 12)))
+    monkeypatch.setattr(H.providers, "AWDB_EXCLUDED_READINGS", {"a": [{"stamp": "2025-9", "value": 99}]})
+    assert H.entry(r, frame(("2025-11-30", 13)), previous)["values"][0] is None
+
+
+@pytest.mark.parametrize("stamp", ["2025-09-29T07:00:00+00:00", "2025-09-30T06:00:00+00:00"])
+def test_cached_corps_exclusion_uses_the_local_day_of_a_utc_instant(monkeypatch, stamp):
+    """Midnight and 23:00 Pacific are one local day and two UTC days."""
+    r = {**record("a"), "source_key": "cwms"}
+    previous = H.entry(r, frame(("2025-09-28", 60), ("2025-09-29", 60), ("2025-09-30", 60)))
+    monkeypatch.setattr(H.providers, "CWMS_EXCLUDED_READINGS", {"a": [{"stamp": stamp, "value": 60.0}]})
+    assert H.entry(r, frame(("2025-10-01", 61)), previous)["values"] == [60, None, 60, 61]
+
+
+def test_no_published_history_holds_a_reviewed_exclusion():
+    current = H.read(H.DIRECTORY / "current.json")["reservoirs"]
+    archives = [H.read(H.DIRECTORY / location["archive"])["reservoir"]
+                for location in H.read(H.DIRECTORY / "index.json")["stations"].values()
+                if location["archive"]]
+    for value in current + archives:
+        days = H.daily.decode(value, ("values",))
+        before = {day: row["values"] for day, row in days.items()}
+        H.providers.exclude_cached_storage_readings(days, value)
+        assert {day: row["values"] for day, row in days.items()} == before, value["name"]
+
+
 def test_verified_actions_artifact_merges_without_losing_local_stations(tmp_path):
     source, destination = tmp_path / "artifact", tmp_path / "local"
     H.publish([record("a")], {"a": frame(("2025-09-29", 10), ("2025-10-01", 12))}, "2025-10-03", source)

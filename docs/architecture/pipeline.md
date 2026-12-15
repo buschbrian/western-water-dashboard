@@ -395,8 +395,9 @@ IDs to SHA-256-named archives of finished years; `current.json` carries the
 current water year across stations. Values are dense daily positions with
 null gaps, in acre-feet, with cadence and provider metadata. Provider-owned
 cache exclusion logic removes a newly reviewed raw day/value identity from
-stored history too, using the same CDEC month-end correction; a corrected
-value on that day remains valid. The writer merges
+stored history too, for every provider with an exclusion table, using the
+month-end date of a monthly reading and the local day of a Corps instant; a
+corrected value on that day remains valid. The writer merges
 reported dates, preserves unrequested and withdrawn stations, and rolls over
 unfetched stations as well. An unreadable stored file fails rather than
 silently replacing its past. Archives have no daily timestamp and are written
