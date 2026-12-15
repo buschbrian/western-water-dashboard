@@ -37,7 +37,9 @@ export function rankingRecords(rows: readonly TableRow[]): OverviewChartRecord[]
         storageAf: row.storageAf ?? 0,
         capacityAf: row.capacityAf ?? 0,
         classLabel: found?.label ?? "Not reported",
-        classColor: found?.color ?? STALE_COLOR
+        classColor: found?.color ?? STALE_COLOR,
+        lon: row.lon,
+        lat: row.lat
       };
     });
 }

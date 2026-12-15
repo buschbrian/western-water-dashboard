@@ -282,14 +282,24 @@ export function renderShell(root: HTMLElement): void {
                      moved out of above the reservoir list. -->
                 <div class="table-tools">
                   <p class="table-caption" data-table="caption" role="status" aria-live="polite"></p>
-                  <calcite-button data-table="export" appearance="outline" icon-start="export"
-                    scale="s">
-                    Download these rows (CSV file)
-                  </calcite-button>
-                  <calcite-button data-table="geojson" appearance="outline" icon-start="export"
-                    scale="s">
-                    Download these points (GeoJSON file)
-                  </calcite-button>
+                  <div class="table-actions">
+                    <calcite-button id="table-map-filter" appearance="outline" kind="neutral"
+                      icon-start="extent-filter" scale="s" aria-pressed="false">
+                      Only reservoirs on the map
+                    </calcite-button>
+                    <calcite-button id="table-selection-filter" appearance="outline" kind="brand"
+                      icon-start="selection-filter" scale="s" aria-pressed="false" hidden>
+                      Only selected on the map
+                    </calcite-button>
+                    <calcite-button data-table="export" appearance="outline" icon-start="export"
+                      scale="s">
+                      Download these rows (CSV file)
+                    </calcite-button>
+                    <calcite-button data-table="geojson" appearance="outline" icon-start="export"
+                      scale="s">
+                      Download these points (GeoJSON file)
+                    </calcite-button>
+                  </div>
                 </div>
                 <!-- Its own scroller. The page is tested at 360px and may not
                      scroll sideways at any width, and six columns of numbers

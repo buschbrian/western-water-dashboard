@@ -116,30 +116,41 @@ describe("SDK architecture boundaries", () => {
   it("ships the small local Calcite asset contract used by the shell", async () => {
     const icons = [
       "absoluteElevation",
-      "arrowRightLeft", "basemap", "brightness", "chevronDown", "chevronsRight", "cursorSelection",
+      "arrowRightLeft", "basemap", "blank", "brightness", "check", "chevronDown", "chevronRight",
+      "chevronsRight", "chevronUp", "clearSelection", "cursorMarquee", "cursorMinus",
+      "cursorPlus", "cursorSelection",
       /* The shell panel's resize handle. It arrived with `resizable` on the
        * table row, and its absence was a 404 and a console error on every
        * width rather than a missing glyph -- which is why this list is a
        * test and not a comment. */
-      "dragResizeVertical", "erase",
+      "dragResizeVertical", "ellipsis", "erase",
       /* The compass needle and the locate control's two states. Same trap as
        * the resize handle: switching a component on pulls in an icon that is
        * a 404 and a console error at every width, not a missing glyph. */
       "compassNeedle", "gpsOff", "gpsOn",
       "exclamationMarkTriangle",
-      "export", "extentFilter", "fullScreen", "fullScreenExit", "gauge", "hamburger", "home",
-      "information", "legend", "magnifyingGlass", "map", "minus", "plus", "question",
-      "graphTimeSeries", "rain", "rotate", "selectionFilter", "slidersHorizontal", "snow",
-      "table", "waterDrop", "x", "zoomInFixed", "zoomOutFixed"
+      "export", "extentFilter", "filter", "fullScreen", "fullScreenExit", "gauge", "hamburger", "home",
+      "information", "lassoSelect", "layers", "legend", "magnifyingGlass", "map", "minus",
+      "overwriteFeatures", "pan", "plus", "polygonSelect", "question",
+      "graphTimeSeries", "rain", "rotate", "search", "select", "selection", "selectionFilter",
+      "selectionSet", "slidersHorizontal", "snow",
+      "table", "viewHide", "viewVisible", "waterDrop", "x", "zoomInFixed", "zoomOutFixed",
+      "zoomToObject"
     ];
     const messages = [
-      "action", "action-bar", "action-group", "button", "notice", "panel", "popover",
+      "action", "action-bar", "action-group", "button", "chip", "combobox", "flow-item",
+      "input", "list", "list-item", "notice", "panel", "popover",
       "scrim", "select", "sheet", "shell-panel", "slider"
     ];
     const paths = [
-      ...icons.flatMap((icon) => [16, 24, 32].map((size) => {
-        const fill = icon === "exclamationMarkTriangle" ? "F" : "";
-        return resolve(root, `public/assets/icon/${icon}${size}${fill}.json`);
+      ...icons.flatMap((icon) => [16, 24, 32].flatMap((size) => {
+        if (icon === "exclamationMarkTriangle") {
+          return [
+            resolve(root, `public/assets/icon/${icon}${size}.json`),
+            resolve(root, `public/assets/icon/${icon}${size}F.json`)
+          ];
+        }
+        return [resolve(root, `public/assets/icon/${icon}${size}.json`)];
       })),
       ...messages.map((component) =>
         resolve(root, `public/assets/${component}/t9n/messages.en.json`))

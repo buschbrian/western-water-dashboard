@@ -145,6 +145,12 @@ interface DashboardReady {
   /** The subtotal's percent of normal: null with no subtotal, on a past
    * month, and when none of its reservoirs has the chosen period. */
   subtotalNormal?: number | null;
+  /** True when the 5.2 keyboard map Focus Region shortcut (`Shift+Alt+O`) is enabled. */
+  focusRegionShortcut?: boolean;
+  /** Count of reservoirs currently held in the map view's `selectionManager`. */
+  mapSelected?: number;
+  /** True while the bottom table and ranking chart are limited to the visible map area. */
+  tableExtentFilter?: boolean;
 }
 
 interface Window {

@@ -21,7 +21,15 @@ import {
 import { followBasemapReference } from "../arcgis/basemap-reference";
 import { THEME_CHANGE_EVENT, effectiveThemeNow } from "./theme";
 import type { DrainageAreaBox, DrainageScope } from "../data/boundaries";
-import { findReservoir, type SelectionStore } from "../state/selection";
+import {
+  boundsFromExtent,
+  pickFocusReservoirs,
+  reservoirsFromObjectIds,
+  summarizeSelectedReservoirs,
+  type ExtentLike,
+  type MapBounds
+} from "../state/map-selection";
+import { findReservoir, reservoirLabel, type SelectionStore } from "../state/selection";
 import type { NullableNumber, Reservoir } from "../types";
 import {
   MAP_MAX_ZOOM,
@@ -42,6 +50,11 @@ import {
   type HighlightView,
   type HoverResolution
 } from "./map-hover";
+import {
+  selectionOnFirstExpand,
+  type SelectionManagerLike,
+  type SelectionToolsHandle
+} from "./selection-tools";
 
 import {
   createHighlightLayer,
@@ -101,6 +114,10 @@ export interface MapStatus {
   navigationBounds: boolean;
   /** The closest the reader is allowed to zoom out. */
   minZoom: number;
+  /** True when ArcGIS 5.2 keyboard map Focus Region (`Shift+Alt+O`) is enabled. */
+  focusRegionShortcut: boolean;
+  /** Count of reservoirs currently held in the view's `selectionManager`. */
+  mapSelected: number;
 }
 
 export interface MapController {
@@ -141,6 +158,12 @@ export interface MapController {
    * function's caller.
    */
   setOpeningExtent(box: DrainageAreaBox): void;
+  /** Current visible map bounds in geographic coordinates, or null before ready. */
+  currentBounds(): MapBounds | null;
+  /** Subscribes to settled map viewport changes for extent-synced surfaces. */
+  onExtentChange(listener: (bounds: MapBounds | null) => void): () => void;
+  /** Subscribes to multi-reservoir selection changes from `SelectionManager`. */
+  onMapSelectionChange(listener: (selected: readonly Reservoir[]) => void): () => void;
 }
 
 /** What excluded reservoirs look like: present, readable, clearly not chosen. */
@@ -196,6 +219,8 @@ function setMapStageInsets(padding: ViewPadding): void {
   stage.style.setProperty("--map-bottom-inset", `${padding.bottom}px`);
 }
 
+type ScreenRectLike = { x: number; y: number; width: number; height: number };
+
 type MapElement = HTMLElement & {
   map?: ArcGISMap | null;
   basemap?: unknown;
@@ -203,6 +228,9 @@ type MapElement = HTMLElement & {
   constraints?: unknown;
   padding?: ViewPadding;
   zoom?: number;
+  focusRegion?: ScreenRectLike | null;
+  focusRegionShortcutEnabled?: boolean | undefined;
+  focusRegionVisible?: boolean;
   goTo?(target: GoToTarget, options?: { animate?: boolean; duration?: number; easing?: string }):
     Promise<unknown>;
   extent?: unknown;
@@ -210,8 +238,11 @@ type MapElement = HTMLElement & {
     whenLayerView(layer: unknown): Promise<unknown>;
     container?: HTMLElement | null;
     ready?: boolean;
+    interacting?: boolean;
     zoom?: number;
+    extent?: ExtentLike | null;
     padding?: ViewPadding;
+    selectionManager?: SelectionManagerLike | null;
     constraints?: {
       geometry?: unknown;
       effectiveMinZoom?: number;
@@ -219,7 +250,7 @@ type MapElement = HTMLElement & {
     goTo?(target: GoToTarget, options?: { animate?: boolean; duration?: number; easing?: string }):
       Promise<unknown>;
   };
-  hitTest(target: { x: number; y: number }, options?: { include?: unknown }): Promise<{
+  hitTest(target: { x: number; y: number } | ScreenRectLike, options?: { include?: unknown }): Promise<{
     results: { type: string; graphic?: HitGraphic; layer?: { id?: string } | null }[];
   }>;
 };
@@ -311,13 +342,18 @@ function wirePointerSelection(
   element: MapElement,
   selection: SelectionStore,
   drawn: () => readonly Reservoir[],
-  layer: () => FeatureLayer | null
+  layer: () => FeatureLayer | null,
+  isToolActive: () => boolean
 ): void {
   let request = 0;
   /* The immediate event is intended for direct feedback. Waiting for the
    * delayed click made the opening map feel inert, especially while the
    * component was still settling its own gesture recognizers. */
   element.addEventListener("arcgisViewImmediateClick", (event) => {
+    /* While a spatial selection tool (rectangle, lasso, polygon, point) is
+     * active, the toolbar owns map pointer gestures so drawing a selection
+     * never clears or replaces it with a bare basemap click. */
+    if (isToolActive()) return;
     const screenPoint = eventPoint(event);
     if (!screenPoint) return;
     const targetLayer = layer();
@@ -374,6 +410,12 @@ export async function loadMap(
   });
 
   const element = document.createElement("arcgis-map") as MapElement;
+  element.id = "storage-map";
+  /* ArcGIS 5.2 keyboard Focus Region (`Shift+Alt+O` to open, arrows to pan,
+   * `Shift+Alt+Up/Down` to resize, `Enter` to select). Explicitly enabled
+   * because this page uses `Reservoir details` instead of the SDK popup. */
+  element.focusRegionShortcutEnabled = true;
+  element.setAttribute("aria-keyshortcuts", "Shift+Alt+O");
   /* The comparison MapView supplies padding in its constructor, before its
    * opening extent is resolved. Do the same through the map component's
    * equivalent property: setting padding only after ready makes the SDK fit
@@ -425,12 +467,102 @@ export async function loadMap(
     <arcgis-expand slot="top-left" id="basemap-expand" close-on-esc
       expand-icon="basemap" expand-tooltip="Map background"></arcgis-expand>
     <arcgis-fullscreen slot="top-left"></arcgis-fullscreen>
+    <arcgis-expand slot="top-left" id="selection-expand" close-on-esc
+      expand-icon="selection-set" expand-tooltip="Select reservoirs on the map"></arcgis-expand>
     <arcgis-scale-bar slot="bottom-right" unit="dual"></arcgis-scale-bar>`;
   /* The gallery is put in the expand when a reader first opens it: built
    * with the page, it downloaded every background's thumbnail on every load
    * (`basemap-gallery.ts`). */
-  const basemapExpand = element.querySelector("arcgis-expand");
-  if (basemapExpand) void galleryOnFirstExpand(basemapExpand);
+  const basemapExpand = element.querySelector("#basemap-expand");
+  if (basemapExpand) void galleryOnFirstExpand(basemapExpand as never);
+  const selectionExpand = element.querySelector("#selection-expand");
+  let selectionTools: SelectionToolsHandle | null = null;
+  let selectionManagerWired = false;
+  let syncingSelectionManager = false;
+  let currentPercentOf: ((reservoir: Reservoir) => NullableNumber) | undefined;
+  let mapSelectedReservoirs: Reservoir[] = [];
+  const extentListeners = new Set<(bounds: MapBounds | null) => void>();
+  const mapSelectionListeners = new Set<(selected: readonly Reservoir[]) => void>();
+  let extentTimer = 0;
+
+  const notifyMapSelection = (selected: Reservoir[]): void => {
+    mapSelectedReservoirs = selected;
+    status.mapSelected = selected.length;
+    if (window.__dashboardReady) window.__dashboardReady.mapSelected = selected.length;
+    const summary = summarizeSelectedReservoirs(selected, drawn, currentPercentOf);
+    selectionTools?.updateSummary(summary.sentence);
+    mapSelectionListeners.forEach((listener) => listener(selected));
+  };
+
+  const wireSelectionManager = (): void => {
+    const manager = element.view?.selectionManager;
+    if (!manager || selectionManagerWired) return;
+    selectionManagerWired = true;
+    if (reservoirLayer) manager.sources = [reservoirLayer];
+    manager.on("selection-change", () => {
+      if (!reservoirLayer) {
+        notifyMapSelection([]);
+        return;
+      }
+      const ids = manager.getSelection(reservoirLayer) ?? [];
+      const selected = reservoirsFromObjectIds(drawn, ids);
+      notifyMapSelection(selected);
+      if (!syncingSelectionManager && selected.length === 1) {
+        selection.set(reservoirLabel(selected[0]!, drawn), { source: "map" });
+      }
+    });
+    selectionTools?.setLayer(reservoirLayer);
+  };
+
+  if (selectionExpand) {
+    selectionTools = selectionOnFirstExpand(selectionExpand as never, {
+      mapElement: element,
+      getLayer: () => reservoirLayer,
+      getSelectionManager: () => element.view?.selectionManager ?? null,
+      onInspectReservoir: (name) => selection.set(name, { source: "map" }),
+      initialSummary: () => summarizeSelectedReservoirs(
+        mapSelectedReservoirs, drawn, currentPercentOf).sentence
+    });
+  }
+
+  element.addEventListener("arcgisViewFocusRegionSelect", (event) => {
+    (event as CustomEvent<{ preventDefault?: () => void }>).detail?.preventDefault?.();
+    const region = element.focusRegion;
+    const targetLayer = reservoirLayer;
+    if (!region || !targetLayer) return;
+    void element.hitTest(region, { include: targetLayer }).then((response) => {
+      if (reservoirLayer !== targetLayer) return;
+      const picked = pickFocusReservoirs(drawn, response.results);
+      const manager = element.view?.selectionManager;
+      if (manager) {
+        syncingSelectionManager = true;
+        try {
+          if (picked.objectIds.length > 0) manager.replace(targetLayer, picked.objectIds);
+          else manager.clear();
+        } finally {
+          syncingSelectionManager = false;
+        }
+      }
+      const primary = picked.reservoirs[0];
+      selection.set(primary ? reservoirLabel(primary, drawn) : null, { source: "map" });
+    }).catch((error: unknown) => {
+      console.warn("The map could not answer a keyboard selection:", error);
+    });
+  });
+
+  element.addEventListener("arcgisViewKeyUp", () => {
+    selectionTools?.syncFocusRegion(Boolean(element.focusRegionVisible));
+  });
+
+  element.addEventListener("arcgisViewChange", () => {
+    window.clearTimeout(extentTimer);
+    extentTimer = window.setTimeout(() => {
+      if (element.view?.interacting) return;
+      const bounds = boundsFromExtent(element.view?.extent);
+      extentListeners.forEach((listener) => listener(bounds));
+    }, 220);
+  });
+
   element.addEventListener("arcgisViewReadyChange", () => {
     /* Not `{ once: true }` any more, and guarded on the view's own `ready`
      * flag: this event also fires for the transition *out* of ready, which
@@ -440,6 +572,7 @@ export async function loadMap(
     settleMapHost();
     syncPadding();
     syncConstraintStatus();
+    wireSelectionManager();
     if (pendingSelection) easeToSelection(pendingSelection);
   });
   element.addEventListener("arcgisViewReadyError", () => {
@@ -508,7 +641,13 @@ export async function loadMap(
       window.__dashboardReady.drainageStorageLevel = drainageLevel;
     }
   };
-  wirePointerSelection(element, selection, () => drawn, () => reservoirLayer);
+  wirePointerSelection(
+    element,
+    selection,
+    () => drawn,
+    () => reservoirLayer,
+    () => Boolean(selectionTools?.isDrawing())
+  );
   /* Hover, on the shared wiring the snow and drought maps also use. The
    * card is the one the shell template already places inside `.map-stage`;
    * the include is the layer itself rather than an array, and the browser
@@ -608,7 +747,9 @@ export async function loadMap(
     selectionOnTop: false,
     navigationBounds: (element.constraints as { geometry?: unknown } | undefined)
       ?.geometry !== undefined,
-    minZoom: MAP_MIN_ZOOM
+    minZoom: MAP_MIN_ZOOM,
+    focusRegionShortcut: element.focusRegionShortcutEnabled === true,
+    mapSelected: 0
   };
   /* The callback above needs the status object, which does not exist until
    * here. Handing it over now keeps the field current on every later
@@ -662,6 +803,23 @@ export async function loadMap(
     const reservoir = findReservoir(drawn, name);
     showHighlight(highlightLayer, reservoir, drawn);
     easeToSelection(reservoir);
+    const manager = element.view?.selectionManager;
+    if (!manager || !reservoirLayer) return;
+    /* Keep multi-reservoir selections intact while inspecting one member of
+     * that set from the selection list; otherwise mirror the active single
+     * reservoir into `selectionManager` so list, chart, and map agree. */
+    if (reservoir && mapSelectedReservoirs.length > 1
+      && mapSelectedReservoirs.includes(reservoir)) {
+      return;
+    }
+    const oid = reservoir ? drawn.indexOf(reservoir) + 1 : 0;
+    syncingSelectionManager = true;
+    try {
+      if (oid > 0) manager.replace(reservoirLayer, [oid]);
+      else manager.clear();
+    } finally {
+      syncingSelectionManager = false;
+    }
   });
 
   /* Kept current: the panels open and close, and the window resizes. A
@@ -737,10 +895,17 @@ export async function loadMap(
       if (reservoirLayer) map.remove(reservoirLayer);
       reservoirLayerView = null;
       const result = createReservoirLayer(reservoirs, percentOf);
+      currentPercentOf = percentOf;
       drawn = reservoirs;
       refreshAreaStorage();
       reservoirLayer = result.layer;
       map.add(result.layer);
+      const manager = element.view?.selectionManager;
+      if (manager) {
+        manager.sources = [result.layer];
+        notifyMapSelection([]);
+      }
+      selectionTools?.setLayer(result.layer);
       /* Added after the points so a selected reservoir is not covered by
        * the reservoir drawn next to it -- and re-added on every draw, not
        * only the first. Adding it once put it above the opening layer and
@@ -772,8 +937,13 @@ export async function loadMap(
     },
     setFilter: applyFilter,
     setPercents(percentOf) {
+      currentPercentOf = percentOf;
       if (!reservoirLayer) return;
       updateReservoirPercents(reservoirLayer, drawn, percentOf);
+      if (mapSelectedReservoirs.length > 0) {
+        const summary = summarizeSelectedReservoirs(mapSelectedReservoirs, drawn, currentPercentOf);
+        selectionTools?.updateSummary(summary.sentence);
+      }
     },
     drawDrainageAreas({ level, areas }) {
       if (drainageLayer) map.remove(drainageLayer);
@@ -822,6 +992,17 @@ export async function loadMap(
       // through, so the corner order and spatial reference cannot drift
       // between the fixed default and a reader's chosen override.
       element.extent = mapExtentFromBox(box);
+    },
+    currentBounds() {
+      return boundsFromExtent(element.view?.extent);
+    },
+    onExtentChange(listener) {
+      extentListeners.add(listener);
+      return () => { extentListeners.delete(listener); };
+    },
+    onMapSelectionChange(listener) {
+      mapSelectionListeners.add(listener);
+      return () => { mapSelectionListeners.delete(listener); };
     }
   };
 }
