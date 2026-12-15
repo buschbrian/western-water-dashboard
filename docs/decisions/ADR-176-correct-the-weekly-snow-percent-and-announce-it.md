@@ -1,6 +1,6 @@
 # ADR-176: Correct the weekly snow percent and announce it
 
-- Status: Proposed
+- Status: Accepted (Brian Busch, 2026-12-15)
 - Date: 2026-12-15
 - Extends: ADR-081 (summed ratio), ADR-121 (denominator floor), ADR-163 (saved weeks)
 
