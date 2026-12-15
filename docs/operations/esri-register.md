@@ -6,20 +6,20 @@ reported with a reproduction. Kept current: when a workaround is added or
 removed, its row changes here in the same commit. Upstream-watch issues #16
 and #17 track re-measurement on each SDK upgrade.
 
-Status as of 2026-10-24 (release 1.1.1). Nothing is filed with Esri yet.
+Status as of 2026-12-15 (ArcGIS 5.2.13 + Calcite 5.2.2 upgrade). E1, E3 and E19 are resolved on 5.2.13 / 5.2.2 and their workarounds removed. Nothing is filed with Esri yet.
 Drafts ready to file are in [`esri-reports/`](esri-reports/): E1 so far. The
 other rows marked "yes" need a draft; E6, E7 and E10 need an isolated
-reproduction first, and E9 needs re-measuring on 5.1.27.
+reproduction first, and E9 needs re-measuring on 5.2.13.
 
-Observed on: @arcgis/core, map-components, charts-components, common-components 5.1.27; @esri/calcite-components 5.1.2 (pinned `~5.1.2`, package.json:31). Sources: package.json, src/, tests/smoke-modern.mjs, index.html and sibling pages, docs/decisions, CLAUDE.md, issues #16/#17/#23, commits 0c83ae3, 1dbcd12, 32ec91c. Line numbers are from the working tree on 2026-10-24. Nothing was re-reproduced for this register; "measured" means the repo's own commit or comment says so.
+Observed on: @arcgis/core, map-components, charts-components, common-components 5.2.13; @esri/calcite-components 5.2.2. Sources: package.json, src/, tests/smoke-modern.mjs, index.html and sibling pages, docs/decisions, CLAUDE.md, issues #16/#17/#23, commits 0c83ae3, 1dbcd12, 32ec91c.
 
 ## Summary
 
 | ID | Product | Symptom | Our workaround | File | Report? |
 |---|---|---|---|---|---|
-| E1 | charts-components 5.1.27 + Calcite 5.2 | `Unknown color syntax: light-dark(...)`; legend, no marks | Pin Calcite `~5.1.2`; test guard; drawn check with fallback message | package.json:31, src/architecture.test.ts:98-105, src/overview-charts.ts (`hasDrawingSurface`) | yes |
-| E2 | charts-components | `aria-prohibited-attr`: inner div has `aria-label`, no role | Axe exception | tests/smoke-modern.mjs:387-389 | yes |
-| E3 | Calcite 5.1.x slider | Handle `role="slider"` has no accessible name | Write `aria-label` onto handle | src/ui/slider-label.ts:38-68; src/snow.ts:470-473 | yes |
+| E1 | charts-components 5.1.27 + Calcite 5.2 | `Unknown color syntax: light-dark(...)`; legend, no marks | **Resolved in 5.2.13** (`getCssColor` resolves `light-dark()`); pin removed, drawn check retained | package.json, src/architecture.test.ts, src/overview-charts.ts | resolved |
+| E2 | charts-components 5.2.13 | `aria-prohibited-attr`: inner div has `aria-label`, no role (re-measured 5.2.13: still present) | Axe exception | tests/smoke-modern.mjs | yes |
+| E3 | Calcite 5.1.x slider | Handle `role="slider"` has no accessible name | **Resolved in Calcite 5.2.2** (`label` forwards to `[role="slider"]`); `slider-label.ts` deleted | src/snow.ts, src/ui/shell-template.ts | resolved |
 | E4 | charts-components | Needs `https://*.arcgis.com` in script-src (worker code) | Permissive CSP | index.html:27 (all pages) | yes (enhancement) |
 | E5 | charts-components | Compiles JSON schemas with `new Function` | `'unsafe-eval'` in CSP | index.html:27 | yes (enhancement) |
 | E6 | charts-components | `arcgisRenderingComplete` sometimes never fires, and can arrive late | 8 s and 30 s deadlines; verdict from the drawing surface | src/overview-charts.ts (`mountChart`) | yes |
@@ -35,7 +35,7 @@ Observed on: @arcgis/core, map-components, charts-components, common-components 
 | E16 | Calcite label/navigation/sheet | Styling and clipping surprises | CSS tokens | docs/architecture/frontend.md:259-282 | no |
 | E17 | map-components | `arcgis-basemap-gallery` fetches portal group on connect | Add on first expand | docs/architecture/frontend.md:100-104; src/ui/basemap-gallery.ts:28 | no |
 | E18 | Headless Chromium + ArcGIS canvas | Blank canvas | Real browser for visual checks | CLAUDE.md:34-36 | unclear |
-| E19 | charts-components peer range | `^5.1.1` admits Calcite 5.2 which it cannot draw under | Pin (E1) | package.json | yes (with E1) |
+| E19 | charts-components peer range | `^5.1.1` admits Calcite 5.2 which it cannot draw under | **Resolved in 5.2.13** (peer `^5.2.2`, all 5 Esri peers locked on 5.2) | package.json, src/architecture.test.ts | resolved |
 | E20 | map-components 5.1.27 scale bar | Label contrast depends on tiles through a transparent background | Opaque `--app-surface-raised` background | src/styles/app.css (`arcgis-scale-bar`) | yes |
 
 Not defects (do not file): see the last section.

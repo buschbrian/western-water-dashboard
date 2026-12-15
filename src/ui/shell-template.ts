@@ -139,7 +139,7 @@ function panelContents(suffix: string): string {
         <h3 id="months-${suffix}">Storage over the last year</h3>
         <p class="month-current" data-month="label" role="status" aria-live="polite"></p>
         <calcite-slider data-month="slider" min="0" max="12" step="1" value="12"
-          label="Month to show"></calcite-slider>
+          label="Month to show on the map"></calcite-slider>
         <calcite-button data-month="now" appearance="outline" icon-start="rotate"
           width="full" scale="s" hidden>
           Back to the newest reading
