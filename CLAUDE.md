@@ -21,22 +21,9 @@ This file adds only what is specific to working here as Claude.
   `verify:frontend`, `verify:pipeline`, `verify:browser`, `verify:all` — and
   state which one you ran before calling work complete. Do not assemble your own
   command list.
-- **Browser suites need Playwright and a Chromium binary.** Prefer an installed
-  Chrome through `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`; restore Playwright with
-  `npm install --no-save --no-package-lock playwright` rather than adding it to
-  the lockfile.
+- For browser checks, follow the [local prerequisites](docs/operations/verification.md#browser-prerequisites).
+  Use the existing suite with system Chrome and Chrome DevTools MCP for visual inspection.
 - **Python runs from the checked-in virtual environment** where one exists:
   `.venv/bin/python -m pytest tests/ -q`.
-- **Headless Chromium renders the ArcGIS canvas blank**, so a Playwright
-  screenshot is not evidence that a map drew. Say so rather than implying a
-  visual check happened.
-- **A real browser does draw it**, and the in-app browser pane is one. The map
-  renders there in full -- basemap, drainage boundaries, every reservoir
-  circle -- so a genuine visual check *is* available for the one thing the
-  smoke suites cannot judge. What it costs: the view needs roughly half a
-  minute to settle, the canvas lives inside the map component's shadow root so
-  a bare `document.querySelectorAll("canvas")` finds nothing, and `view.updating`
-  stays true forever once the portal request is refused (ADR-004) even with
-  every layer view settled -- read the layer views, not the view. A capture
-  taken while the pane is hidden can be a stale frame, so confirm the pane is
-  showing before believing a screenshot that looks half-drawn.
+- For map rendering or hover, follow the [visible map checks](docs/operations/verification.md#two-things-automated-tests-cannot-do).
+  Report which layers you actually saw and which checks remain unverified.
