@@ -345,6 +345,7 @@ basin-days differed from the ratio of sums by more than ten points. A
 site-day contributes when it has both a reading and a median; a site with
 real snow where none is normal belongs in the numerator. The per-site
 percentage stays a per-site statistic and keeps its own zero-normal guard.
+The weekly figures read the same region curve and the same floor (ADR-176).
 
 **A ratio needs a denominator worth dividing by, and October does not have
 one.** Where the summed normal behind a day's mean is under an inch

@@ -451,6 +451,12 @@ unchanged, even if the inputs have since changed. Original figures, wording,
 source dates and caption are saved together. Invalid stored history fails
 rather than silently starting a new ledger.
 
+A saved figure that was wrong by the project's own method when it was saved can
+be corrected in the open (ADR-176). `--correct-snow` recomputes the snow words
+of each saved week from the `snowpack.json` in the commit that saved it, adds a
+note that quotes the first figures, and stamps `corrected`. It needs the full
+git history and is run by hand; a second run changes nothing.
+
 The separate **Publish weekly figures** workflow runs Mondays at 15:00 UTC,
 shares `refresh-data-<ref>` concurrency with daily refresh, and commits only
 the ledger. Its successful main-branch run triggers Pages explicitly because

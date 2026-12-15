@@ -149,12 +149,9 @@ export function describeSnow(snow: WeeklySnow): string[] {
 /**
  * "196 reservoirs", or nothing at all when there is nothing to count.
  *
- * Zero is the case worth handling. In August every snow site has melted out,
- * so no site has a value to compare against normal and the count is a true
- * zero -- and "Mountain snow — 0 reporting sites" reads as a network failure
- * rather than as summer. The section's own lines already explain melt-out;
- * the heading falls back to the plain name rather than asserting a number
- * that means something else to a reader than it does to the code.
+ * Zero is the case worth handling: "Mountain snow — 0 reporting sites" reads
+ * as a network failure. The section's own lines say why there is no figure;
+ * the heading falls back to the plain name rather than asserting a zero.
  */
 function countOf(value: number | null | undefined, noun: string): string | null {
   if (value === null || value === undefined || !Number.isFinite(value) || value <= 0) {
@@ -222,6 +219,11 @@ export interface WeeklySection {
   lines: string[];
 }
 
+export function snowSection(snow: WeeklySnow): WeeklySection {
+  return { heading: headingWith("Mountain snow, whole region",
+    countOf(snow?.reporting, "reporting site")), lines: describeSnow(snow) };
+}
+
 /** The whole digest, in the order a reader wants it: what happened, who
  * moved, then the two contexts. */
 export function describeWeek(summary: WeeklySummary): WeeklySection[] {
@@ -240,9 +242,7 @@ export function describeWeek(summary: WeeklySummary): WeeklySection[] {
       lines: describeStorage(summary.storage) },
     { heading: "The week's movers, same reservoirs",
       lines: describeMovers(summary.storage) },
-    { heading: headingWith("Mountain snow, whole region",
-        countOf(summary.snow?.reporting, "reporting site")),
-      lines: describeSnow(summary.snow) },
+    snowSection(summary.snow),
     { heading: headingWith("Drought, whole region",
         countOf(summary.drought?.units, "drainage area")),
       lines: describeDrought(summary.drought) }

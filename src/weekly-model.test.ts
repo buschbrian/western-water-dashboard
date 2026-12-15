@@ -7,7 +7,8 @@
  * way of being unavailable that a naive implementation would report as zero.
  */
 import { describe, expect, it } from "vitest";
-import { readDroughtCoverage, readPayload, readSnowpack } from "./data/payload-fixture";
+import { readDroughtCoverage, readPayload, readSnowpack, readSnowpackSeasonFixture } from "./data/payload-fixture";
+import { percentIsMeaningful, regionCurve } from "./snow-model";
 import type { Reservoir, SnowpackPayload } from "./types";
 import { weeklyDrought, weeklyScopeText, weeklySnow, weeklyStorage, weeklySummary } from "./weekly-model";
 
@@ -155,6 +156,41 @@ describe("the snow half of the week", () => {
 
     expect(week.comparable).toBe(true);
     expect(week.percentNow).toBeCloseTo(270, 6);
+  });
+
+  /* ADR-176: one shallow site at 800% of a small normal must not outvote the
+   * deep ones, and snow where none is normal still counts as water. */
+  it("divides the summed water by the summed normals once", () => {
+    const base = readSnowpack();
+    const day = (inches: number, normal: number) => [
+      ["2026-12-06", inches, normal], ["2026-12-13", inches, normal]
+    ] as SnowpackPayload["sites"][number]["series"];
+    const sites = [
+      ...Array.from({ length: 18 }, () => day(10, 10)), day(0.8, 0.1), day(1.2, 0)
+    ].map((series, index) => ({ ...base.sites[0]!, station: `mixed-${index}`, series }));
+    const week = weeklySnow({ ...base, sites });
+
+    // (18 × 10 + 0.8 + 1.2) / (18 × 10 + 0.1); the mean of ratios is 136.8%.
+    expect(week.percentNow).toBeCloseTo(101.1, 6);
+    expect(week.reporting).toBe(20);
+  });
+
+  it("states the snowpack page's own figure for each end of the week", () => {
+    const payload = readSnowpackSeasonFixture();
+    const curve = new Map(regionCurve(payload).map((point) => [point.date, point]));
+    let compared = 0;
+    for (const end of ["2026-01-15", "2026-03-01", "2026-04-15"]) {
+      const sites = payload.sites.map((site) => ({
+        ...site, series: site.series.filter(([date]) => date <= end)
+      }));
+      const week = weeklySnow({ ...payload, sites });
+      const point = curve.get(week.day!)!;
+      expect(week.day).toBe(end);
+      expect(week.percentNow).toBe(percentIsMeaningful(point) ? point.percent : null);
+      expect(week.reporting).toBe(point.reportingSites);
+      if (week.comparable) compared += 1;
+    }
+    expect(compared).toBeGreaterThan(0);
   });
 });
 

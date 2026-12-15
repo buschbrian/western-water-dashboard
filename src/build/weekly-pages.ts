@@ -9,6 +9,7 @@ const BASE = `https://${SITE_ADDRESS}`;
 const TITLE = "Western Water Dashboard weekly figures";
 const FEED_LIMIT = 52;
 const slug = (entry: WeeklyDigestEntry): string => `weekly-${entry.week}`;
+const updated = (entry: WeeklyDigestEntry): string => entry.corrected ?? entry.published;
 const address = (entry: WeeklyDigestEntry): string => `${BASE}/share/${slug(entry)}.html`;
 
 export function weeklyFeeds(ledger: WeeklyDigestLedger): { atom: string; json: string } {
@@ -20,16 +21,17 @@ export function weeklyFeeds(ledger: WeeklyDigestLedger): { atom: string; json: s
     authors: [{ name: "Western Water Dashboard", url: BASE }],
     items: newest.map((entry) => ({ id: address(entry), url: address(entry), title: entry.frame.name,
       content_text: entry.caption, date_published: entry.published,
+      ...(entry.corrected ? { date_modified: entry.corrected } : {}),
       image: `${BASE}/share/${slug(entry)}.png` })) }, null, 2) + "\n";
   const atom = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
 <id>${BASE}/feed.xml</id><title>${escape(TITLE)}</title>
-<updated>${newest[0]?.published ?? "1970-01-01T00:00:00.000Z"}</updated>
+<updated>${newest.map(updated).sort().at(-1) ?? "1970-01-01T00:00:00.000Z"}</updated>
 <link rel="self" type="application/atom+xml" href="${BASE}/feed.xml"/>
 <link rel="alternate" type="text/html" href="${BASE}/weekly.html"/>
 <author><name>Western Water Dashboard</name><uri>${BASE}</uri></author>
 ${newest.map((entry) => `<entry><id>${address(entry)}</id><title>${escape(entry.frame.name)}</title>
-<published>${entry.published}</published><updated>${entry.published}</updated>
+<published>${entry.published}</published><updated>${updated(entry)}</updated>
 <link rel="alternate" type="text/html" href="${address(entry)}"/>
 <link rel="enclosure" type="image/png" href="${BASE}/share/${slug(entry)}.png"/>
 <content type="text">${escape(entry.caption)}</content></entry>`).join("\n")}

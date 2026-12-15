@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readPayload, readSnowpackSeasonFixture } from "./data/payload-fixture";
 import { weeklyScopeText, weeklySummary, type WeeklySnow } from "./weekly-model";
 import { describeWeek } from "./viz/weekly-summary";
-import { appendDigest, digestEntry, snowFrameLine, validateDigestLedger, weekOf } from "./weekly-digest-model";
+import { appendDigest, correctSnow, digestEntry, snowFrameLine, validateDigestLedger, weekOf } from "./weekly-digest-model";
 import { weeklyFeeds, weeklyPage } from "./build/weekly-pages";
 import { weeklyReadingNotes } from "./state/figures-text";
 import { formatDate } from "./viz/format";
@@ -47,6 +47,36 @@ describe("frozen weekly digests", () => {
     expect(extended.entries[0]).toEqual(first.entries[0]);
     expect(extended.entries).toHaveLength(2);
     expect(() => validateDigestLedger({ ...extended, entries: [...extended.entries].reverse() })).toThrow();
+  });
+  it("announces a snow correction, keeps the first figures and changes nothing else", () => {
+    const right = entry();
+    const index = right.sections.findIndex((section) => section.heading.startsWith("Mountain snow"));
+    const line = right.sections[index]!.lines[0]!;
+    const wrongLine = "Snow gained ground against normal: 1.0% of normal on an earlier day.";
+    const wrong = { ...right,
+      sections: right.sections.map((section, at) => at === index
+        ? { heading: "Mountain snow, whole region — 3 reporting sites", lines: [wrongLine, ...section.lines.slice(1)] } : section),
+      caption: right.caption.replace(right.sections[index]!.heading, "Mountain snow, whole region — 3 reporting sites").replace(line, wrongLine) };
+    const corrected = "2026-12-15T21:00:00.000Z";
+    const fixed = correctSnow(wrong, snow, corrected);
+    const note = fixed.notes.at(-1)!;
+    expect(note).toContain("Corrected on Dec 15, 2026.");
+    expect(note).toContain(wrongLine);
+    expect(fixed.sections).toEqual(right.sections);
+    expect(fixed.frame).toEqual(right.frame);
+    expect(fixed.caption.replace(`${note}\n\n`, "")).toBe(right.caption);
+    expect({ ...fixed, notes: right.notes, caption: right.caption, corrected: undefined }).toEqual({ ...right, corrected: undefined });
+    // A second run, or a week already right, changes nothing.
+    expect(correctSnow(fixed, snow, "2026-12-16T21:00:00.000Z")).toBe(fixed);
+    expect(correctSnow(right, snow, corrected)).toBe(right);
+    expect(() => correctSnow(wrong, { ...snow, as_of: "2020-01-01" }, corrected)).toThrow();
+
+    const ledger = validateDigestLedger({ schema_version: 1, entries: [fixed] });
+    expect(() => validateDigestLedger({ schema_version: 1, entries: [{ ...fixed, corrected: "soon" }] })).toThrow();
+    const feeds = weeklyFeeds(ledger);
+    expect(feeds.atom).toContain(`<published>${captured}</published><updated>${corrected}</updated>`);
+    expect(JSON.parse(feeds.json).items[0]).toMatchObject({ date_published: captured, date_modified: corrected });
+    expect(weeklyPage(fixed, "default-src 'self'")).toContain("Corrected on Dec 15, 2026.");
   });
   it("keeps permanent item identities and escapes caption text in XML and HTML", () => {
     const saved = { ...entry(), caption: "A & B <water> </textarea><script>bad()</script>" };

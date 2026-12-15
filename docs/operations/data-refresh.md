@@ -240,6 +240,8 @@ filled with today's data.
 
 The workflow commits only `data/weekly-digest.json` and Pages then builds its
 permanent pages, feeds and pictures. A failed capture keeps existing entries.
-A source correction does not authorize editing an older entry. Inspect the
+A source correction does not authorize editing an older entry; only a figure
+that was wrong by the published method when saved is corrected, by a decision
+record and `--correct-snow` (ADR-176). Inspect the
 live data and the next capture instead; the original source dates remain in
 every caption. The ledger is generated evidence, never hand-edited.

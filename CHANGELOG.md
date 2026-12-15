@@ -387,6 +387,13 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **The weekly snow percent averaged each site's own percent** (ADR-176). It
+  now divides the total snow water by the total normal and holds the same floor
+  as the snowpack page. Five saved weeks are corrected from the readings they
+  were captured from; the week saved on Nov 23 said 129.5% of normal for Nov 22
+  and now says 87.2%. Each corrected week quotes its first figures, and the
+  feeds mark it as updated.
+
 - **Two false record lows are excluded** (ADR-116): Barrett's July 2024
   month-end of 1,607 acre-feet, between 32,598 and 29,306, and Box Canyon's
   60 acre-feet on 16 June 2020, between 41,880 and 43,220. Each names its
