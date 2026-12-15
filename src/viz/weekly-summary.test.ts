@@ -125,7 +125,7 @@ describe("the sections that have nothing to report", () => {
   const D4 = { key: "d4", code: "D4", label: "Exceptional drought",
     color: "#730000" } as const;
   const week = { mapDate: "2026-08-11", releaseDate: "2026-08-13",
-    worst: D4, areasAtOrWorse: 14, units: 14 };
+    worst: D4, areasAtOrWorse: 14, units: 14, measured: 14 };
 
   /* This one is a fact about this project's data rather than about the
    * monitor, and the sentence has to say which. */
@@ -151,6 +151,16 @@ describe("the sections that have nothing to report", () => {
     expect(lines).toContain("Aug 4, 2026");
     expect(lines).toContain("Great Salt Lake");
     expect(lines).toContain("up 12.4 points");
+  });
+
+  it("does not report an unmeasured map as a week with no drought", () => {
+    const lines = describeDrought({
+      ...week, worst: null, areasAtOrWorse: 0, measured: 0, comparable: true,
+      previousDate: "2026-08-04", areasWorse: 0, areasBetter: 0, biggestMove: null
+    }).join(" ");
+
+    expect(lines).toContain("did not measure land");
+    expect(lines).not.toContain("No drainage area");
   });
 
   it("says plainly when a week moved nothing", () => {

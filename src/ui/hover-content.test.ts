@@ -16,6 +16,7 @@ import {
   droughtClassLines,
   drainageAreaLines,
   droughtNoteForArea,
+  droughtRowStorage,
   formatInches,
   referenceReservoirLines,
   snowBasinLines,
@@ -231,6 +232,13 @@ describe("the drought map cards", () => {
   it("says plainly when no reservoir reading was joined", () => {
     expect(droughtAreaLines(unit({}), undefined).at(-1))
       .toBe("No reservoir reading for this area");
+  });
+
+  it("tells an area with no seasonal storage from storage that did not load", () => {
+    const storage = new Map([["140100", { percent: 48.75, reservoirCount: 6 }]]);
+    expect(droughtRowStorage(storage, "140100")).toBe("Reservoirs: 48.8% full across 6");
+    expect(droughtRowStorage(storage, "160300")).toBe("No reservoir reading for this area");
+    expect(droughtRowStorage(null, "160300")).toBe("Reservoir storage is not available just now");
   });
 
   it("names the class outside the areas the page reports", () => {

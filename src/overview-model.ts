@@ -695,8 +695,10 @@ export interface TrendPoint {
    * arrangement that needs nothing from the axis at all.
    */
   axisLabel: string;
-  percent: number;
-  storageAf: number;
+  /** Null, with the storage, when no seasonal reservoir reported the month:
+   * no reading is not an empty reservoir. */
+  percent: number | null;
+  storageAf: number | null;
   /** Reservoirs that reported anything for this month. */
   reporting: number;
   /**
@@ -756,8 +758,8 @@ export function monthlyTrend(reservoirs: readonly Reservoir[]): TrendPoint[] {
       month,
       label: monthLabel(month),
       axisLabel: month,
-      percent: Number((rollup.percentFull ?? 0).toFixed(1)),
-      storageAf: rollup.storageAf,
+      percent: rollup.percentFull === null ? null : Number(rollup.percentFull.toFixed(1)),
+      storageAf: rollup.percentFull === null ? null : rollup.storageAf,
       reporting: rollup.reporting,
       scopeCount: rollup.scopeCount,
       percentCapacityReporting: rollup.percentCapacityReporting,

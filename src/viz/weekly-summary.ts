@@ -173,6 +173,10 @@ export function describeDrought(drought: WeeklyDrought | null): string[] {
     `The drought map for the week of ${formatDate(drought.mapDate)} was published on ` +
     `${formatDate(drought.releaseDate)}.`
   ];
+  if (drought.measured === 0) {
+    lines.push("The drought monitor did not measure land in any drainage area this week.");
+    return lines;
+  }
   lines.push(drought.worst
     ? `The most severe class with land in it is ${drought.worst.label.toLowerCase()} ` +
       `(${drought.worst.code}). ${drought.areasAtOrWorse} of ${drought.units} drainage ` +

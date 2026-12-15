@@ -387,6 +387,16 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Five places that said the wrong thing about missing or changing data.**
+  A drought row for an area with no seasonal storage no longer says storage is
+  "not available just now". The storage charts draw no 12-month history for
+  reservoirs that hold no seasonal storage, where they drew 0% full. The
+  drought headline says "Not measured" where the monitor measures no land,
+  not "None" (ADR-059). The precipitation card's fall before 1 April in a
+  median year is now the median of each year's own fall, not the gap between
+  two medians. The ranking bars follow a filter that is changed and changed
+  back while they draw.
+
 - **Two excluded readings are gone from the storage histories** (ADR-116,
   ADR-160). Homestake's 0 acre-feet on 13 June 2023 and Box Canyon's 60
   acre-feet on 16 June 2020 were excluded from the summary but stayed in the

@@ -114,6 +114,16 @@ describe("precipitation against its own history", () => {
     });
   });
 
+  it("takes the fall before 1 April from each year, not from two medians", () => {
+    // 1, 3 and 5 inches on 8 October become 10, 60 and 20 on 1 April. The
+    // falls are 9, 57 and 15; the gap between the two medians is 17.
+    const years = [[0, 1, 5, 10, 12], [0, 3, 30, 60, 70], [0, 5, 10, 20, 30]];
+    const view = precipitationView(["a"], daily({ a: { "2026-10-08": 1 } }),
+      { ...history({ a: () => 1 }, 3), sites: new Map([["a", years]]) }, []);
+    expect(view.headline?.toApril1?.medianInches).toBe(20);
+    expect(view.headline?.toApril1?.medianGainInches).toBe(15);
+  });
+
   it("draws a day only when every station in the set has a value", () => {
     const view = precipitationView(["a", "b"],
       daily({ a: { "2026-10-07": 1, "2026-10-08": 2 }, b: { "2026-10-08": 2 } }),

@@ -803,6 +803,12 @@ export async function renderArcgisTrendChart(
     showEmpty(host, "No monthly history for these filters.");
     return;
   }
+  if (points.every((point) => point.percent === null)) {
+    showEmpty(host, points.every((point) => point.scopeCount === 0)
+      ? "The reservoirs in view hold no seasonal storage, so there is no combined history to show."
+      : "No reservoir in view reported storage in these months.");
+    return;
+  }
 
   const layer = trendLayer(points);
   await layer.load();

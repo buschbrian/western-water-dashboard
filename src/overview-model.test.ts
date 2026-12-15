@@ -235,6 +235,17 @@ describe("modern overview model", () => {
     expect(trend[trend.length - 1]?.month).toBe("2026-08");
   });
 
+  it("leaves a month with no seasonal reading empty, not at zero", () => {
+    const monthly = [{ month: "2026-08", mean_af: 100, min_af: 90, max_af: 110, end_af: 100,
+      normal_af: 100, days: 28 }];
+    const steady = reservoir({ monthly, operating_character: {
+      character: "run_of_river", reason: "r", source_url: "https://example.gov/", reviewed_on: "2026-11-14"
+    } as never });
+    expect(monthlyTrend([steady])[0]).toMatchObject({ percent: null, storageAf: null, scopeCount: 0 });
+    const empty = reservoir({ monthly: [{ ...monthly[0]!, mean_af: 0 }] });
+    expect(monthlyTrend([empty])[0]).toMatchObject({ percent: 0, storageAf: 0 });
+  });
+
   /* Full-width codes because the level decides the width since ADR-103:
    * `drainageCodeAtLevel` refuses a code shorter than the level it is asked
    * for, rather than slicing a one-character code down to itself and

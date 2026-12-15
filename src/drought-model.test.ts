@@ -7,6 +7,7 @@ import {
   changeCounts,
   changesByArea,
   droughtChanges,
+  droughtHeadline,
   coverageSegments,
   daysOld,
   droughtSeverityIndex,
@@ -56,6 +57,23 @@ describe("freshness", () => {
     // The monitor is weekly; nine days is one missed Thursday plus margin.
     expect(isLateRelease("2026-08-13", new Date("2026-08-22T00:00:00Z"))).toBe(false);
     expect(isLateRelease("2026-08-13", new Date("2026-08-23T00:00:00Z"))).toBe(true);
+  });
+});
+
+describe("the worst-conditions headline", () => {
+  const clear = unit("160201", "Weber", [100, 0, 0, 0, 0, 0]);
+  const { percent_of_area: _shares, percent_of_area_at_least: _atLeast, ...rest } = clear;
+  const unmeasured = { ...rest, measured: { percent_of_area: 0 } } as unknown as DroughtUnit;
+
+  it("does not call land the monitor does not measure clear of drought (ADR-059)", () => {
+    expect(droughtHeadline([unmeasured]).value).toBe("Not measured");
+    expect(droughtHeadline([unmeasured, clear]).value).toBe("None");
+    expect(droughtHeadline([clear]).value).toBe("None");
+  });
+
+  it("names the worst class where there is one", () => {
+    expect(droughtHeadline([unmeasured, unit("140100", "Headwaters", [0, 0, 0, 0, 40, 60])]))
+      .toEqual({ value: "Exceptional drought", note: "Highest class with land in it (D4)" });
   });
 });
 

@@ -175,6 +175,20 @@ export function worstDroughtShare(unit: DroughtUnit): WorstDroughtShare | null {
   return { label: NO_DROUGHT_LABEL, share: unit.percent_of_area.none };
 }
 
+const NO_RESERVOIR_READING = "No reservoir reading for this area";
+
+/** The water beside one drought row. Null storage is a file that did not
+ * load; an area missing from it has no seasonal storage to report. */
+export function droughtRowStorage(
+  storage: ReadonlyMap<string, StorageContext> | null, huc6: string
+): string {
+  if (!storage) return "Reservoir storage is not available just now";
+  const context = storage.get(huc6);
+  return context
+    ? `Reservoirs: ${formatPercent(context.percent)} full across ${context.reservoirCount}`
+    : NO_RESERVOIR_READING;
+}
+
 /** One drainage area on the drought map: its land, then its water. */
 export function droughtAreaLines(
   unit: DroughtUnit, storage: StorageContext | undefined
@@ -183,7 +197,7 @@ export function droughtAreaLines(
   const storageLine = storage
     ? `Reservoirs here: ${formatPercent(storage.percent)} full across ` +
       `${storage.reservoirCount}`
-    : "No reservoir reading for this area";
+    : NO_RESERVOIR_READING;
   /* `worst === null` and `!isMeasured` are one fact; both are tested so the
    * shares narrow to present for the measured sentences below. */
   if (worst === null || !isMeasured(unit)) {
