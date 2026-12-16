@@ -1,6 +1,7 @@
-"""The one-time Duchesne reference writer's arithmetic, without the network."""
+"""The Duchesne reference writer's arithmetic, without the network."""
 
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 
@@ -10,17 +11,40 @@ sys.path.insert(0, str(ROOT))
 from tools import fetch_duchesne_flow_reference as F  # noqa: E402
 
 
-def test_legacy_daily_values_drop_the_sentinel_and_keep_the_approval_code():
-    payload = {"value": {"timeSeries": [
-        {"name": "USGS:09302000:00060:00003", "values": [{"value": [
-            {"dateTime": "1991-10-01T00:00:00.000", "value": "312", "qualifiers": ["A"]},
-            {"dateTime": "1991-10-02T00:00:00.000", "value": "-999999", "qualifiers": ["A"]},
-            {"dateTime": "1991-10-03T00:00:00.000", "value": "5", "qualifiers": ["P"]}]}]},
-        {"name": "USGS:09302000:00010:00003", "values": [{"value": [
-            {"dateTime": "1991-10-01T00:00:00.000", "value": "9.5"}]}]}]}}
-    days, approval = F.parse_legacy_daily(payload)
-    assert days == {dt.date(1991, 10, 1): 312.0, dt.date(1991, 10, 3): 5.0}
-    assert approval == {dt.date(1991, 10, 1): "A", dt.date(1991, 10, 3): "P"}
+def page(*rows):
+    return {"features": [{"properties": {
+        "time": day, "value": value, "approval_status": status,
+        "parameter_code": "00060", "statistic_id": "00003"}} for day, value, status in rows]}
+
+
+def whole_year(year, value="10"):
+    start = dt.date(year - 1, 10, 1)
+    count = (dt.date(year, 9, 30) - start).days + 1
+    return [((start + dt.timedelta(n)).isoformat(), value, "Approved") for n in range(count)]
+
+
+def test_approval_codes_follow_each_day():
+    assert F.parse_approval(page(("1991-10-01", "312", "Approved"),
+                                 ("1991-10-02", "5", "Provisional"),
+                                 ("1991-10-03", "5", None))) == {
+        dt.date(1991, 10, 1): "A", dt.date(1991, 10, 2): "P", dt.date(1991, 10, 3): ""}
+
+
+def test_a_run_reads_every_page_and_never_drops_a_stored_year(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "flow.json"
+    monkeypatch.setattr(F, "ROOT", tmp_path)
+    monkeypatch.setattr(F, "OUTPUT_PATH", path)
+    monkeypatch.setattr(F, "daily_flow_pages",
+                        lambda site: iter([page(*whole_year(1991)), page(*whole_year(1992, "20"))]))
+    assert F.main() == 0
+    written = path.read_text()
+    assert {year: entry["mean_cfs"] for year, entry in
+            json.loads(written)["water_years"].items()} == {"1991": 10.0, "1992": 20.0}
+
+    monkeypatch.setattr(F, "daily_flow_pages", lambda site: iter([page(*whole_year(1992))]))
+    assert F.main() == 1
+    assert path.read_text() == written
+    assert "[1991]" in capsys.readouterr().err
 
 
 def test_reference_keeps_whole_water_years_with_their_approval_counts():
