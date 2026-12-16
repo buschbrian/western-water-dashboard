@@ -43,9 +43,10 @@ computation, normals).
 
 ADR-124 permits a bounded Utah pilot alongside the existing published domains.
 Its chosen delivery model is scheduled Python ingestion and static, versioned
-outputs, with R2 available for rasters and archives. It is not connected to the
-daily job or any public page yet. The scope, remaining work and credential
-setup are in [the pilot plan](../RECENT-CONDITIONS-PILOT.md).
+outputs, with R2 available for rasters and archives. Daily river flow from
+this pilot is published and `refresh_rivers.py` runs on the daily job. The
+precipitation raster, uploader and archive are not published. Scope and
+what remains are in [the pilot plan](../RECENT-CONDITIONS-PILOT.md).
 
 `tools/import_gauge_rulings.py` previews saved private review exports offline
 and writes the worksheet only with `--apply` (ADR-130). It changes only

@@ -1,5 +1,5 @@
 ﻿/*
- * Browser smoke test for the production ArcGIS 5.1 application at the root.
+ * Browser smoke test for the production ArcGIS 5.2 application at the root.
  *
  * Separate from tests/smoke.mjs on purpose. That file protects compatibility
  * redirects; this one protects the complete primary application.

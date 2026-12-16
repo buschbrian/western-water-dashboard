@@ -15,7 +15,7 @@ export function browserCapabilities() {
   return {
     customElements: "customElements" in window,
     resizeObserver: "ResizeObserver" in window,
-    // ArcGIS Maps SDK 5.1 supports WebGL2 only. Accepting a WebGL1 context
+    // The ArcGIS Maps SDK supports WebGL2 only. Accepting a WebGL1 context
     // lets the shell start a renderer that cannot succeed, which Safari can
     // leave looking like a map that is still loading.
     webgl2: Boolean(canvas.getContext("webgl2"))

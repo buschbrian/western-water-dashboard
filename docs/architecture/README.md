@@ -32,7 +32,7 @@ test is right and the prose is a bug.
 
 ## Product shape
 
-One typed ArcGIS 5.1 + Calcite 5 application with analytical, reading and
+One typed ArcGIS 5.2 + Calcite 5.2 application with analytical, reading and
 documentation pages, three compatibility redirects, one frozen source oracle,
 and the Python pipelines.
 

@@ -257,7 +257,7 @@ describe("a data-only commit deploys on its own", () => {
     }
   });
 
-  it("publishes ArcGIS 5.1 at the root and redirects the retired pages", async () => {
+  it("publishes ArcGIS 5.2 at the root and redirects the retired pages", async () => {
     const rootEntry = await read("index.html");
     const modernEntry = await read("modern.html");
     const legacyEntry = await read("legacy/index.html");

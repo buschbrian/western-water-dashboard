@@ -5,6 +5,8 @@ Esri Community (charts-components has no public issue tracker); cross-post a
 short note on the Calcite Design System GitHub repository, since the trigger is
 a Calcite token change. Not filed yet.
 
+Status (2026-12-15): resolved in `@arcgis/charts-components` 5.2.13. Do not file this draft. The notes below describe charts 5.1.27.
+
 ## Summary
 
 With `@esri/calcite-components` 5.2.x installed, every `arcgis-chart`
