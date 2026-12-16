@@ -1381,6 +1381,70 @@ def test_pagination_stops_on_an_empty_page_despite_lying_meta(monkeypatch):
     assert len(frame) == 3
 
 
+def run_rise_only(monkeypatch, capsys, fetch):
+    """`main` over two RISE reservoirs, returning what it would publish."""
+    stations = list(R.RESERVOIRS)[:2]
+    names = [R.RESERVOIRS[station][0] for station in stations]
+    asked = []
+
+    def fake(item_id, start, end, **kwargs):
+        asked.append(str(item_id))
+        return fetch(str(item_id), asked.count(str(item_id)))
+
+    monkeypatch.setattr(R, "fetch_rise_series", fake)
+    monkeypatch.setattr(R, "refresh_elevations", lambda *args, **kwargs: {})
+    monkeypatch.setattr(R.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(sys, "argv", ["refresh_reservoirs.py", "--only", *names])
+    assert R.main() == 0
+    out = capsys.readouterr().out
+    records = json.loads(out[out.index("[\n"):])
+    return stations, asked, {str(r["source_station_id"]): r for r in records}
+
+
+def rise_frame():
+    days = pd.date_range("2026-01-01", "2026-06-01", freq="D")
+    return pd.DataFrame({"date": days, "storage_af": 1000.0})
+
+
+def test_a_rise_reservoir_that_failed_is_asked_again_after_the_rest(monkeypatch, capsys):
+    first = list(R.RESERVOIRS)[0]
+
+    def fetch(station, attempt):
+        if station == first and attempt == 1:
+            raise ConnectionError("reset")
+        return rise_frame()
+
+    stations, asked, records = run_rise_only(monkeypatch, capsys, fetch)
+    assert asked == [stations[0], stations[1], stations[0]]
+    assert len(records) == 2 and all(r["fetch_ok"] for r in records.values())
+
+
+def test_a_rise_reservoir_that_fails_twice_keeps_its_previous_reading(monkeypatch, capsys):
+    first = list(R.RESERVOIRS)[0]
+
+    def fetch(station, attempt):
+        if station == first:
+            raise ConnectionError("reset")
+        return rise_frame()
+
+    stations, asked, records = run_rise_only(monkeypatch, capsys, fetch)
+    assert asked.count(first) == 2
+    assert records[first]["fetch_ok"] is False and "reset" in records[first]["fetch_error"]
+
+
+def test_the_second_rise_pass_stops_when_the_service_is_still_down(monkeypatch):
+    asked = []
+
+    def down(item_id, start, end, **kwargs):
+        asked.append(item_id)
+        raise ConnectionError("reset")
+
+    monkeypatch.setattr(R, "fetch_rise_series", down)
+    targets = {str(n): (f"Lake {n}", 0.0, 0.0) for n in range(10)}
+    records, failed = R.read_rise(targets, "20261216", None, give_up_after=3)
+    assert records == [] and len(asked) == 3 and list(failed) == ["0", "1", "2"]
+
+
 def test_pagination_stops_when_meta_is_missing(monkeypatch):
     calls = {"n": 0}
 

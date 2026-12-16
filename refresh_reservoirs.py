@@ -824,6 +824,49 @@ def emit_ci_signals(records: list[dict],
                       "\n".join(_problem_table(withdrawn)) if withdrawn else "")
 
 
+#: RISE fails in bursts of minutes. On four days between 2026-11-29 and
+#: 2026-12-15 a burst left 15 to 40 of its reservoirs on an earlier reading;
+#: the 15 requests of 2026-12-15 all worked that evening.
+RISE_SECOND_PASS_GIVE_UP = 3
+
+
+def read_rise(targets: dict, end: str, keep, *,
+              give_up_after: int | None = None) -> tuple[list[dict], dict[str, str]]:
+    """Read each RISE reservoir once: its records, and {station: reason} for the rest.
+
+    `give_up_after` stops the pass after that many failures in a row and
+    reports no reason for a station it did not ask for.
+    """
+    records: list[dict] = []
+    failed: dict[str, str] = {}
+    in_a_row = 0
+    for station_id, (name, lat, lon) in targets.items():
+        if give_up_after is not None and in_a_row >= give_up_after:
+            break
+        # The key is the identity and the value carries the label (ADR-066).
+        item_id = int(station_id)
+        reason = None
+        try:
+            df = fetch_rise_series(item_id, START_DATE, end)
+        # Broad on purpose: the old handler only caught RequestException, so a
+        # malformed payload (KeyError) or a schema change (TypeError) took the
+        # entire 28-reservoir run down instead of costing one reservoir.
+        except Exception as exc:  # noqa: BLE001
+            reason = f"fetch failed after {RETRY_ATTEMPTS} attempts: {type(exc).__name__}: {exc}"
+        else:
+            if df.empty:
+                reason = "RISE returned no usable rows for the requested range"
+        if reason is not None:
+            print(f"WARNING: {name} (item {item_id}) -- {reason}")
+            failed[station_id] = reason
+            in_a_row += 1
+            continue
+        in_a_row = 0
+        records.append(keep(station_id, item_id, name, lat, lon, df))
+        time.sleep(0.5)  # be polite to RISE's server
+    return records, failed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", nargs="*", metavar="NAME",
@@ -950,32 +993,11 @@ def main() -> int:
         storage_frames[record["source_station_id"]] = args[4].copy()
         return record
 
-    records = []
-    for station_id, (name, lat, lon) in rise_targets.items():
-        # The key is the identity and the value carries the label (ADR-066).
-        item_id = int(station_id)
-        try:
-            df = fetch_rise_series(item_id, START_DATE, end)
-        # Broad on purpose: the old handler only caught RequestException, so a
-        # malformed payload (KeyError) or a schema change (TypeError) took the
-        # entire 28-reservoir run down instead of costing one reservoir.
-        except Exception as exc:  # noqa: BLE001
-            reason = f"fetch failed after {RETRY_ATTEMPTS} attempts: {type(exc).__name__}: {exc}"
-            print(f"WARNING: {name} (item {item_id}) -- {reason}")
-            if station_id in previous:
-                records.append(carry_forward(previous[station_id], today, reason))
-            continue
+    def keep_rise(station_id, item_id, name, lat, lon, df):
+        return summarize_and_keep(name, item_id, lat, lon, df, today,
+                                  capacities.get(station_id), normals=normals)
 
-        if df.empty:
-            reason = "RISE returned no usable rows for the requested range"
-            print(f"WARNING: {name} (item {item_id}) -- {reason}")
-            if station_id in previous:
-                records.append(carry_forward(previous[station_id], today, reason))
-            continue
-
-        records.append(summarize_and_keep(name, item_id, lat, lon, df, today,
-                                 capacities.get(station_id), normals=normals))
-        time.sleep(0.5)  # be polite to RISE's server
+    records, rise_failed = read_rise(rise_targets, end, keep_rise)
 
     for station_triplet, (name, lat, lon, capacity_af, cadence) in awdb_targets.items():
         try:
@@ -1245,6 +1267,19 @@ def main() -> int:
             data_frequency="daily", stale_after_days=STALE_AFTER_DAYS,
             source_station_id=key, normals=normals,
             operator=row.get("operator")))
+
+    # Asked again here, after the other providers, because a RISE burst is over in
+    # minutes. What still fails keeps its previous reading.
+    if rise_failed:
+        recovered, still_failed = read_rise(
+            {station: rise_targets[station] for station in rise_failed}, end,
+            keep_rise, give_up_after=RISE_SECOND_PASS_GIVE_UP)
+        records.extend(recovered)
+        got = {str(record["source_station_id"]) for record in recovered}
+        print(f"RISE second pass: {len(recovered)} of {len(rise_failed)} recovered")
+        for station, reason in {**rise_failed, **still_failed}.items():
+            if station not in got and station in previous:
+                records.append(carry_forward(previous[station], today, reason))
 
     elevation_roster = admitted_reservoir_elevations()
     elevation_targets = {s: e for s, e in elevation_roster.items() if s in rise_targets}
