@@ -1,13 +1,13 @@
 {
   "schema_version": 3,
   "measurement": "daily_mean_flow",
-  "fetched_at": "2026-12-15T12:43:13+00:00",
-  "run_date": "2026-12-15",
+  "fetched_at": "2026-12-16T12:36:56+00:00",
+  "run_date": "2026-12-16",
   "window_days": 30,
   "stale_after_days": 2,
   "withdraw_after_days": 60,
   "gauge_count": 141,
-  "stale_count": 46,
+  "stale_count": 50,
   "withdrawn_count": 1,
   "gauges": [
     {
@@ -34,30 +34,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 448.0,
+      "current_cfs": 456.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -66.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 1100.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": -33.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 1020.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 448.0,
       "window_low_date": "2026-12-14",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1100.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1020.0,
@@ -231,6 +225,12 @@
           "cfs": 448.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 456.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -258,36 +258,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-13",
-      "days_stale": 2,
+      "as_of": "2026-12-15",
+      "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 589.0,
+      "current_cfs": 552.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -93.0,
-      "change_7d_reference_date": "2026-12-06",
-      "window_start": "2026-11-14",
-      "window_end": "2026-12-13",
-      "window_high_cfs": 1640.0,
-      "window_high_date": "2026-11-15",
-      "window_low_cfs": 554.0,
-      "window_low_date": "2026-12-10",
-      "reported_days": 30,
-      "provisional_days": 30,
+      "change_7d_cfs": -42.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 1450.0,
+      "window_high_date": "2026-11-19",
+      "window_low_cfs": 552.0,
+      "window_low_date": "2026-12-15",
+      "reported_days": 29,
+      "provisional_days": 29,
       "daily": [
-        {
-          "date": "2026-11-14",
-          "cfs": 1620.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-15",
-          "cfs": 1640.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1430.0,
@@ -455,6 +443,18 @@
           "cfs": 589.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-14",
+          "cfs": null,
+          "approval": null,
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 552.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -482,30 +482,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 546.0,
+      "current_cfs": 555.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -67.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 1480.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": -27.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 1300.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 546.0,
       "window_low_date": "2026-12-14",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1480.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1300.0,
@@ -679,6 +673,12 @@
           "cfs": 546.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 555.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -706,17 +706,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1190.0,
+      "current_cfs": 1160.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -380.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -270.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1570.0,
       "window_high_date": "2026-12-07",
       "window_low_cfs": 649.0,
@@ -724,12 +724,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 780.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 743.0,
@@ -909,6 +903,12 @@
           "cfs": 1190.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 1160.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -936,17 +936,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 498.0,
+      "current_cfs": 470.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -123.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -103.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 654.0,
       "window_high_date": "2026-12-06",
       "window_low_cfs": 422.0,
@@ -954,12 +954,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 429.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 422.0,
@@ -1135,6 +1129,12 @@
           "cfs": 498.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 470.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -1163,7 +1163,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-09",
-      "days_stale": 6,
+      "days_stale": 7,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 23.3,
@@ -1398,30 +1398,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 23.7,
+      "current_cfs": 23.1,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -3.6,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 47.4,
-      "window_high_date": "2026-11-15",
-      "window_low_cfs": 23.7,
-      "window_low_date": "2026-12-14",
+      "change_7d_cfs": -3.2,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 44.9,
+      "window_high_date": "2026-11-16",
+      "window_low_cfs": 23.1,
+      "window_low_date": "2026-12-15",
       "reported_days": 27,
       "provisional_days": 27,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 47.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 44.9,
@@ -1595,6 +1589,12 @@
           "cfs": 23.7,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 23.1,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -1637,7 +1637,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-03",
-      "days_stale": 12,
+      "days_stale": 13,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 4.88,
@@ -1888,7 +1888,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-23",
-      "days_stale": 22,
+      "days_stale": 23,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 104.0,
@@ -2111,17 +2111,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 12.4,
+      "current_cfs": 12.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.5,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.3,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 13.2,
       "window_high_date": "2026-12-12",
       "window_low_cfs": 6.54,
@@ -2129,12 +2129,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 7.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 6.54,
@@ -2308,6 +2302,12 @@
           "cfs": 12.4,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 12.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -2335,7 +2335,7 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
@@ -2343,22 +2343,16 @@
       "current_approval": "Provisional",
       "current_qualifiers": [],
       "change_7d_cfs": -3.7,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 64.9,
       "window_high_date": "2026-11-24",
       "window_low_cfs": 59.3,
-      "window_low_date": "2026-12-14",
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 64.9,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 64.9,
@@ -2532,6 +2526,12 @@
           "cfs": 59.3,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 59.3,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -2559,30 +2559,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 152.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 98.7,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 97.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 152.0,
-      "window_high_date": "2026-12-14",
+      "window_high_date": "2026-12-15",
       "window_low_cfs": 53.3,
       "window_low_date": "2026-12-07",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 66.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 59.8,
@@ -2756,6 +2750,12 @@
           "cfs": 152.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 152.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -2783,30 +2783,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 24.3,
+      "current_cfs": 24.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 29.5,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 0.1,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 29.1,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 23.9,
       "window_low_date": "2026-12-08",
       "reported_days": 30,
-      "provisional_days": 21,
+      "provisional_days": 22,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 29.5,
-          "approval": "Approved",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 29.1,
@@ -2980,6 +2974,12 @@
           "cfs": 24.3,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 24.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -3007,17 +3007,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 2.33,
+      "current_cfs": 2.26,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -0.67,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -0.01,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 19.6,
       "window_high_date": "2026-11-20",
       "window_low_cfs": 2.0,
@@ -3025,12 +3025,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 3.57,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 3.33,
@@ -3204,6 +3198,12 @@
           "cfs": 2.33,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 2.26,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -3231,17 +3231,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
-      "days_stale": 1,
-      "is_stale": false,
+      "as_of": "2026-12-07",
+      "days_stale": 9,
+      "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 49.9,
+      "current_cfs": 32.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 17.4,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -12.6,
+      "change_7d_reference_date": "2026-11-30",
+      "window_start": "2026-11-08",
+      "window_end": "2026-12-07",
       "window_high_cfs": 57.8,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 32.5,
@@ -3249,6 +3249,48 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
+        {
+          "date": "2026-11-08",
+          "cfs": 49.5,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-09",
+          "cfs": 48.6,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-10",
+          "cfs": 49.8,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-11",
+          "cfs": 48.8,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-12",
+          "cfs": 47.7,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-13",
+          "cfs": 48.3,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-14",
+          "cfs": 56.3,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
         {
           "date": "2026-11-15",
           "cfs": 54.6,
@@ -3386,48 +3428,6 @@
           "cfs": 32.5,
           "approval": "Provisional",
           "qualifiers": []
-        },
-        {
-          "date": "2026-12-08",
-          "cfs": 40.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-09",
-          "cfs": 48.6,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-10",
-          "cfs": 45.5,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-11",
-          "cfs": 50.3,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-12",
-          "cfs": 41.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-13",
-          "cfs": 35.5,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-14",
-          "cfs": 49.9,
-          "approval": "Provisional",
-          "qualifiers": []
         }
       ]
     },
@@ -3456,7 +3456,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-05",
-      "days_stale": 10,
+      "days_stale": 11,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 20.2,
@@ -3694,7 +3694,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 23.6,
@@ -3919,17 +3919,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 8430.0,
+      "current_cfs": 8170.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 210.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -680.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 9960.0,
       "window_high_date": "2026-12-12",
       "window_low_cfs": 7620.0,
@@ -3937,14 +3937,6 @@
       "reported_days": 13,
       "provisional_days": 13,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 8280.0,
-          "approval": "Provisional",
-          "qualifiers": [
-            "ESTIMATED"
-          ]
-        },
         {
           "date": "2026-11-16",
           "cfs": null,
@@ -4118,6 +4110,12 @@
           "cfs": 8430.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 8170.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -4146,7 +4144,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 6810.0,
@@ -4369,17 +4367,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 2480.0,
+      "current_cfs": 2430.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
       "change_7d_cfs": -320.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 4160.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 2280.0,
@@ -4387,12 +4385,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 3730.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 3550.0,
@@ -4566,6 +4558,12 @@
           "cfs": 2480.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 2430.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -4594,7 +4592,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-06",
-      "days_stale": 9,
+      "days_stale": 10,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 73.9,
@@ -4841,30 +4839,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 798.0,
+      "current_cfs": 897.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -113.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 1070.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 114.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 1050.0,
+      "window_high_date": "2026-11-18",
       "window_low_cfs": 643.0,
       "window_low_date": "2026-12-09",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1070.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1050.0,
@@ -5038,6 +5030,12 @@
           "cfs": 798.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 897.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -5065,17 +5063,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 838.0,
+      "current_cfs": 948.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -202.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -132.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1290.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 806.0,
@@ -5083,12 +5081,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1270.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1280.0,
@@ -5262,6 +5254,12 @@
           "cfs": 838.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 948.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -5289,17 +5287,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 2230.0,
+      "current_cfs": 2090.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -390.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -330.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 4010.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 2060.0,
@@ -5307,12 +5305,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 3410.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 3260.0,
@@ -5486,6 +5478,12 @@
           "cfs": 2230.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 2090.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -5513,30 +5511,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1990.0,
+      "current_cfs": 1780.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -260.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 2870.0,
-      "window_high_date": "2026-11-15",
-      "window_low_cfs": 1810.0,
-      "window_low_date": "2026-12-11",
+      "change_7d_cfs": -340.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 2820.0,
+      "window_high_date": "2026-11-18",
+      "window_low_cfs": 1780.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 2870.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 2790.0,
@@ -5710,6 +5702,12 @@
           "cfs": 1990.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 1780.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -5738,7 +5736,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 447.0,
@@ -5961,17 +5959,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 7590.0,
+      "current_cfs": 7480.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -760.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -1150.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 9300.0,
       "window_high_date": "2026-12-11",
       "window_low_cfs": 7200.0,
@@ -5979,12 +5977,6 @@
       "reported_days": 29,
       "provisional_days": 29,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 7440.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 7390.0,
@@ -6158,6 +6150,12 @@
           "cfs": 7590.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 7480.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -6185,24 +6183,66 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
-      "days_stale": 1,
-      "is_stale": false,
+      "as_of": "2026-12-07",
+      "days_stale": 9,
+      "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 377.0,
+      "current_cfs": 160.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 217.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 396.0,
-      "window_high_date": "2026-12-12",
+      "change_7d_cfs": -35.0,
+      "change_7d_reference_date": "2026-11-30",
+      "window_start": "2026-11-08",
+      "window_end": "2026-12-07",
+      "window_high_cfs": 252.0,
+      "window_high_date": "2026-12-01",
       "window_low_cfs": 160.0,
       "window_low_date": "2026-12-07",
-      "reported_days": 29,
-      "provisional_days": 29,
+      "reported_days": 30,
+      "provisional_days": 30,
       "daily": [
+        {
+          "date": "2026-11-08",
+          "cfs": 206.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-09",
+          "cfs": 212.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-10",
+          "cfs": 208.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-11",
+          "cfs": 201.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-12",
+          "cfs": 203.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-13",
+          "cfs": 206.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-14",
+          "cfs": 207.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
         {
           "date": "2026-11-15",
           "cfs": 208.0,
@@ -6340,50 +6380,6 @@
           "cfs": 160.0,
           "approval": "Provisional",
           "qualifiers": []
-        },
-        {
-          "date": "2026-12-08",
-          "cfs": null,
-          "approval": "Provisional",
-          "qualifiers": [
-            "ICE"
-          ]
-        },
-        {
-          "date": "2026-12-09",
-          "cfs": 234.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-10",
-          "cfs": 234.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-11",
-          "cfs": 291.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-12",
-          "cfs": 396.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-13",
-          "cfs": 380.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-14",
-          "cfs": 377.0,
-          "approval": "Provisional",
-          "qualifiers": []
         }
       ]
     },
@@ -6411,17 +6407,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 24.8,
+      "current_cfs": 25.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 2.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.5,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 30.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 21.9,
@@ -6429,12 +6425,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 28.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 26.6,
@@ -6608,6 +6598,12 @@
           "cfs": 24.8,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 25.5,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -6636,7 +6632,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-20",
-      "days_stale": 25,
+      "days_stale": 26,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 185.0,
@@ -6860,7 +6856,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 37.5,
@@ -7084,7 +7080,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-08",
-      "days_stale": 7,
+      "days_stale": 8,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 205.0,
@@ -7308,7 +7304,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-14",
-      "days_stale": 1,
+      "days_stale": 2,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 25.1,
@@ -7531,30 +7527,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 220.0,
+      "current_cfs": 207.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -89.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -93.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 676.0,
       "window_high_date": "2026-11-20",
-      "window_low_cfs": 220.0,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 207.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 591.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 563.0,
@@ -7728,6 +7718,12 @@
           "cfs": 220.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 207.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -7756,7 +7752,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-08",
-      "days_stale": 7,
+      "days_stale": 8,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 311.0,
@@ -7983,30 +7979,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 89.7,
+      "current_cfs": 105.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -16.3,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 132.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 29.8,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 131.0,
+      "window_high_date": "2026-12-04",
       "window_low_cfs": 75.2,
       "window_low_date": "2026-12-08",
       "reported_days": 29,
       "provisional_days": 29,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 132.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 130.0,
@@ -8180,6 +8170,12 @@
           "cfs": 89.7,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 105.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -8208,7 +8204,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-17",
-      "days_stale": 28,
+      "days_stale": 29,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 21.5,
@@ -8452,7 +8448,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-06",
-      "days_stale": 9,
+      "days_stale": 10,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 10.9,
@@ -8676,7 +8672,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-06",
-      "days_stale": 9,
+      "days_stale": 10,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 68.5,
@@ -8900,7 +8896,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 2.71,
@@ -9125,30 +9121,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 0.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -2.01,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -0.02,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 392.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 0.0,
-      "window_low_date": "2026-12-14",
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 0.27,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 0.72,
@@ -9322,6 +9312,12 @@
           "cfs": 0.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 0.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -9349,17 +9345,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 56.8,
+      "current_cfs": 58.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -3.7,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.8,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 66.4,
       "window_high_date": "2026-12-02",
       "window_low_cfs": 52.4,
@@ -9367,12 +9363,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 62.1,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 62.0,
@@ -9546,6 +9536,12 @@
           "cfs": 56.8,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 58.5,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -9573,30 +9569,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 39.2,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 39.6,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 0.1,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 39.4,
+      "window_high_date": "2026-11-28",
       "window_low_cfs": 38.9,
       "window_low_date": "2026-12-13",
       "reported_days": 28,
       "provisional_days": 28,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 39.6,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 39.2,
@@ -9776,6 +9766,12 @@
           "cfs": 39.2,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 39.2,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -9803,17 +9799,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 124.0,
+      "current_cfs": 118.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -55.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -28.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1770.0,
       "window_high_date": "2026-12-03",
       "window_low_cfs": 47.9,
@@ -9821,12 +9817,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 85.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 79.5,
@@ -10000,6 +9990,12 @@
           "cfs": 124.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 118.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -10027,30 +10023,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 72.7,
+      "current_cfs": 71.4,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -8.7,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -10.5,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 177.0,
       "window_high_date": "2026-12-02",
-      "window_low_cfs": 6.13,
-      "window_low_date": "2026-11-15",
+      "window_low_cfs": 6.61,
+      "window_low_date": "2026-11-16",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 6.13,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 6.61,
@@ -10224,6 +10214,12 @@
           "cfs": 72.7,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 71.4,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -10251,17 +10247,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 255.0,
+      "current_cfs": 248.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 83.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 35.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 2840.0,
       "window_high_date": "2026-11-21",
       "window_low_cfs": 58.2,
@@ -10269,12 +10265,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 2360.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 2520.0,
@@ -10448,6 +10438,12 @@
           "cfs": 255.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 248.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -10475,30 +10471,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 16.9,
+      "current_cfs": 10.3,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 6.4,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.6,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 16.9,
       "window_high_date": "2026-12-14",
       "window_low_cfs": 8.64,
       "window_low_date": "2026-12-09",
       "reported_days": 30,
-      "provisional_days": 26,
+      "provisional_days": 2,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 9.39,
-          "approval": "Approved",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 9.05,
@@ -10520,156 +10510,162 @@
         {
           "date": "2026-11-19",
           "cfs": 11.8,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-20",
           "cfs": 11.6,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-21",
           "cfs": 8.73,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-22",
           "cfs": 9.5,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-23",
           "cfs": 9.79,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-24",
           "cfs": 8.77,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-25",
           "cfs": 12.6,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-26",
           "cfs": 11.7,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-27",
           "cfs": 10.9,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-28",
           "cfs": 9.31,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-29",
           "cfs": 14.1,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-11-30",
           "cfs": 10.2,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-01",
           "cfs": 9.14,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-02",
           "cfs": 11.0,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-03",
           "cfs": 11.9,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-04",
           "cfs": 10.9,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-05",
           "cfs": 10.2,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-06",
           "cfs": 9.49,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-07",
           "cfs": 10.5,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-08",
           "cfs": 9.7,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-09",
           "cfs": 8.64,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-10",
           "cfs": 11.0,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-11",
           "cfs": 12.3,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-12",
           "cfs": 9.83,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
           "cfs": 10.9,
-          "approval": "Provisional",
+          "approval": "Approved",
           "qualifiers": []
         },
         {
           "date": "2026-12-14",
           "cfs": 16.9,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 10.3,
           "approval": "Provisional",
           "qualifiers": []
         }
@@ -10700,7 +10696,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-14",
-      "days_stale": 1,
+      "days_stale": 2,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 3280.0,
@@ -10929,197 +10925,189 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 3570.0,
+      "current_cfs": 3450.0,
       "current_approval": "Provisional",
-      "current_qualifiers": [
-        "ESTIMATED"
-      ],
-      "change_7d_cfs": -350.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 5040.0,
+      "current_qualifiers": [],
+      "change_7d_cfs": -570.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 5140.0,
       "window_high_date": "2026-11-18",
-      "window_low_cfs": 3570.0,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 3450.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
         {
-          "date": "2026-11-15",
-          "cfs": 4120.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
           "date": "2026-11-16",
-          "cfs": 4030.0,
+          "cfs": 4050.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-17",
-          "cfs": 4030.0,
+          "cfs": 4050.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-18",
-          "cfs": 5040.0,
+          "cfs": 5140.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-19",
-          "cfs": 4660.0,
+          "cfs": 4720.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-20",
-          "cfs": 4420.0,
+          "cfs": 4460.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-21",
-          "cfs": 4430.0,
+          "cfs": 4470.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-22",
-          "cfs": 4180.0,
+          "cfs": 4210.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-23",
-          "cfs": 4170.0,
+          "cfs": 4200.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-24",
-          "cfs": 4150.0,
+          "cfs": 4180.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-25",
-          "cfs": 3980.0,
+          "cfs": 4000.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-26",
-          "cfs": 3860.0,
+          "cfs": 3880.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-27",
-          "cfs": 3800.0,
+          "cfs": 3820.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-28",
-          "cfs": 3800.0,
+          "cfs": 3820.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-29",
-          "cfs": 3790.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-30",
-          "cfs": 3770.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-01",
-          "cfs": 3720.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-02",
-          "cfs": 3680.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-03",
-          "cfs": 3660.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-04",
-          "cfs": 3680.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-05",
-          "cfs": 3720.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-06",
           "cfs": 3810.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
+          "date": "2026-11-30",
+          "cfs": 3790.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-01",
+          "cfs": 3740.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-02",
+          "cfs": 3700.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-03",
+          "cfs": 3680.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-04",
+          "cfs": 3700.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-05",
+          "cfs": 3740.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-06",
+          "cfs": 3830.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
           "date": "2026-12-07",
-          "cfs": 3920.0,
+          "cfs": 3940.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-08",
-          "cfs": 3990.0,
+          "cfs": 4020.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-09",
-          "cfs": 4010.0,
+          "cfs": 4030.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-10",
-          "cfs": 3890.0,
+          "cfs": 3910.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-11",
-          "cfs": 3780.0,
+          "cfs": 3800.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-12",
-          "cfs": 3690.0,
+          "cfs": 3700.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
-          "cfs": 3640.0,
+          "cfs": 3650.0,
           "approval": "Provisional",
           "qualifiers": [
             "ESTIMATED"
@@ -11127,11 +11115,17 @@
         },
         {
           "date": "2026-12-14",
-          "cfs": 3570.0,
+          "cfs": 3580.0,
           "approval": "Provisional",
           "qualifiers": [
             "ESTIMATED"
           ]
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 3450.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -11159,30 +11153,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 2620.0,
+      "current_cfs": 2610.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -200.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -180.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 2970.0,
       "window_high_date": "2026-11-20",
-      "window_low_cfs": 2620.0,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 2610.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 2870.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 2820.0,
@@ -11356,6 +11344,12 @@
           "cfs": 2620.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 2610.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -11383,201 +11377,201 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 345.0,
+      "current_cfs": 407.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -67.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 518.0,
+      "change_7d_cfs": 19.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 512.0,
       "window_high_date": "2026-12-03",
-      "window_low_cfs": 345.0,
+      "window_low_cfs": 340.0,
       "window_low_date": "2026-12-14",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
         {
-          "date": "2026-11-15",
-          "cfs": 486.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
           "date": "2026-11-16",
-          "cfs": 459.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-17",
-          "cfs": 446.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-18",
-          "cfs": 410.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-19",
-          "cfs": 436.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-20",
           "cfs": 453.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
+          "date": "2026-11-17",
+          "cfs": 441.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-18",
+          "cfs": 405.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-19",
+          "cfs": 431.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-20",
+          "cfs": 447.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
           "date": "2026-11-21",
-          "cfs": 443.0,
+          "cfs": 438.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-22",
-          "cfs": 437.0,
+          "cfs": 431.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-23",
-          "cfs": 421.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-24",
-          "cfs": 437.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-25",
-          "cfs": 426.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-26",
-          "cfs": 413.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-27",
-          "cfs": 421.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-28",
-          "cfs": 425.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-29",
-          "cfs": 419.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-30",
-          "cfs": 404.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-01",
           "cfs": 416.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
+          "date": "2026-11-24",
+          "cfs": 431.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-25",
+          "cfs": 420.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-26",
+          "cfs": 408.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-27",
+          "cfs": 416.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-28",
+          "cfs": 419.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-29",
+          "cfs": 413.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-30",
+          "cfs": 398.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-01",
+          "cfs": 411.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
           "date": "2026-12-02",
-          "cfs": 403.0,
+          "cfs": 398.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-03",
-          "cfs": 518.0,
+          "cfs": 512.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-04",
-          "cfs": 458.0,
+          "cfs": 453.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-05",
-          "cfs": 436.0,
+          "cfs": 430.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-06",
-          "cfs": 424.0,
+          "cfs": 419.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-07",
-          "cfs": 412.0,
+          "cfs": 407.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-08",
-          "cfs": 393.0,
+          "cfs": 388.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-09",
-          "cfs": 371.0,
+          "cfs": 366.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-10",
-          "cfs": 393.0,
+          "cfs": 388.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-11",
-          "cfs": 393.0,
+          "cfs": 388.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-12",
-          "cfs": 394.0,
+          "cfs": 389.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
-          "cfs": 371.0,
+          "cfs": 367.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-14",
-          "cfs": 345.0,
+          "cfs": 340.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 407.0,
           "approval": "Provisional",
           "qualifiers": []
         }
@@ -11607,30 +11601,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 773.0,
+      "current_cfs": 759.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -150.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 1330.0,
-      "window_high_date": "2026-11-15",
-      "window_low_cfs": 773.0,
-      "window_low_date": "2026-12-14",
+      "change_7d_cfs": -114.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 1280.0,
+      "window_high_date": "2026-11-16",
+      "window_low_cfs": 759.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1330.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1280.0,
@@ -11804,6 +11792,12 @@
           "cfs": 773.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 759.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -11831,30 +11825,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 209.0,
+      "current_cfs": 223.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -60.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 334.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": -18.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 327.0,
+      "window_high_date": "2026-11-18",
       "window_low_cfs": 180.0,
       "window_low_date": "2026-12-13",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 334.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 318.0,
@@ -12028,6 +12016,12 @@
           "cfs": 209.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 223.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -12056,7 +12050,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-03",
-      "days_stale": 42,
+      "days_stale": 43,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 11.7,
@@ -12281,17 +12275,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 120.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -4.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 3.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 142.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 111.0,
@@ -12299,12 +12293,6 @@
       "reported_days": 29,
       "provisional_days": 29,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 123.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 122.0,
@@ -12486,6 +12474,12 @@
           "cfs": 120.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 120.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -12513,17 +12507,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 140.0,
+      "current_cfs": 141.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -16.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -5.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 231.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 135.0,
@@ -12531,12 +12525,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 160.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 144.0,
@@ -12710,6 +12698,12 @@
           "cfs": 140.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 141.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -12737,17 +12731,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 11.0,
+      "current_cfs": 11.2,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -0.2,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 42.7,
       "window_high_date": "2026-12-04",
       "window_low_cfs": 10.9,
@@ -12755,12 +12749,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 15.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 12.1,
@@ -12934,6 +12922,12 @@
           "cfs": 11.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 11.2,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -12961,30 +12955,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 18.0,
+      "current_cfs": 18.2,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -3.2,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 33.1,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": -2.4,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 30.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 17.9,
       "window_low_date": "2026-12-13",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 33.1,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 30.0,
@@ -13158,6 +13146,12 @@
           "cfs": 18.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 18.2,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -13185,17 +13179,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-11",
-      "days_stale": 4,
+      "as_of": "2026-12-13",
+      "days_stale": 3,
       "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 239.0,
+      "current_cfs": 221.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -6.0,
-      "change_7d_reference_date": "2026-12-04",
-      "window_start": "2026-11-12",
-      "window_end": "2026-12-11",
+      "change_7d_cfs": -33.0,
+      "change_7d_reference_date": "2026-12-06",
+      "window_start": "2026-11-14",
+      "window_end": "2026-12-13",
       "window_high_cfs": 269.0,
       "window_high_date": "2026-12-05",
       "window_low_cfs": 151.0,
@@ -13203,18 +13197,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-12",
-          "cfs": 185.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-13",
-          "cfs": 182.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-14",
           "cfs": 190.0,
@@ -13382,6 +13364,18 @@
           "cfs": 239.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-12",
+          "cfs": 225.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-13",
+          "cfs": 221.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -13409,17 +13403,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 65.2,
+      "current_cfs": 64.8,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -12.5,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -5.6,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 112.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 50.8,
@@ -13427,12 +13421,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 76.7,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 54.6,
@@ -13606,6 +13594,12 @@
           "cfs": 65.2,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 64.8,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -13633,17 +13627,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 645.0,
+      "current_cfs": 506.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -975.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -1504.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 2490.0,
       "window_high_date": "2026-12-11",
       "window_low_cfs": 232.0,
@@ -13651,12 +13645,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 465.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 404.0,
@@ -13830,6 +13818,12 @@
           "cfs": 645.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 506.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -13857,17 +13851,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 3.75,
+      "current_cfs": 2.4,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -8.65,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -5.32,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 51.7,
       "window_high_date": "2026-12-03",
       "window_low_cfs": 1.1,
@@ -13875,12 +13869,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 3.96,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1.1,
@@ -14054,6 +14042,12 @@
           "cfs": 3.75,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 2.4,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -14081,17 +14075,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 24.7,
+      "current_cfs": 24.6,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -724.3,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -197.4,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1380.0,
       "window_high_date": "2026-12-06",
       "window_low_cfs": 8.93,
@@ -14099,12 +14093,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 14.1,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 26.3,
@@ -14278,6 +14266,12 @@
           "cfs": 24.7,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 24.6,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -14305,7 +14299,7 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
@@ -14313,22 +14307,16 @@
       "current_approval": "Provisional",
       "current_qualifiers": [],
       "change_7d_cfs": 0.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 7.24,
       "window_high_date": "2026-12-02",
       "window_low_cfs": 0.0,
-      "window_low_date": "2026-12-14",
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 0.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 0.0,
@@ -14502,6 +14490,12 @@
           "cfs": 0.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 0.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -14529,17 +14523,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 319.0,
+      "current_cfs": 232.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -1171.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -1638.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 2290.0,
       "window_high_date": "2026-12-10",
       "window_low_cfs": 42.3,
@@ -14547,12 +14541,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 202.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 162.0,
@@ -14726,6 +14714,12 @@
           "cfs": 319.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 232.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -14754,7 +14748,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-06",
-      "days_stale": 9,
+      "days_stale": 10,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 721.0,
@@ -15032,7 +15026,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-12",
-      "days_stale": 3,
+      "days_stale": 4,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 74.9,
@@ -15257,30 +15251,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 421.0,
+      "current_cfs": 427.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -43.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 1830.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": -25.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 1570.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 314.0,
       "window_low_date": "2026-12-01",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1830.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1570.0,
@@ -15454,6 +15442,12 @@
           "cfs": 421.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 427.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -15481,17 +15475,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 8.61,
+      "current_cfs": 10.2,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -1.39,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.1,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 13.1,
       "window_high_date": "2026-11-20",
       "window_low_cfs": 6.35,
@@ -15499,12 +15493,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 12.1,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 12.1,
@@ -15678,6 +15666,12 @@
           "cfs": 8.61,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 10.2,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -15720,7 +15714,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-04",
-      "days_stale": 11,
+      "days_stale": 12,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 31.4,
@@ -15956,7 +15950,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-07",
-      "days_stale": 8,
+      "days_stale": 9,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 42.4,
@@ -16182,7 +16176,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-12",
-      "days_stale": 3,
+      "days_stale": 4,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 22.6,
@@ -16420,7 +16414,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-20",
-      "days_stale": 25,
+      "days_stale": 26,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 17.7,
@@ -16658,7 +16652,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-12",
-      "days_stale": 3,
+      "days_stale": 4,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 6.29,
@@ -16882,7 +16876,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-07",
-      "days_stale": 8,
+      "days_stale": 9,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 12.4,
@@ -17107,24 +17101,42 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
-      "days_stale": 1,
-      "is_stale": false,
+      "as_of": "2026-12-11",
+      "days_stale": 5,
+      "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 259.0,
+      "current_cfs": 87.9,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": null,
-      "change_7d_reference_date": null,
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 259.0,
-      "window_high_date": "2026-12-14",
+      "change_7d_cfs": 9.8,
+      "change_7d_reference_date": "2026-12-04",
+      "window_start": "2026-11-12",
+      "window_end": "2026-12-11",
+      "window_high_cfs": 125.0,
+      "window_high_date": "2026-11-12",
       "window_low_cfs": 42.3,
       "window_low_date": "2026-12-08",
       "reported_days": 23,
       "provisional_days": 23,
       "daily": [
+        {
+          "date": "2026-11-12",
+          "cfs": 125.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-13",
+          "cfs": 120.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-14",
+          "cfs": 119.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
         {
           "date": "2026-11-15",
           "cfs": 117.0,
@@ -17305,24 +17317,6 @@
           "cfs": 87.9,
           "approval": "Provisional",
           "qualifiers": []
-        },
-        {
-          "date": "2026-12-12",
-          "cfs": 72.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-13",
-          "cfs": 150.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-14",
-          "cfs": 259.0,
-          "approval": "Provisional",
-          "qualifiers": []
         }
       ]
     },
@@ -17350,17 +17344,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 74.5,
+      "current_cfs": 77.9,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -17.7,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -12.2,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 425.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 63.2,
@@ -17368,12 +17362,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 145.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 113.0,
@@ -17547,6 +17535,12 @@
           "cfs": 74.5,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 77.9,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -17574,30 +17568,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 18.1,
+      "current_cfs": 9.97,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -55.5,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -53.43,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 94.3,
       "window_high_date": "2026-12-06",
-      "window_low_cfs": 18.1,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 9.97,
+      "window_low_date": "2026-12-15",
       "reported_days": 28,
       "provisional_days": 28,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 49.2,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 49.0,
@@ -17771,6 +17759,12 @@
           "cfs": 18.1,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 9.97,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -17799,7 +17793,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-09",
-      "days_stale": 6,
+      "days_stale": 7,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 4.91,
@@ -18043,17 +18037,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
-      "days_stale": 1,
-      "is_stale": false,
+      "as_of": "2026-12-12",
+      "days_stale": 4,
+      "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 66.1,
+      "current_cfs": 58.6,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 13.8,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -5.5,
+      "change_7d_reference_date": "2026-12-05",
+      "window_start": "2026-11-13",
+      "window_end": "2026-12-12",
       "window_high_cfs": 94.5,
       "window_high_date": "2026-12-03",
       "window_low_cfs": 48.4,
@@ -18061,6 +18055,18 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
+        {
+          "date": "2026-11-13",
+          "cfs": 54.2,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-14",
+          "cfs": 53.2,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
         {
           "date": "2026-11-15",
           "cfs": 55.2,
@@ -18228,18 +18234,6 @@
           "cfs": 58.6,
           "approval": "Provisional",
           "qualifiers": []
-        },
-        {
-          "date": "2026-12-13",
-          "cfs": 52.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-14",
-          "cfs": 66.1,
-          "approval": "Provisional",
-          "qualifiers": []
         }
       ]
     },
@@ -18268,7 +18262,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-08",
-      "days_stale": 7,
+      "days_stale": 8,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 62.2,
@@ -18491,17 +18485,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 43.0,
+      "current_cfs": 42.4,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -19.7,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -3.1,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 446.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 33.6,
@@ -18509,12 +18503,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 47.2,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 33.6,
@@ -18688,6 +18676,12 @@
           "cfs": 43.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 42.4,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -18715,17 +18709,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 82.3,
+      "current_cfs": 75.1,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -3.1,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -14.8,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 121.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 53.6,
@@ -18733,12 +18727,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 110.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 108.0,
@@ -18912,6 +18900,12 @@
           "cfs": 82.3,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 75.1,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -18939,19 +18933,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-13",
-      "days_stale": 2,
+      "as_of": "2026-12-15",
+      "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 143.0,
+      "current_cfs": 154.0,
       "current_approval": "Provisional",
-      "current_qualifiers": [
-        "ESTIMATED"
-      ],
-      "change_7d_cfs": -17.0,
-      "change_7d_reference_date": "2026-12-06",
-      "window_start": "2026-11-14",
-      "window_end": "2026-12-13",
+      "current_qualifiers": [],
+      "change_7d_cfs": 0.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 173.0,
       "window_high_date": "2026-11-20",
       "window_low_cfs": 139.0,
@@ -18959,18 +18951,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-14",
-          "cfs": 153.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-15",
-          "cfs": 149.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 152.0,
@@ -19142,6 +19122,18 @@
           "qualifiers": [
             "ESTIMATED"
           ]
+        },
+        {
+          "date": "2026-12-14",
+          "cfs": 148.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 154.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -19184,7 +19176,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-04",
-      "days_stale": 41,
+      "days_stale": 42,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 19.4,
@@ -19413,30 +19405,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 313.0,
+      "current_cfs": 373.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -81.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 530.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 17.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 515.0,
+      "window_high_date": "2026-11-18",
       "window_low_cfs": 313.0,
       "window_low_date": "2026-12-14",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 530.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 510.0,
@@ -19610,6 +19596,12 @@
           "cfs": 313.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 373.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -19638,7 +19630,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 51.5,
@@ -19867,17 +19859,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 113.0,
+      "current_cfs": 12.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -746.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -454.5,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1810.0,
       "window_high_date": "2026-12-03",
       "window_low_cfs": 4.56,
@@ -19885,12 +19877,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 5.15,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 4.99,
@@ -20064,6 +20050,12 @@
           "cfs": 113.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 12.5,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -20091,30 +20083,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1840.0,
+      "current_cfs": 1020.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 590.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -120.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1840.0,
       "window_high_date": "2026-12-14",
-      "window_low_cfs": 1140.0,
-      "window_low_date": "2026-12-08",
+      "window_low_cfs": 1020.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1570.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1290.0,
@@ -20288,6 +20274,12 @@
           "cfs": 1840.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 1020.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -20315,30 +20307,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1800.0,
+      "current_cfs": 1730.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 130.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 3080.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 440.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 2740.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 1190.0,
       "window_low_date": "2026-12-09",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 3080.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 2740.0,
@@ -20512,6 +20498,12 @@
           "cfs": 1800.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 1730.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -20539,30 +20531,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "days_stale": 4,
       "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 811.0,
+      "current_cfs": 923.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -469.0,
-      "change_7d_reference_date": "2026-12-04",
-      "window_start": "2026-11-12",
-      "window_end": "2026-12-11",
-      "window_high_cfs": 2590.0,
-      "window_high_date": "2026-11-12",
+      "change_7d_cfs": -357.0,
+      "change_7d_reference_date": "2026-12-05",
+      "window_start": "2026-11-13",
+      "window_end": "2026-12-12",
+      "window_high_cfs": 2500.0,
+      "window_high_date": "2026-11-15",
       "window_low_cfs": 768.0,
       "window_low_date": "2026-12-10",
       "reported_days": 26,
       "provisional_days": 26,
       "daily": [
-        {
-          "date": "2026-11-12",
-          "cfs": 2590.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-13",
           "cfs": 2380.0,
@@ -20736,6 +20722,12 @@
           "cfs": 811.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-12",
+          "cfs": 923.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -20763,30 +20755,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 970.0,
+      "current_cfs": 307.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 546.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -217.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1150.0,
       "window_high_date": "2026-12-13",
-      "window_low_cfs": 265.0,
-      "window_low_date": "2026-11-15",
+      "window_low_cfs": 299.0,
+      "window_low_date": "2026-11-16",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 265.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 299.0,
@@ -20960,6 +20946,12 @@
           "cfs": 970.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 307.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -20987,30 +20979,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1500.0,
+      "current_cfs": 1640.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 10.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 3560.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 280.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 2990.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 1090.0,
       "window_low_date": "2026-12-10",
       "reported_days": 29,
       "provisional_days": 29,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 3560.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 2990.0,
@@ -21184,6 +21170,12 @@
           "cfs": 1500.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 1640.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -21211,17 +21203,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 23.2,
+      "current_cfs": 23.4,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -3.3,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -2.7,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 154.0,
       "window_high_date": "2026-11-21",
       "window_low_cfs": 23.2,
@@ -21229,12 +21221,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 52.3,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 62.2,
@@ -21408,6 +21394,12 @@
           "cfs": 23.2,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 23.4,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -21436,7 +21428,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-07",
-      "days_stale": 8,
+      "days_stale": 9,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 8.02,
@@ -21659,30 +21651,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 16.6,
+      "current_cfs": 16.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -11.2,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -9.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 243.0,
       "window_high_date": "2026-11-19",
-      "window_low_cfs": 16.6,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 16.5,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 35.7,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 44.2,
@@ -21856,6 +21842,12 @@
           "cfs": 16.6,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 16.5,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -21883,30 +21875,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 35.6,
+      "current_cfs": 35.2,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -18.1,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -13.7,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 205.0,
       "window_high_date": "2026-11-17",
-      "window_low_cfs": 35.6,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 35.2,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 73.9,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 65.2,
@@ -22080,6 +22066,12 @@
           "cfs": 35.6,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 35.2,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -22107,33 +22099,27 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 38.8,
+      "current_cfs": 29.6,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -39.6,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -50.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 482.0,
       "window_high_date": "2026-11-18",
-      "window_low_cfs": 38.7,
-      "window_low_date": "2026-12-13",
-      "reported_days": 29,
-      "provisional_days": 29,
+      "window_low_cfs": 29.6,
+      "window_low_date": "2026-12-15",
+      "reported_days": 30,
+      "provisional_days": 30,
       "daily": [
         {
-          "date": "2026-11-15",
-          "cfs": null,
-          "approval": null,
-          "qualifiers": []
-        },
-        {
           "date": "2026-11-16",
-          "cfs": 98.4,
+          "cfs": 98.5,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -22175,73 +22161,73 @@
         },
         {
           "date": "2026-11-23",
-          "cfs": 82.9,
+          "cfs": 84.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-24",
-          "cfs": 69.8,
+          "cfs": 72.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-25",
-          "cfs": 63.9,
+          "cfs": 66.7,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-26",
-          "cfs": 59.9,
+          "cfs": 63.2,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-27",
-          "cfs": 56.9,
+          "cfs": 60.7,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-28",
-          "cfs": 56.2,
+          "cfs": 60.2,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-29",
-          "cfs": 55.5,
+          "cfs": 59.8,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-30",
-          "cfs": 55.5,
+          "cfs": 60.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-01",
-          "cfs": 55.2,
+          "cfs": 59.9,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-02",
-          "cfs": 54.4,
+          "cfs": 59.5,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-03",
-          "cfs": 55.3,
+          "cfs": 60.5,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-04",
-          "cfs": 80.0,
+          "cfs": 82.9,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -22253,55 +22239,61 @@
         },
         {
           "date": "2026-12-06",
-          "cfs": 101.0,
+          "cfs": 102.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-07",
-          "cfs": 78.4,
+          "cfs": 81.3,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-08",
-          "cfs": 76.3,
+          "cfs": 79.6,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-09",
-          "cfs": 61.6,
+          "cfs": 67.3,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-10",
-          "cfs": 55.8,
+          "cfs": 62.5,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-11",
-          "cfs": 56.7,
+          "cfs": 63.5,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-12",
-          "cfs": 41.4,
+          "cfs": 50.3,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
-          "cfs": 38.7,
+          "cfs": 48.2,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-14",
-          "cfs": 38.8,
+          "cfs": 48.6,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 29.6,
           "approval": "Provisional",
           "qualifiers": []
         }
@@ -22331,30 +22323,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 33.9,
+      "current_cfs": 25.7,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -24.9,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -32.4,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 476.0,
       "window_high_date": "2026-11-17",
-      "window_low_cfs": 33.9,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 25.7,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 109.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 68.2,
@@ -22528,6 +22514,12 @@
           "cfs": 33.9,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 25.7,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -22554,12 +22546,12 @@
       "tier": "natural",
       "compared_with_normal": true,
       "normal_band": {
-        "day": "12-14",
-        "p10": 5.109,
-        "p25": 5.925,
-        "p50": 7.205,
-        "p75": 8.575,
-        "p90": 10.01,
+        "day": "12-15",
+        "p10": 5.106,
+        "p25": 5.875,
+        "p50": 7.25,
+        "p75": 8.682,
+        "p90": 9.736,
         "years": 52,
         "retrieved": "2026-11-14",
         "source_url": "https://api.waterdata.usgs.gov/statistics/v0/observationNormals?monitoring_location_id=USGS-09329050&parameter_code=00060&computation_type=percentile&normal_type=DOY&page_size=1000"
@@ -22569,32 +22561,24 @@
       "short_record": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 5.54,
+      "current_cfs": 5.53,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -0.02,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.17,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 7.96,
       "window_high_date": "2026-11-27",
-      "window_low_cfs": 5.09,
-      "window_low_date": "2026-11-15",
+      "window_low_cfs": 5.16,
+      "window_low_date": "2026-12-09",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 5.09,
-          "approval": "Provisional",
-          "qualifiers": [
-            "ESTIMATED"
-          ]
-        },
         {
           "date": "2026-11-16",
           "cfs": 5.42,
@@ -22784,6 +22768,12 @@
           "cfs": 5.54,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 5.53,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -22811,17 +22801,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 117.0,
+      "current_cfs": 116.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 5.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -23.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 222.0,
       "window_high_date": "2026-12-10",
       "window_low_cfs": 72.2,
@@ -22829,12 +22819,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 92.6,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 96.0,
@@ -23008,6 +22992,12 @@
           "cfs": 117.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 116.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -23035,17 +23025,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 153.0,
+      "current_cfs": 162.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -18.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -5.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 200.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 153.0,
@@ -23053,12 +23043,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 183.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 174.0,
@@ -23232,6 +23216,12 @@
           "cfs": 153.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 162.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -23260,7 +23250,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 24.8,
@@ -23498,7 +23488,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-03",
-      "days_stale": 42,
+      "days_stale": 43,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 94.4,
@@ -23721,33 +23711,27 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 21.0,
+      "current_cfs": 22.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": null,
-      "change_7d_reference_date": null,
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 57.1,
+      "change_7d_cfs": -20.5,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 59.2,
       "window_high_date": "2026-12-06",
-      "window_low_cfs": 14.8,
-      "window_low_date": "2026-11-15",
+      "window_low_cfs": 16.5,
+      "window_low_date": "2026-11-16",
       "reported_days": 25,
       "provisional_days": 25,
       "daily": [
         {
-          "date": "2026-11-15",
-          "cfs": 14.8,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
           "date": "2026-11-16",
-          "cfs": 15.4,
+          "cfs": 16.5,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -23765,7 +23749,7 @@
         },
         {
           "date": "2026-11-19",
-          "cfs": 18.5,
+          "cfs": 19.8,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -23777,85 +23761,85 @@
         },
         {
           "date": "2026-11-21",
-          "cfs": 19.1,
+          "cfs": 20.4,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-22",
-          "cfs": 18.7,
+          "cfs": 19.9,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-23",
-          "cfs": 18.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-24",
-          "cfs": 18.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-25",
-          "cfs": 18.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-26",
-          "cfs": 18.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-27",
-          "cfs": 18.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-28",
-          "cfs": 20.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-29",
           "cfs": 19.7,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
+          "date": "2026-11-24",
+          "cfs": 19.7,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-25",
+          "cfs": 19.7,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-26",
+          "cfs": 19.6,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-27",
+          "cfs": 19.6,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-28",
+          "cfs": 21.4,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-29",
+          "cfs": 21.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
           "date": "2026-11-30",
-          "cfs": 34.4,
+          "cfs": 36.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-01",
-          "cfs": 53.8,
+          "cfs": 55.8,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-02",
-          "cfs": 54.2,
+          "cfs": 56.2,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-03",
-          "cfs": 54.2,
+          "cfs": 56.2,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-04",
-          "cfs": 56.2,
+          "cfs": 58.2,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -23867,7 +23851,7 @@
         },
         {
           "date": "2026-12-06",
-          "cfs": 57.1,
+          "cfs": 59.2,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -23879,43 +23863,49 @@
         },
         {
           "date": "2026-12-08",
-          "cfs": 41.2,
+          "cfs": 43.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-09",
-          "cfs": 22.5,
+          "cfs": 23.9,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-10",
-          "cfs": 21.8,
+          "cfs": 23.1,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-11",
-          "cfs": 21.9,
+          "cfs": 23.3,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-12",
-          "cfs": 21.6,
+          "cfs": 23.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
-          "cfs": 21.1,
+          "cfs": 22.4,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-14",
-          "cfs": 21.0,
+          "cfs": 22.3,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 22.5,
           "approval": "Provisional",
           "qualifiers": []
         }
@@ -23945,30 +23935,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
       "current_cfs": 0.44,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -0.29,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -0.2,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1.84,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 0.44,
-      "window_low_date": "2026-12-14",
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1.25,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1.13,
@@ -24142,6 +24126,12 @@
           "cfs": 0.44,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 0.44,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -24169,17 +24159,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 29.1,
+      "current_cfs": 29.4,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.1,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.5,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 31.2,
       "window_high_date": "2026-12-04",
       "window_low_cfs": 27.7,
@@ -24187,12 +24177,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 27.9,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 27.9,
@@ -24366,6 +24350,12 @@
           "cfs": 29.1,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 29.4,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -24394,7 +24384,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-21",
-      "days_stale": 24,
+      "days_stale": 25,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 96.0,
@@ -24618,7 +24608,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-11-21",
-      "days_stale": 24,
+      "days_stale": 25,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 121.0,
@@ -24843,17 +24833,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 58.5,
+      "current_cfs": 58.7,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -2.9,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -2.5,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 61.6,
       "window_high_date": "2026-12-05",
       "window_low_cfs": 58.2,
@@ -24861,12 +24851,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 60.1,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 59.9,
@@ -25040,6 +25024,12 @@
           "cfs": 58.5,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 58.7,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -25067,17 +25057,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 76.8,
+      "current_cfs": 79.8,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -31.2,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -13.4,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 151.0,
       "window_high_date": "2026-12-03",
       "window_low_cfs": 76.8,
@@ -25085,12 +25075,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 137.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 126.0,
@@ -25264,6 +25248,12 @@
           "cfs": 76.8,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 79.8,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -25292,7 +25282,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 248.0,
@@ -25515,30 +25505,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 148.0,
+      "current_cfs": 151.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -17.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 269.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": 4.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 266.0,
+      "window_high_date": "2026-11-16",
       "window_low_cfs": 147.0,
       "window_low_date": "2026-12-08",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 269.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 266.0,
@@ -25712,6 +25696,12 @@
           "cfs": 148.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 151.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -25739,30 +25729,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 303.0,
+      "current_cfs": 307.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -54.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 567.0,
-      "window_high_date": "2026-11-15",
+      "change_7d_cfs": -14.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 551.0,
+      "window_high_date": "2026-11-18",
       "window_low_cfs": 303.0,
       "window_low_date": "2026-12-14",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 567.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 547.0,
@@ -25936,6 +25920,12 @@
           "cfs": 303.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 307.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -25963,30 +25953,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 144.0,
+      "current_cfs": 142.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -13.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -3.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 257.0,
       "window_high_date": "2026-11-22",
-      "window_low_cfs": 144.0,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 142.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 254.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 252.0,
@@ -26160,6 +26144,12 @@
           "cfs": 144.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 142.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -26187,17 +26177,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1200.0,
+      "current_cfs": 957.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -1770.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -663.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 7160.0,
       "window_high_date": "2026-12-03",
       "window_low_cfs": 253.0,
@@ -26205,12 +26195,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 974.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 901.0,
@@ -26384,6 +26368,12 @@
           "cfs": 1200.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 957.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -26411,17 +26401,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 1440.0,
+      "current_cfs": 1320.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -3560.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -1490.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 8450.0,
       "window_high_date": "2026-12-04",
       "window_low_cfs": 188.0,
@@ -26429,12 +26419,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1500.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 1470.0,
@@ -26608,6 +26592,12 @@
           "cfs": 1440.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 1320.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -26636,7 +26626,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-12",
-      "days_stale": 3,
+      "days_stale": 4,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 1.62,
@@ -26859,17 +26849,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 69.4,
+      "current_cfs": 69.6,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -49.6,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -107.4,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1920.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 66.5,
@@ -26877,12 +26867,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 508.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 261.0,
@@ -27056,6 +27040,12 @@
           "cfs": 69.4,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 69.6,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -27083,17 +27073,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 265.0,
+      "current_cfs": 276.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -76.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -73.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 2460.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 238.0,
@@ -27101,12 +27091,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 1250.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 451.0,
@@ -27280,6 +27264,12 @@
           "cfs": 265.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 276.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -27307,17 +27297,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 143.0,
+      "current_cfs": 160.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -46.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -28.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1240.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 143.0,
@@ -27325,12 +27315,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 310.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 272.0,
@@ -27504,6 +27488,12 @@
           "cfs": 143.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 160.0,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -27531,201 +27521,201 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 154.0,
+      "current_cfs": 142.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -86.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 2810.0,
+      "change_7d_cfs": -185.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
+      "window_high_cfs": 2820.0,
       "window_high_date": "2026-11-17",
-      "window_low_cfs": 154.0,
-      "window_low_date": "2026-12-14",
+      "window_low_cfs": 142.0,
+      "window_low_date": "2026-12-15",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
         {
-          "date": "2026-11-15",
-          "cfs": 648.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
           "date": "2026-11-16",
-          "cfs": 340.0,
+          "cfs": 376.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-17",
-          "cfs": 2810.0,
+          "cfs": 2820.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-18",
-          "cfs": 1350.0,
+          "cfs": 1360.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-19",
-          "cfs": 519.0,
+          "cfs": 552.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-20",
-          "cfs": 732.0,
+          "cfs": 754.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-21",
-          "cfs": 458.0,
+          "cfs": 495.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-22",
-          "cfs": 367.0,
+          "cfs": 412.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-23",
-          "cfs": 319.0,
+          "cfs": 357.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-24",
-          "cfs": 299.0,
+          "cfs": 332.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-25",
-          "cfs": 274.0,
+          "cfs": 300.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-26",
-          "cfs": 223.0,
+          "cfs": 235.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-27",
-          "cfs": 194.0,
+          "cfs": 199.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-28",
-          "cfs": 190.0,
+          "cfs": 194.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-29",
-          "cfs": 185.0,
+          "cfs": 188.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-30",
-          "cfs": 192.0,
+          "cfs": 196.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-01",
-          "cfs": 184.0,
+          "cfs": 187.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-02",
-          "cfs": 185.0,
+          "cfs": 187.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-03",
-          "cfs": 220.0,
+          "cfs": 232.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-04",
-          "cfs": 657.0,
+          "cfs": 676.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-05",
-          "cfs": 511.0,
+          "cfs": 545.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-06",
-          "cfs": 303.0,
+          "cfs": 336.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-07",
-          "cfs": 240.0,
+          "cfs": 256.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-08",
-          "cfs": 295.0,
+          "cfs": 327.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-09",
-          "cfs": 286.0,
+          "cfs": 315.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-10",
-          "cfs": 279.0,
+          "cfs": 306.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-11",
-          "cfs": 234.0,
+          "cfs": 249.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-12",
-          "cfs": 182.0,
+          "cfs": 184.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
-          "cfs": 158.0,
+          "cfs": 156.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-14",
-          "cfs": 154.0,
+          "cfs": 152.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 142.0,
           "approval": "Provisional",
           "qualifiers": []
         }
@@ -27755,17 +27745,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 96.2,
+      "current_cfs": 94.9,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -49.8,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -119.1,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1850.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 93.8,
@@ -27773,12 +27763,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 463.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 287.0,
@@ -27952,6 +27936,12 @@
           "cfs": 96.2,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 94.9,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -27979,39 +27969,33 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 185.0,
+      "current_cfs": 158.0,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -121.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -109.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 1860.0,
       "window_high_date": "2026-11-18",
-      "window_low_cfs": 185.0,
+      "window_low_cfs": 154.0,
       "window_low_date": "2026-12-14",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
         {
-          "date": "2026-11-15",
-          "cfs": 703.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
           "date": "2026-11-16",
-          "cfs": 374.0,
+          "cfs": 339.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-17",
-          "cfs": 1750.0,
+          "cfs": 1740.0,
           "approval": "Provisional",
           "qualifiers": []
         },
@@ -28023,157 +28007,163 @@
         },
         {
           "date": "2026-11-19",
-          "cfs": 494.0,
+          "cfs": 486.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-20",
-          "cfs": 631.0,
+          "cfs": 627.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-21",
-          "cfs": 421.0,
+          "cfs": 399.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-22",
-          "cfs": 363.0,
+          "cfs": 324.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-23",
-          "cfs": 347.0,
+          "cfs": 304.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-24",
-          "cfs": 321.0,
+          "cfs": 277.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-25",
-          "cfs": 302.0,
+          "cfs": 259.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-26",
-          "cfs": 252.0,
+          "cfs": 214.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-27",
-          "cfs": 228.0,
+          "cfs": 192.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-28",
-          "cfs": 243.0,
+          "cfs": 206.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-29",
-          "cfs": 247.0,
+          "cfs": 210.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-11-30",
-          "cfs": 217.0,
+          "cfs": 182.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-01",
-          "cfs": 212.0,
+          "cfs": 178.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-02",
-          "cfs": 243.0,
+          "cfs": 206.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-03",
-          "cfs": 232.0,
+          "cfs": 196.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-04",
-          "cfs": 495.0,
+          "cfs": 469.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-05",
-          "cfs": 482.0,
+          "cfs": 468.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-06",
-          "cfs": 356.0,
+          "cfs": 314.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-07",
-          "cfs": 306.0,
+          "cfs": 263.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-08",
-          "cfs": 310.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-09",
-          "cfs": 300.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-10",
-          "cfs": 291.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-11",
           "cfs": 267.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
+          "date": "2026-12-09",
+          "cfs": 257.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-10",
+          "cfs": 250.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-11",
+          "cfs": 228.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
           "date": "2026-12-12",
-          "cfs": 187.0,
+          "cfs": 156.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-13",
-          "cfs": 191.0,
+          "cfs": 159.0,
           "approval": "Provisional",
           "qualifiers": []
         },
         {
           "date": "2026-12-14",
-          "cfs": 185.0,
+          "cfs": 154.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 158.0,
           "approval": "Provisional",
           "qualifiers": []
         }
@@ -28203,30 +28193,24 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 51.7,
+      "current_cfs": 51.4,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -25.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -15.7,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 95.8,
       "window_high_date": "2026-12-05",
-      "window_low_cfs": 49.4,
-      "window_low_date": "2026-11-15",
+      "window_low_cfs": 49.9,
+      "window_low_date": "2026-11-16",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 49.4,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 49.9,
@@ -28400,6 +28384,12 @@
           "cfs": 51.7,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 51.4,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -28427,17 +28417,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 72.0,
+      "current_cfs": 73.6,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -27.9,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -14.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 163.0,
       "window_high_date": "2026-11-17",
       "window_low_cfs": 68.8,
@@ -28445,12 +28435,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 70.7,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 68.8,
@@ -28624,6 +28608,12 @@
           "cfs": 72.0,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 73.6,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -28652,7 +28642,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-11",
-      "days_stale": 4,
+      "days_stale": 5,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 31.7,
@@ -28876,7 +28866,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-10",
-      "days_stale": 5,
+      "days_stale": 6,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 89.0,
@@ -29109,17 +29099,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 66.6,
+      "current_cfs": 75.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 2.1,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 12.8,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 81.2,
       "window_high_date": "2026-12-05",
       "window_low_cfs": 62.3,
@@ -29127,12 +29117,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 69.5,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 65.8,
@@ -29306,6 +29290,12 @@
           "cfs": 66.6,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 75.5,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -29333,17 +29323,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 70.5,
+      "current_cfs": 69.5,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": -38.5,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": -20.8,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 209.0,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 63.5,
@@ -29351,12 +29341,6 @@
       "reported_days": 29,
       "provisional_days": 29,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 101.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 90.7,
@@ -29530,6 +29514,12 @@
           "cfs": 70.5,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 69.5,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -29556,12 +29546,12 @@
       "tier": "natural",
       "compared_with_normal": true,
       "normal_band": {
-        "day": "12-14",
-        "p10": 0.061,
-        "p25": 0.155,
-        "p50": 0.445,
-        "p75": 0.825,
-        "p90": 1.536,
+        "day": "12-15",
+        "p10": 0.052,
+        "p25": 0.145,
+        "p50": 0.42,
+        "p75": 0.818,
+        "p90": 1.49,
         "years": 50,
         "retrieved": "2026-11-14",
         "source_url": "https://api.waterdata.usgs.gov/statistics/v0/observationNormals?monitoring_location_id=USGS-10166430&parameter_code=00060&computation_type=percentile&normal_type=DOY&page_size=1000"
@@ -29571,17 +29561,17 @@
       "short_record": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 0.05,
+      "current_cfs": 0.04,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.02,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 0.14,
       "window_high_date": "2026-12-04",
       "window_low_cfs": 0.02,
@@ -29589,12 +29579,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 0.02,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 0.03,
@@ -29768,6 +29752,12 @@
           "cfs": 0.05,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 0.04,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -29794,32 +29784,32 @@
       "tier": "natural",
       "compared_with_normal": true,
       "normal_band": {
-        "day": "12-03",
-        "p10": 1.99,
-        "p25": 2.4,
-        "p50": 4.0,
-        "p75": 5.2,
+        "day": "12-14",
+        "p10": 1.71,
+        "p25": 2.6,
+        "p50": 3.6,
+        "p75": 5.0,
         "p90": 6.4,
         "years": 59,
         "retrieved": "2026-11-14",
         "source_url": "https://api.waterdata.usgs.gov/statistics/v0/observationNormals?monitoring_location_id=USGS-09312600&parameter_code=00060&computation_type=percentile&normal_type=DOY&page_size=1000"
       },
-      "flow_class": "above_normal",
+      "flow_class": "much_above_normal",
       "normal_withheld": null,
       "short_record": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-03",
-      "days_stale": 12,
-      "is_stale": true,
+      "as_of": "2026-12-14",
+      "days_stale": 2,
+      "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 5.4,
+      "current_cfs": 6.45,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 1.77,
-      "change_7d_reference_date": "2026-11-26",
-      "window_start": "2026-11-04",
-      "window_end": "2026-12-03",
+      "change_7d_cfs": 0.32,
+      "change_7d_reference_date": "2026-12-07",
+      "window_start": "2026-11-15",
+      "window_end": "2026-12-14",
       "window_high_cfs": 7.34,
       "window_high_date": "2026-11-18",
       "window_low_cfs": 3.47,
@@ -29827,72 +29817,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-04",
-          "cfs": 5.57,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-05",
-          "cfs": 4.9,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-06",
-          "cfs": 4.81,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-07",
-          "cfs": 4.94,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-08",
-          "cfs": 4.89,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-09",
-          "cfs": 4.97,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-10",
-          "cfs": 4.7,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-11",
-          "cfs": 4.46,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-12",
-          "cfs": 4.3,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-13",
-          "cfs": 4.47,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-11-14",
-          "cfs": 5.16,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-15",
           "cfs": 5.22,
@@ -30026,6 +29950,88 @@
           "cfs": 5.4,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-04",
+          "cfs": 6.88,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-05",
+          "cfs": 7.1,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-12-06",
+          "cfs": 6.21,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "cfs": 6.13,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "cfs": 6.07,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "cfs": 6.22,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "cfs": 6.23,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "cfs": 6.33,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "cfs": 6.39,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "cfs": 6.21,
+          "approval": "Provisional",
+          "qualifiers": [
+            "ESTIMATED"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "cfs": 6.45,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -30054,7 +30060,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-06",
-      "days_stale": 9,
+      "days_stale": 10,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 111.0,
@@ -30287,17 +30293,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 38.7,
+      "current_cfs": 34.6,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 15.2,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 9.7,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 38.7,
       "window_high_date": "2026-12-14",
       "window_low_cfs": 20.0,
@@ -30305,12 +30311,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 26.8,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 26.8,
@@ -30484,6 +30484,12 @@
           "cfs": 38.7,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 34.6,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -30511,17 +30517,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 7.11,
+      "current_cfs": 7.13,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.02,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 7.35,
       "window_high_date": "2026-11-26",
       "window_low_cfs": 7.11,
@@ -30529,12 +30535,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 7.33,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 7.25,
@@ -30708,6 +30708,12 @@
           "cfs": 7.11,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 7.13,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -30736,7 +30742,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-05",
-      "days_stale": 10,
+      "days_stale": 11,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 32.4,
@@ -30984,7 +30990,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-08",
-      "days_stale": 7,
+      "days_stale": 8,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 273.0,
@@ -31208,7 +31214,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-05",
-      "days_stale": 10,
+      "days_stale": 11,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 69.7,
@@ -31431,24 +31437,62 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
-      "days_stale": 1,
-      "is_stale": false,
+      "as_of": "2026-12-08",
+      "days_stale": 8,
+      "is_stale": true,
       "fetch_ok": true,
-      "current_cfs": 190.0,
+      "current_cfs": 119.0,
       "current_approval": "Provisional",
-      "current_qualifiers": [],
-      "change_7d_cfs": 27.0,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
-      "window_high_cfs": 229.0,
-      "window_high_date": "2026-11-16",
+      "current_qualifiers": [
+        "ESTIMATED"
+      ],
+      "change_7d_cfs": -41.0,
+      "change_7d_reference_date": "2026-12-01",
+      "window_start": "2026-11-09",
+      "window_end": "2026-12-08",
+      "window_high_cfs": 244.0,
+      "window_high_date": "2026-11-11",
       "window_low_cfs": 119.0,
       "window_low_date": "2026-12-08",
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
+        {
+          "date": "2026-11-09",
+          "cfs": 231.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-10",
+          "cfs": 229.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-11",
+          "cfs": 244.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-12",
+          "cfs": 238.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-13",
+          "cfs": 217.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
+        {
+          "date": "2026-11-14",
+          "cfs": 216.0,
+          "approval": "Provisional",
+          "qualifiers": []
+        },
         {
           "date": "2026-11-15",
           "cfs": 227.0,
@@ -31594,44 +31638,6 @@
           "qualifiers": [
             "ESTIMATED"
           ]
-        },
-        {
-          "date": "2026-12-09",
-          "cfs": 123.0,
-          "approval": "Provisional",
-          "qualifiers": [
-            "ESTIMATED"
-          ]
-        },
-        {
-          "date": "2026-12-10",
-          "cfs": 159.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-11",
-          "cfs": 180.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-12",
-          "cfs": 192.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-13",
-          "cfs": 189.0,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
-        {
-          "date": "2026-12-14",
-          "cfs": 190.0,
-          "approval": "Provisional",
-          "qualifiers": []
         }
       ]
     },
@@ -31659,17 +31665,17 @@
       "compared_with_normal": false,
       "data_frequency": "daily",
       "stale_after_days": 2,
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "days_stale": 1,
       "is_stale": false,
       "fetch_ok": true,
-      "current_cfs": 23.1,
+      "current_cfs": 22.9,
       "current_approval": "Provisional",
       "current_qualifiers": [],
-      "change_7d_cfs": 0.2,
-      "change_7d_reference_date": "2026-12-07",
-      "window_start": "2026-11-15",
-      "window_end": "2026-12-14",
+      "change_7d_cfs": 0.0,
+      "change_7d_reference_date": "2026-12-08",
+      "window_start": "2026-11-16",
+      "window_end": "2026-12-15",
       "window_high_cfs": 27.3,
       "window_high_date": "2026-11-16",
       "window_low_cfs": 22.4,
@@ -31677,12 +31683,6 @@
       "reported_days": 30,
       "provisional_days": 30,
       "daily": [
-        {
-          "date": "2026-11-15",
-          "cfs": 26.9,
-          "approval": "Provisional",
-          "qualifiers": []
-        },
         {
           "date": "2026-11-16",
           "cfs": 27.3,
@@ -31856,6 +31856,12 @@
           "cfs": 23.1,
           "approval": "Provisional",
           "qualifiers": []
+        },
+        {
+          "date": "2026-12-15",
+          "cfs": 22.9,
+          "approval": "Provisional",
+          "qualifiers": []
         }
       ]
     },
@@ -31884,7 +31890,7 @@
       "data_frequency": "daily",
       "stale_after_days": 2,
       "as_of": "2026-12-12",
-      "days_stale": 3,
+      "days_stale": 4,
       "is_stale": true,
       "fetch_ok": true,
       "current_cfs": 203.0,
@@ -32088,7 +32094,7 @@
     {
       "name": "Little Colorado River at Holbrook",
       "as_of": "2026-10-10",
-      "days_stale": 66,
+      "days_stale": 67,
       "source_label": "U.S. Geological Survey",
       "reason": "no reading inside the publication window",
       "source_station_id": "09397000"
