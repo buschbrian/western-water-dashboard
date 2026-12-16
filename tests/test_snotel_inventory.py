@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tools.build_snotel_inventory import (  # noqa: E402
+    add_measurements,
     build_inventory,
     refuse_newly_unmonitored,
     validate_inventory,
@@ -24,6 +25,7 @@ def unit(huc6, name, left, right):
 
 def station(number, lon, *, name=None, provider_huc="111111999999"):
     return {
+        "elements": ["PREC", "WTEQ"],
         "stationTriplet": f"{number}:UT:SNTL",
         "name": name or f"Site {number}",
         "stateCode": "UT",
@@ -57,6 +59,46 @@ def test_full_resolution_geometry_controls_inclusion_and_assignment():
          "full_resolution_huc6": "222222", "generalized_huc6": "111111"},
     ]
     validate_inventory(payload)
+
+
+def test_each_site_says_what_it_measures(monkeypatch):
+    from tools import build_snotel_inventory as builder
+
+    answers = {"WTEQ": [station("1", 0.1), station("2", 0.2)],
+               "PREC": [station("1", 0.1), station("3", 0.3)]}
+    monkeypatch.setattr(builder, "_fetch_stations",
+                        lambda _session, element: answers[element])
+    precise = [unit("111111", "One", 0, 1)]
+    payload = build_inventory(builder.fetch_station_catalog(object()), precise, precise,
+                              scope_name="utah-connected")
+
+    assert [(site["station"], site["network"], site["elements"])
+            for site in payload["sites"]] == [
+        ("1:UT:SNTL", "SNTL", ["PREC", "WTEQ"]), ("2:UT:SNTL", "SNTL", ["WTEQ"])]
+    validate_inventory(payload)
+
+
+def test_adding_measurements_changes_nothing_else():
+    """The reviewed list is not rebuilt: a station the catalog has added since
+    stays out, and a start date the provider has moved stays as reviewed."""
+    import copy
+    import pytest
+
+    precise = [unit("111111", "One", 0, 1)]
+    committed = build_inventory([station("1", 0.5)], precise, precise,
+                                scope_name="utah-connected")
+    for site in committed["sites"]:
+        del site["network"], site["elements"]
+    before = copy.deepcopy(committed)
+    moved = {**station("1", 0.5), "beginDate": "2001-10-01 00:00"}
+
+    after = add_measurements(committed, [moved, station("2", 0.6)])
+
+    assert after["sites"][0].pop("network") == "SNTL"
+    assert after["sites"][0].pop("elements") == ["PREC", "WTEQ"]
+    assert after == before
+    with pytest.raises(ValueError, match="1:UT:SNTL"):
+        add_measurements(before, [station("2", 0.6)])
 
 
 def test_committed_inventory_is_internally_complete():

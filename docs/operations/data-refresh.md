@@ -160,6 +160,12 @@ run that provider's reservoir refresh and rebuild the assistant indexes so
 the public records use the corrected reference. Keep the estimator and schema
 versions unchanged when only the reviewed input readings change.
 
+`snow_sites.json` says which network each site belongs to and whether it
+measures precipitation (ADR-177). The precipitation refresh and both history
+builders take their stations from that. `build_snotel_inventory.py
+--measurements-only` refreshes those two fields and leaves the reviewed list
+as it is; a plain run rebuilds the list and can add or remove sites.
+
 `build_precipitation_history.py` (ADR-125) fetches every water year from
 1991 for the snow stations, ten at a time, two requests at once: about an
 hour for the whole inventory. Run it each October once the water year has
