@@ -1,6 +1,6 @@
 # ADR-177: Count California's own snow sensors beside the federal sites
 
-- Status: Proposed
+- Status: Accepted (Brian Busch, 2026-12-15)
 - Date: 2026-12-15
 - Extends: ADR-021 (snow sites), ADR-024 (full-resolution assignment), ADR-117
   (new scope needs a record)

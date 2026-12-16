@@ -164,7 +164,7 @@ ADR-041.**
   [ADR-165](ADR-165-compare-snow-water-with-earlier-seasons-at-a-fixed-set-of-sites.md),
   [ADR-170](ADR-170-compare-each-stations-precipitation-with-its-own-past-years-on-the-map.md),
   [ADR-176](ADR-176-correct-the-weekly-snow-percent-and-announce-it.md),
-  [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md) (proposed)
+  [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md)
 - Current architecture: [`docs/architecture/hydrology-methods.md`](../architecture/hydrology-methods.md)
 
 - Soil input validity: [ADR-167](ADR-167-enforce-the-soil-percent-bound-before-averaging.md)
@@ -412,7 +412,7 @@ ADR-008, then ADR-032 and ADR-061.**
 | [ADR-174](ADR-174-count-river-gauges-on-the-rivers-share-picture.md) | Count river gauges on the rivers share picture | Accepted (2026-11-23); extends ADR-154 and ADR-168; the rivers picture gives the newest reading date and counts by group and flow class, not one line per gauge |
 | [ADR-175](ADR-175-show-river-gauges-with-dams-upstream-as-flow-only.md) | Show river gauges with dams upstream as flow only | Accepted (2026-11-23); extends ADR-168 and ADR-137: an unruled review row with water stored upstream (a published reservoir, or a dam with storage that is not only a dam near the gauge) is published `shaped`, with no 1991-2020 record required; reference-class natural, diversion and check rows stay in review |
 | [ADR-176](ADR-176-correct-the-weekly-snow-percent-and-announce-it.md) | Correct the weekly snow percent and announce it | Accepted (2026-12-15); extends ADR-081 and ADR-163: the weekly figures use the snowpack page's summed ratio and floor; five saved weeks are recomputed from their own captured payloads, each with a note that quotes the first figures |
-| [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md) | Count California's own snow sensors beside the federal sites | Proposed; extends ADR-021, ADR-024 and ADR-117: 60 reviewed state sensors from the same federal service join the snow sites, each site says what it measures, the estimator stays and finished files are not rebuilt |
+| [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md) | Count California's own snow sensors beside the federal sites | Accepted (2026-12-15); extends ADR-021, ADR-024 and ADR-117: 60 reviewed state sensors from the same federal service join the snow sites, each site says what it measures, the estimator stays and finished files are not rebuilt |
 
 ## Relationship to the historical journal
 
