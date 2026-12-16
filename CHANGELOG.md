@@ -245,6 +245,9 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
+- **ArcGIS packages 5.2.13 and Calcite 5.2.2** (2026-12-15). Charts resolve
+  Calcite `light-dark()` tokens, so the 1.1.1 pin is gone, and the Calcite
+  slider names its handle from its `label`, so `src/ui/slider-label.ts` is gone.
 - **The weekly card's storage figures follow every filter** (ADR-149) on the
   storage charts page: state, county, search, reporting and storage class, as
   well as the Lake Powell and Lake Mead switches and the drainage area. The

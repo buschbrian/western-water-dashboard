@@ -92,10 +92,11 @@ controls inside shadow roots, and a mistyped label font 404s silently.
 It also checks that every storage chart drew. `__overviewReady.chartsDrawn`
 counts a charts-SDK chart only once its drawing surface (SVG or canvas) exists,
 so a chart that throws inside the component and draws nothing is counted in
-`chartsFailed` and replaced by the failure message. Two cases set a Calcite
-colour token to `light-dark()` (the Calcite 5.2 break, E1 in
-[`esri-register.md`](esri-register.md)) and expect five failures, so the check
-is itself tested. It proves a surface exists, not that every mark is right:
+`chartsFailed` and replaced by the failure message. Charts 5.2.13 resolve
+Calcite `light-dark()` tokens, so these two cases inject `oklch(...)`
+and expect five SDK charts to fail and the hand-built spread chart to draw
+(E1 in [`esri-register.md`](esri-register.md) is resolved). It proves a
+surface exists, not that every mark is right:
 whether the bars look correct still needs a person.
 
 `tests/smoke.mjs` is the smaller redirect suite: saved-link translation, and

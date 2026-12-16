@@ -102,10 +102,10 @@ should be worked:
    issues remain open work. Read the refresh log's record-figure warnings as
    referrals, not exclusions; the full log can contain more than GitHub's
    warning annotations show.
-4. **The two vendor accessibility items and the content policy**, both due on
-   the next SDK upgrade: the `aria-prohibited-attr` entry in `AXE_EXCEPTIONS`,
-   the unnamed Calcite slider handle that `src/ui/slider-label.ts` works
-   around, and the `script-src` measurement behind ADR-036.
+4. **The vendor accessibility item and the content policy**, both due on the
+   next SDK upgrade: the `aria-prohibited-attr` entry in `AXE_EXCEPTIONS` and
+   the `script-src` measurement behind ADR-036. Both were still needed on
+   5.2.13 (2026-12-15); the Calcite slider now names its own handle.
 5. **The next terminal lakes.** Walker Lake is published end to end: the
    roster and payload (ADR-118) and its own page (ADR-119). ADR-159 made the volume optional and added arms, and
    Great Salt Lake is admitted by arm. Pyramid Lake is published from its monthly

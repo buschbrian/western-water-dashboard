@@ -1,7 +1,7 @@
 # Working in this repository
 
 A public dashboard for reservoir storage, mountain snow and drought across the
-western United States: one typed ArcGIS 5.1 + Calcite 5 application, and Python
+western United States: one typed ArcGIS 5.2 + Calcite 5.2 application, and Python
 pipelines that rewrite its payloads every morning.
 
 **This file is a routing layer, not the rule book.** Load the rules for the

@@ -88,8 +88,9 @@ Also found, outside the review's list:
 
 - No page but the two share pages and `story.html` has link-preview tags.
   There is no sitemap, robots file or feed.
-- `worker/wrangler.toml` still sets `PUBLIC_DATA_BASE` to the old repository
-  name. Whether that address still answers was not checked.
+- `worker/` was removed on 2026-11-14 (see the changelog). It had set
+  `PUBLIC_DATA_BASE` to the old repository name. Whether that address still
+  answers was not checked.
 
 ## Rules this plan keeps
 
@@ -239,9 +240,9 @@ figure moves. Current behaviour is in `architecture/frontend.md` and
 
 Published in PR #138 (ADR-159, accepted 2026-11-11): Great Salt Lake by arm
 and without a volume. The Lakes entry in the page bar and menu followed in
-PR #139 (ADR-166, accepted). Pyramid Lake and Mono Lake stay withheld;
-`admitted_terminal_lakes.json` carries each finding: Pyramid for its update
-schedule, Mono for its elevation series.
+PR #139 (ADR-166, accepted). Pyramid Lake is published from its monthly
+field readings (ADR-172, 2026-11-15). Mono Lake stays withheld for its
+elevation series, recorded in `admitted_terminal_lakes.json`.
 
 ## Order
 
@@ -306,9 +307,9 @@ on-screen keyboards and real network speed need a physical phone.
 |---|---|---|
 | River gauges (ADR-168) | 142 gauges in UT, CO, NM and AZ with their data, PR #154 | 16 rows held with reasons; 548 `review` and 75 `check` rows wait on rulings; the dam screen has not run for CO, NM and AZ |
 | Operating characters (ADR-156) | Census rerun; Columbia and Snake ruled 2026-11-15 (ADR-171, PR #153): eight steady pools and Bennington Lake as flood space | the next region's packet |
-| Precipitation past years | Failure and loading fixed, PR #151, which also carries the soil smoke check that a schema-2 file needs | merge before or soon after main's next daily refresh |
-| Soil past years | The refresh writes schema 2 from the committed normals (177 of 369 stations compared on the 2026-11-15 branch run); `main` still held schema 1 until its next daily refresh | confirm `main`'s next refresh and the deployed file |
-| Share-picture failures | PR #152 | none |
+| Precipitation past years | Merged 2026-11-15 (a9ac1dc, PR #151), including the soil smoke check that a schema-2 file needs | none |
+| Soil past years | Schema 2 is on the 2026-12-15 refresh (`generated_at` 2026-12-15T12:41:27Z, `site_count` 369, `compared_site_count` 83) | none |
+| Share-picture failures | Merged 2026-11-15 (a12dc39, PR #152) | none |
 | Storage map twelve-month chart | The local browser suite twice saw it drawn at its 300-unit fallback width in a wider phone host, at 360 and then 390 pixels; CI passed | find why the chart can draw before its host has a width |
 | Pyramid Lake | Published from its monthly field readings, late after 45 days (ADR-172) | none |
 | Mono Lake | Still held: no current series | a citable series and its datum against Decision 1631's gage |

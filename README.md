@@ -6,7 +6,7 @@ A public dashboard for reservoir storage, mountain snow, precipitation, river
 flow, terminal lakes and drought across the western United States. It combines
 official observations, reviewed full
 levels, climate comparisons, weekly drought measurements, and drainage-area
-context in one typed ArcGIS 5.1 and Calcite 5 application.
+context in one typed ArcGIS 5.2 and Calcite 5.2 application.
 
 The project began as a Utah reservoir map. Its current scope follows five
 western hydrologic regions across eleven states. The application can draw five
@@ -277,7 +277,7 @@ lines.
 ## Architecture
 
 The reader-facing application is strict TypeScript built with Vite, ArcGIS
-Maps SDK for JavaScript 5.1, ArcGIS Charts 5.1, and Calcite Components 5.1.
+Maps SDK for JavaScript 5.2.13, ArcGIS Charts 5.2.13, and Calcite Components 5.2.2.
 
 | Path | Role |
 |---|---|
@@ -340,7 +340,7 @@ than asserting today's numbers.
 
 ## Project status and documentation
 
-The original modernization phases are complete. ArcGIS 5.1 is the production
+The original modernization phases are complete. ArcGIS 5.2.13 with Calcite 5.2.2 is the production
 runtime; the MapLibre rebuild was superseded by the decision to keep retired
 paths as redirects. The western geography, reader-chosen opening scope, the
 first-visit place chooser and the remembered place behind it, the mountain
@@ -369,10 +369,10 @@ Current product work is narrower, in the order it should be worked:
   issues (#44–47, #100, #103–111). Reviewed exclusions do not claim the provider
   corrected a reading. Record-figure warnings are referrals for review, not
   permission for automatic exclusion (ADR-150);
-- re-check the two vendor accessibility items and the content policy on the
-  next SDK upgrade: the `aria-prohibited-attr` entry in `AXE_EXCEPTIONS`, the
-  unnamed Calcite slider handle that `src/ui/slider-label.ts` works around, and
-  the measured `script-src`;
+- re-check the vendor accessibility item and the content policy on the next
+  SDK upgrade: the `aria-prohibited-attr` entry in `AXE_EXCEPTIONS` and the
+  measured `script-src`. Both were still needed on 5.2.13 (2026-12-15); the
+  Calcite slider now names its own handle;
 - resolve the four published points that have no water body in any source that
   can be asked;
 - source what is left of the coverage gaps, which is now much narrower. The

@@ -7,8 +7,8 @@ removed, its row changes here in the same commit. Upstream-watch issues #16
 and #17 track re-measurement on each SDK upgrade.
 
 Status as of 2026-12-15 (ArcGIS 5.2.13 + Calcite 5.2.2 upgrade). E1, E3 and E19 are resolved on 5.2.13 / 5.2.2 and their workarounds removed. Nothing is filed with Esri yet.
-Drafts ready to file are in [`esri-reports/`](esri-reports/): E1 so far. The
-other rows marked "yes" need a draft; E6, E7 and E10 need an isolated
+E1's draft stays in [`esri-reports/`](esri-reports/) as a record of charts 5.1.27. Do not file it.
+Rows marked "yes" still need a draft; E6, E7 and E10 need an isolated
 reproduction first, and E9 needs re-measuring on 5.2.13.
 
 Observed on: @arcgis/core, map-components, charts-components, common-components 5.2.13; @esri/calcite-components 5.2.2. Sources: package.json, src/, tests/smoke-modern.mjs, index.html and sibling pages, docs/decisions, CLAUDE.md, issues #16/#17/#23, commits 0c83ae3, 1dbcd12, 32ec91c.
@@ -23,18 +23,18 @@ Observed on: @arcgis/core, map-components, charts-components, common-components 
 | E4 | charts-components | Needs `https://*.arcgis.com` in script-src (worker code) | Permissive CSP | index.html:27 (all pages) | yes (enhancement) |
 | E5 | charts-components | Compiles JSON schemas with `new Function` | `'unsafe-eval'` in CSP | index.html:27 | yes (enhancement) |
 | E6 | charts-components | `arcgisRenderingComplete` sometimes never fires, and can arrive late | 8 s and 30 s deadlines; verdict from the drawing surface | src/overview-charts.ts (`mountChart`) | yes |
-| E7 | charts-components | Teardown race: `getComputedStyle` on a disposed element | Test accepts one exact message | tests/smoke-modern.mjs:2062-2077 | yes |
+| E7 | charts-components | Teardown race: `getComputedStyle` on a disposed element | Test accepts one exact message | tests/smoke-modern.mjs:2507-2521 | yes |
 | E8 | charts-components box plot | One colour per series; no per-category colour | Hand-built SVG chart | src/viz/spread.ts (ADR-075) | unclear |
 | E9 | core IdentityManager | 401 builds sign-in modal; load promise hangs | Override `getCredential`, tear down modal | src/arcgis/auth.ts:83-111 | unclear |
-| E10 | map-components / core | `view.updating` stays true after refused portal request | Read layer views, not the view | CLAUDE.md:36-40 | unclear |
+| E10 | map-components / core | `view.updating` stays true after refused portal request | Read layer views, not the view | docs/operations/verification.md:137-138 | unclear |
 | E11 | core Basemap | `referenceLayers` draw above all operational layers | Move reference layers under data | src/arcgis/basemap-reference.ts:1-30, 76, 111 | unclear |
 | E12 | core FeatureLayer | Publisher `minScale` inherited; layer suspends | Force `minScale = 0` | src/arcgis/watershed-layers.ts:165-178 | no |
-| E13 | Calcite switch | Real control in shadow root; no accessible name from label | Native checkbox | src/drought.ts:1215-1221 | unclear |
+| E13 | Calcite switch | Real control in shadow root; no accessible name from label | Native checkbox where it remains; storage map uses calcite-switch with a label. Not re-measured | src/overview.ts:340-341; src/drought.ts:428-429; src/ui/shell-template.ts:97-110 | unclear |
 | E14 | Basemap Styles service | `arcgis/*` styles 401 without key; no anonymous tier | Legacy ids, `World_Hillshade` | docs/decisions/ADR-004; src/arcgis/hillshade.ts:1-12 | no (policy) |
-| E15 | 2D label fonts | Slug built from family and weight; wrong name 404s silently | Family + weight, wire watcher | docs/architecture/frontend.md:117-122; tests/smoke-modern.mjs:406 | unclear |
-| E16 | Calcite label/navigation/sheet | Styling and clipping surprises | CSS tokens | docs/architecture/frontend.md:259-282 | no |
-| E17 | map-components | `arcgis-basemap-gallery` fetches portal group on connect | Add on first expand | docs/architecture/frontend.md:100-104; src/ui/basemap-gallery.ts:28 | no |
-| E18 | Headless Chromium + ArcGIS canvas | Blank canvas | Real browser for visual checks | CLAUDE.md:34-36 | unclear |
+| E15 | 2D label fonts | Slug built from family and weight; wrong name 404s silently | Family + weight, wire watcher | docs/architecture/frontend.md:347-353; tests/smoke-modern.mjs:411-419 | unclear |
+| E16 | Calcite label/navigation/sheet | Styling and clipping surprises | CSS tokens | docs/architecture/frontend.md:513, 537-538, 545-555 | no |
+| E17 | map-components | `arcgis-basemap-gallery` fetches portal group on connect | Add on first expand | docs/architecture/frontend.md:332-336; src/ui/basemap-gallery.ts:27-29 | no |
+| E18 | Headless Chromium + ArcGIS canvas | Blank canvas | Real browser for visual checks | docs/architecture/frontend.md:729; docs/operations/verification.md:131-134 | unclear |
 | E19 | charts-components peer range | `^5.1.1` admits Calcite 5.2 which it cannot draw under | **Resolved in 5.2.13** (peer `^5.2.2`, all 5 Esri peers locked on 5.2) | package.json, src/architecture.test.ts | resolved |
 | E20 | map-components 5.1.27 scale bar | Label contrast depends on tiles through a transparent background | Opaque `--app-surface-raised` background | src/styles/app.css (`arcgis-scale-bar`) | yes |
 
@@ -44,9 +44,9 @@ Not defects (do not file): see the last section.
 
 - Product/version: @arcgis/charts-components 5.1.27 with @esri/calcite-components 5.2.x.
 - Symptom: `Unknown color syntax: light-dark( #ffffff, #2b2b2b )`. Each chart draws its legend and no marks. Nothing failed in CI.
-- Detection (added after 1.1.1): `mountChart` calls a chart drawn only when its shadow root holds the SVG or canvas the chart library draws into, and otherwise replaces it with the failure message and counts it in `__overviewReady.chartsFailed`. The smoke suite asserts every chart drew, and reproduces this defect by setting `--calcite-color-foreground-1` to a `light-dark()` value, at page start and after the first chart is ready. Measured 2026-10-24 in headless Chromium 155 against this build: the component's `render()` reads the tokens before any markup, so the throw leaves the shadow root with no SVG or canvas; `arcgisRuntimeError`, `arcgisDataProcessError` and `arcgisRenderingComplete` do not fire. With the token set before the first render, or with Calcite 5.2.0's own `main.css` tokens swapped into the served CSS, `componentOnReady` rejects and the 1.1.1 page's catch saw the error (readiness was never published). Only with the token set after the first chart was ready did the 1.1.1 page publish readiness over blank charts, which is what shipped. Why the shipped page took that path under Calcite 5.2 is not established: the Calcite 5.2 JavaScript was not installed for this measurement.
-- Workaround: Calcite held at `~5.1.2` (package.json:31, commit 0c83ae3, release 1.1.1). `src/architecture.test.ts:98-105` fails if the locked version is not 5.1.x, with the reason. Note: docs/architecture/frontend.md:4 still says "Calcite Components 5.2" and is stale.
-- Cost: Calcite 5.2 fixes and features unavailable. Calcite and charts packages must be upgraded together from here on. Each upgrade needs a real-browser look at the charts.
+- Detection (added after 1.1.1): `mountChart` calls a chart drawn only when its shadow root holds the SVG or canvas the chart library draws into, and otherwise replaces it with the failure message and counts it in `__overviewReady.chartsFailed`. The smoke suite injects `oklch(...)` at page start and after the first chart is ready, and expects five SDK charts failed and one drawn. The measurement below set `light-dark()`. Measured 2026-10-24 in headless Chromium 155 against this build: the component's `render()` reads the tokens before any markup, so the throw leaves the shadow root with no SVG or canvas; `arcgisRuntimeError`, `arcgisDataProcessError` and `arcgisRenderingComplete` do not fire. With the token set before the first render, or with Calcite 5.2.0's own `main.css` tokens swapped into the served CSS, `componentOnReady` rejects and the 1.1.1 page's catch saw the error (readiness was never published). Only with the token set after the first chart was ready did the 1.1.1 page publish readiness over blank charts, which is what shipped. Why the shipped page took that path under Calcite 5.2 is not established: the Calcite 5.2 JavaScript was not installed for this measurement.
+- Status: resolved in @arcgis/charts-components 5.2.13 (`getCssColor` resolves `light-dark()`). The `~5.1.2` pin is gone. `src/architecture.test.ts` locks every Esri package on minor 5.2. `docs/architecture/frontend.md` names Calcite 5.2.
+- Cost: the pin is gone. Charts and Calcite still move together, and the drawn check stays.
 - Whose bug: Esri's. Charts reads a computed Calcite theme colour and its parser has no `light-dark()` support. Calcite 5.2 emitting a syntax its own sibling package cannot read is a coordination defect between the two.
 - Repro: new Vite page, `@esri/calcite-components@5.2`, `@arcgis/charts-components@5.1.27`, `@arcgis/core@5.1.27`. Import `@arcgis/charts-components/components/arcgis-chart` and `@esri/calcite-components/main.css`. Create a `FeatureLayer` from any item with a numeric field, set `chart.layer = layer; chart.model = <bar chart model from setup-utils>`. Open in desktop Chrome. Console shows the error; the legend renders, bars do not. Same page with Calcite 5.1.2 draws bars.
 - Ask Esri: make the charts colour parser accept `light-dark()` (and `color-mix`, `oklch`) or resolve through the browser (canvas `fillStyle`); tighten the charts peer range to the Calcite minors it was tested against.
@@ -69,7 +69,7 @@ Not defects (do not file): see the last section.
 - Also check: `@arcgis/map-components/dist/cdn/XDQDTW2I.js` carries the same
   parser and message. Not measured under Calcite 5.2; any map component that
   reads Calcite tokens through it would fail the same way.
-- Remove when: a charts release is verified drawing under Calcite 5.2 in a real browser; then relax the pin and the test.
+- Remove when: done on 2026-12-15. Do not file `esri-reports/E1-calcite-light-dark-breaks-charts.md`.
 
 ## E2. `aria-prohibited-attr` on `arcgis-chart`
 
@@ -102,7 +102,7 @@ Not defects (do not file): see the last section.
 - Whose bug: both are design limits rather than defects; the silent worker failure (no CSP violation reported, readiness never reached) is the reportable part.
 - Repro: serve a built page with `script-src 'self'` only that loads an `arcgis-map`; watch workers fail to import from js.arcgis.com. Add one `arcgis-chart` page for the `new Function` case.
 - Ask: self-hostable worker code (assets option) so the CDN allowance is not required; a CSP-safe (no eval) schema validator in charts-components; report worker-import failures visibly.
-- Remove when: measured on each upgrade (tools/audit-transfer.mjs; last re-measured on 5.1.27, unchanged); narrow script-src when the two needs go away.
+- Remove when: measured on each upgrade (tools/audit-transfer.mjs); narrow script-src when the two needs go away. Re-checked 2026-12-15 on 5.2.13 in Chrome against a local build of overview.html: without `'unsafe-eval'` the page logs `Error compiling schema` and reports a chart that could not be drawn; without `https://*.arcgis.com` it logs a `WorkerOwner` error that the unchanged page does not. The local server dropped requests and the unchanged page drew no chart in that second run, so the CDN result rests on the error alone. Keep both.
 
 ## E6. `arcgisRenderingComplete` may never fire
 
@@ -151,7 +151,7 @@ Not defects (do not file): see the last section.
 
 - Product: map-components / core 5.1.x.
 - Symptom: after the portal request is refused (ADR-004), `view.updating` stays true with every layer view settled.
-- Workaround: read layer views, not the view (CLAUDE.md:36-40). Only a verification procedure; no app code.
+- Workaround: read layer views, not the view (docs/operations/verification.md:137-138). Only a verification procedure; no app code.
 - Whose bug: unclear. May follow from E9 (our refusal leaves a pending portal promise).
 - Repro: not isolated. Apply E9, load a map, wait for all `layerView.updating === false`, read `view.updating`.
 - Ask: first isolate whether it persists without our auth override.
@@ -177,8 +177,8 @@ Not defects (do not file): see the last section.
 ## E13. Calcite switch has no accessible name through a label
 
 - Product: Calcite 5.1.2 `calcite-switch`.
-- Symptom: axe refuses it; neither a wrapping `<label>` nor the `label` attribute names the shadow-root control (src/drought.ts:1215-1221). No repro details recorded.
-- Workaround: native checkbox.
+- Symptom: recorded against a Calcite switch. The old drought.ts lines are now an empty-scope note. Drought's layer toggles are native checkboxes (src/drought.ts:428-429). The storage charts page uses native role="switch" checkboxes (src/overview.ts:340-341). The storage map uses calcite-switch with a label attribute (src/ui/shell-template.ts:97-110). Not re-measured with axe.
+- Workaround: native checkbox where that pattern remains. This row stays open until axe is run again.
 - Whose bug: unclear; may be the same cause as E3 (host `label` not forwarded). Check against E3 before filing.
 - Repro: `<calcite-switch label="Show reservoirs"></calcite-switch>`; axe.
 - Remove when: a Calcite release names its switch control; optional.
@@ -189,19 +189,19 @@ Not defects (do not file): see the last section.
 
 ## E15. 2D label font slug
 
-- Product: core 2D labelling. The glyph atlas slug is built from family and weight (`atkinson-hyperlegible-next-regular-regular`); a bad slug 404s and the label silently falls back (frontend.md:117-122; tests/smoke-modern.mjs:406-420).
+- Product: core 2D labelling. The glyph atlas slug is built from family and weight (`atkinson-hyperlegible-next-regular-regular`); a bad slug 404s and the label silently falls back (frontend.md:347-353; tests/smoke-modern.mjs:411-419).
 - Workaround: family plus numeric weight; wire watcher in the smoke suite.
 - Whose bug: unclear; documented names do not map to the slug. Could be filed as a docs/diagnostic request: the SDK should warn when a font cannot load. Repro: `font: { family: "Atkinson Hyperlegible Next Regular" }` on a LabelClass; watch 404 on fonts host.
 
 ## E16 to E18 (minor)
 
-- E16: Calcite `calcite-label` ignores host font-size and color (frontend.md:274-280), `--calcite-label-margin-bottom` defaults to .75rem (:281-283), `calcite-navigation` clips overflow (:259-261), `calcite-sheet` height token (:266-267). Documented CSS limits; handled in app.css. Not defects.
-- E17: `arcgis-basemap-gallery` fetches the portal basemap group and a thumbnail per background on connect, so it is added on first open (frontend.md:100-104; src/ui/basemap-gallery.ts:28). Performance tolerance; could be an enhancement request for lazy loading.
-- E18: headless Chromium renders the ArcGIS canvas blank (CLAUDE.md:34-36), so screenshots are not evidence. Cause not diagnosed (GPU/WebGL in headless likely). Not reported; test with `--use-angle=swiftshader` or `--enable-unsafe-swiftshader` before filing. The charts are not affected: their SVG and 2D canvases do paint headless (2026-10-24, the histogram's canvas holds its bar colour), so the smoke suite can see whether a chart drew.
+- E16: Calcite `calcite-label` ignores host font-size and color (frontend.md:545-551), `--calcite-label-margin-bottom` defaults to .75rem (:552-555), `calcite-navigation` clips overflow (:513-515), `calcite-sheet` height token (:537-538). Documented CSS limits; handled in app.css. Not defects.
+- E17: `arcgis-basemap-gallery` fetches the portal basemap group and a thumbnail per background on connect, so it is added on first open (frontend.md:332-336; src/ui/basemap-gallery.ts:27-29). Performance tolerance; could be an enhancement request for lazy loading.
+- E18: headless Chromium renders the ArcGIS canvas blank (docs/architecture/frontend.md:729; docs/operations/verification.md:131-134), so screenshots are not evidence. Cause not diagnosed (GPU/WebGL in headless likely). Not reported; test with `--use-angle=swiftshader` or `--enable-unsafe-swiftshader` before filing. The charts are not affected: their SVG and 2D canvases do paint headless (2026-10-24, the histogram's canvas holds its bar colour), so the smoke suite can see whether a chart drew.
 
 ## E19. Charts peer range admits an unsupported Calcite
 
-- charts-components 5.1.27 peer `^5.1.1` for Calcite admits 5.2, so npm raised no objection (0c83ae3). File with E1.
+- Resolved in 5.2.13: the charts peer is `^5.2.2`, and `src/architecture.test.ts` locks all five Esri packages on minor 5.2. The 5.1.27 peer `^5.1.1` (0c83ae3) is the historical defect. Do not file.
 
 ## E20. Scale bar labels take their contrast from the map
 
@@ -228,6 +228,6 @@ Not defects (do not file): see the last section.
 
 ## Gaps in this register
 
-- Re-verified nothing live; E6, E7, E10 lack isolated reproductions, and E9 was measured on 5.1.15 only.
+- E6, E7 and E10 still lack isolated reproductions. E9 was measured on 5.1.15 and has not been re-measured on 5.2.13. E1, E3 and E19 are resolved on the 2026-12-15 upgrade (see the status above).
 - The CSP line number is for index.html; other pages carry the same meta at line 27 (reservoir.html at line 9).
 - MODERNIZATION_PLAN.md, named in the issues, was not in the tree.

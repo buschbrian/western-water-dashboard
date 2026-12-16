@@ -2,7 +2,8 @@
 
 This directory contains only the icons and English localization messages used
 by the Phase 2 shell. They are copied unchanged from
-`@esri/calcite-components` 5.1.2. Keeping this small runtime subset local
+`@esri/calcite-components` 5.2.2; all 212 files matched it byte for byte on
+2026-12-15. Keeping this small runtime subset local
 prevents browser privacy tools from turning navigation controls into blank
 buttons when they block the default Calcite asset CDN.
 
