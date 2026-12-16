@@ -1,17 +1,17 @@
-"""Store the Duchesne River near Randlett (09302000) yearly flow once.
+"""Store the Duchesne River near Randlett (09302000) yearly flow.
 
-On 2026-10-31 the USGS OGC v1 daily service held this gauge's daily mean
-discharge only from 2026-07-15, while the legacy WaterServices daily values
-held it from 1942. The legacy service shuts down on 2027-02-22. Brian ruled
-that the history be stored once and the legacy reads removed (2026-10-31, K2).
-This tool is that one read. It writes the mean discharge of every complete
-water year to `data/reference/duchesne-09302000-water-year-flow.json`, which
-`tools/build_gauge_review.py` reads for the years v1 lacks.
+It writes the mean discharge of every complete water year to
+`data/reference/duchesne-09302000-water-year-flow.json`, which
+`tools/build_gauge_review.py` reads for any year the daily service lacks.
 
     .venv/bin/python tools/fetch_duchesne_flow_reference.py
 
-It cannot be run again after the legacy service ends, and it does not need to
-be: the committed file is the record. Keyless.
+It first read the legacy USGS WaterServices (2026-10-31, K2), because the OGC v1
+daily service then held this gauge only from 2026-07-15. By 2026-12-15 v1 held it
+from 1942, with the same values, so this reads v1 and can be run again; the
+legacy service shuts down on 2027-02-22. A reply that lacks a water year the
+committed file holds is refused, because v1 has served this gauge in part before.
+Keyless; `USGS_API_KEY` is sent when the environment holds it.
 
 The file holds one mean a water year, not the daily series: the worksheet's
 yearly mean flow is the only thing that reads it, and 84 means are
@@ -25,46 +25,31 @@ from __future__ import annotations
 import datetime as dt
 import json
 import sys
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from build_gauge_review import (  # noqa: E402
-    DAILY_MEAN_STATISTIC, DISCHARGE_PARAMETER, annual_means_from_daily)
+    DAILY_MEAN_STATISTIC, DISCHARGE_PARAMETER, annual_means_from_daily,
+    daily_flow_pages, daily_flow_url, load_flow_reference, parse_daily_flow)
 
 SITE = "09302000"
-SOURCE_URL = "https://waterservices.usgs.gov/nwis/dv/"
-START = "1900-01-01"
-#: The end of the last water year v1 cannot yet complete; v1 serves the rest.
-END = "2026-09-30"
 OUTPUT_PATH = ROOT / "data" / "reference" / "duchesne-09302000-water-year-flow.json"
-USER_AGENT = "western-water-dashboard/duchesne-flow-reference"
+APPROVAL = {"Approved": "A", "Provisional": "P"}
 
 
-def parse_legacy_daily(payload: dict) -> tuple[dict[dt.date, float], dict[dt.date, str]]:
-    """Daily means and their approval codes ('A', 'P', or '' when unstated)."""
-    days: dict[dt.date, float] = {}
-    approval: dict[dt.date, str] = {}
-    for series in (payload.get("value") or {}).get("timeSeries") or []:
-        if not str(series.get("name", "")).endswith(
-                f":{DISCHARGE_PARAMETER}:{DAILY_MEAN_STATISTIC}"):
+def parse_approval(payload: dict) -> dict[dt.date, str]:
+    """Each day's approval code: 'A', 'P', or '' when unstated."""
+    codes: dict[dt.date, str] = {}
+    for feature in payload.get("features") or []:
+        properties = feature.get("properties") or {}
+        try:
+            day = dt.date.fromisoformat(properties["time"])
+        except (KeyError, TypeError, ValueError):
             continue
-        for block in series.get("values") or []:
-            for row in block.get("value") or []:
-                try:
-                    value = float(row["value"])
-                    day = dt.date.fromisoformat(row["dateTime"][:10])
-                except (KeyError, TypeError, ValueError):
-                    continue
-                if value < 0:
-                    continue
-                days[day] = value
-                codes = [c for c in row.get("qualifiers") or [] if c in ("A", "P")]
-                approval[day] = codes[0] if codes else ""
-    return days, approval
+        codes[day] = APPROVAL.get(properties.get("approval_status"), "")
+    return codes
 
 
 def build_reference(days: dict[dt.date, float], approval: dict[dt.date, str],
@@ -82,8 +67,7 @@ def build_reference(days: dict[dt.date, float], approval: dict[dt.date, str],
     return {
         "site": SITE,
         "site_name": "DUCHESNE RIVER NEAR RANDLETT, UT",
-        "source": "U.S. Geological Survey legacy WaterServices daily values "
-                  "(shut down 2027-02-22)",
+        "source": "U.S. Geological Survey Water Data OGC API, daily values",
         "source_url": url,
         "fetched_at": fetched_at,
         "parameter_code": DISCHARGE_PARAMETER,
@@ -101,19 +85,21 @@ def build_reference(days: dict[dt.date, float], approval: dict[dt.date, str],
 
 
 def main() -> int:
-    query = urllib.parse.urlencode({
-        "format": "json", "sites": SITE, "parameterCd": DISCHARGE_PARAMETER,
-        "statCd": DAILY_MEAN_STATISTIC, "startDT": START, "endDT": END})
-    url = f"{SOURCE_URL}?{query}"
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=300) as response:
-        payload = json.loads(response.read())
-    days, approval = parse_legacy_daily(payload)
+    days: dict[dt.date, float] = {}
+    approval: dict[dt.date, str] = {}
+    for payload in daily_flow_pages(SITE):
+        days.update(parse_daily_flow(payload))
+        approval.update(parse_approval(payload))
     if not days:
         print("no daily values returned; nothing written", file=sys.stderr)
         return 1
     fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    reference = build_reference(days, approval, fetched_at, url)
+    reference = build_reference(days, approval, fetched_at, daily_flow_url(SITE))
+    kept = load_flow_reference(OUTPUT_PATH).get(SITE, {})
+    missing = sorted(set(kept) - {int(year) for year in reference["water_years"]})
+    if missing:
+        print(f"the reply lacks stored water years {missing}; nothing written", file=sys.stderr)
+        return 1
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(reference, indent=2) + "\n", encoding="utf-8")
     print(f"{len(days)} days, {len(reference['water_years'])} complete water years "

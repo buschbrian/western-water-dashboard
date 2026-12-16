@@ -80,6 +80,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
 
@@ -571,10 +572,10 @@ def mean_flow(years: dict[int, float]) -> tuple[float | None, int]:
 #: Daily values, read only for a gauge the statistics service has no year for.
 DAILY_VALUES_URL = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items"
 DAILY_PAGE_SIZE = 10000
-#: Yearly means stored once from the retired legacy service, for a gauge whose
-#: daily values v1 holds only from a recent date. On 2026-10-31 v1 served Duchesne
-#: River near Randlett (09302000) from 2026-07-15; the legacy service had 1942
-#: on. `tools/fetch_duchesne_flow_reference.py` wrote the file.
+#: Yearly means kept for a gauge v1 has once served only in part. On 2026-10-31
+#: v1 held Duchesne River near Randlett (09302000) from 2026-07-15; by 2026-12-15
+#: it held the record from 1942. `tools/fetch_duchesne_flow_reference.py` writes
+#: the file, and a year v1 serves wins over it.
 FLOW_REFERENCE_PATH = ROOT / "data" / "reference" / "duchesne-09302000-water-year-flow.json"
 
 
@@ -612,25 +613,34 @@ def parse_daily_flow(payload: dict) -> dict[dt.date, float]:
     return days
 
 
-def fetch_daily_annual_means(sites: list[str]) -> dict[str, dict[int, float]]:
+def daily_flow_url(site: str) -> str:
+    return f"{DAILY_VALUES_URL}?" + urllib.parse.urlencode({
+        "monitoring_location_id": f"USGS-{site}", "parameter_code": DISCHARGE_PARAMETER,
+        "statistic_id": DAILY_MEAN_STATISTIC, "limit": DAILY_PAGE_SIZE, "f": "json"})
+
+
+def daily_flow_pages(site: str) -> Iterator[dict]:
+    """Every page of one gauge's daily mean discharge."""
     key = os.environ.get("USGS_API_KEY", "").strip()
     headers = {"X-Api-Key": key} if key else None
+    url: str | None = daily_flow_url(site)
+    for _ in range(50):
+        payload = upstream.get_json(url, timeout=USGS_TIMEOUT, headers=headers)
+        yield payload
+        url = next((link["href"] for link in payload.get("links") or []
+                    if link.get("rel") == "next"), None)
+        if not url:
+            return
+    raise RuntimeError(f"USGS daily values for {site} exceeded 50 pages")
+
+
+def fetch_daily_annual_means(sites: list[str]) -> dict[str, dict[int, float]]:
     means: dict[str, dict[int, float]] = {}
     reference = load_flow_reference()
     for site in sites:
-        url: str | None = f"{DAILY_VALUES_URL}?" + urllib.parse.urlencode({
-            "monitoring_location_id": f"USGS-{site}", "parameter_code": DISCHARGE_PARAMETER,
-            "statistic_id": DAILY_MEAN_STATISTIC, "limit": DAILY_PAGE_SIZE, "f": "json"})
         days: dict[dt.date, float] = {}
-        for _ in range(50):
-            payload = upstream.get_json(url, timeout=USGS_TIMEOUT, headers=headers)
+        for payload in daily_flow_pages(site):
             days.update(parse_daily_flow(payload))
-            url = next((link["href"] for link in payload.get("links") or []
-                        if link.get("rel") == "next"), None)
-            if not url:
-                break
-        else:
-            raise RuntimeError(f"USGS daily values for {site} exceeded 50 pages")
         if years := {**reference.get(site, {}), **annual_means_from_daily(days)}:
             means[site] = years
     return means

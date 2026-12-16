@@ -216,9 +216,10 @@ requests and planned outages from January. **No code in this repository reads
 it any more** (2026-10-31, K2). The parity tool was deleted;
 `tools/probe_nwis_storage.py` and `tools/audit_new_mexico_reservoirs.py` read the
 modern collection; and Duchesne River near Randlett (09302000), whose daily
-values the modern collection serves only from 2026-07-15, has its yearly mean
-flow committed once in `data/reference/duchesne-09302000-water-year-flow.json`
-(written by `tools/fetch_duchesne_flow_reference.py`, which can no longer run).
+values the modern collection served only from 2026-07-15 on that date, has its
+yearly mean flow committed in `data/reference/duchesne-09302000-water-year-flow.json`.
+By 2026-12-15 the modern collection held that gauge from 1942, so
+`tools/fetch_duchesne_flow_reference.py` now reads it and can be run again.
 
 **The repository had no such secret when this was written**, so the migrated
 provider had never run anywhere but on the machine that migrated it. A run
