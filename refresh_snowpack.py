@@ -141,6 +141,12 @@ def fetch_all(session, station_ids: list[str], begin: date, end: date,
     return [received[station] for station in station_ids if station in received]
 
 
+def stations_measuring(inventory: dict, element: str) -> list[str]:
+    """The site list's stations that measure an element (ADR-177)."""
+    return [site["station"] for site in inventory["sites"]
+            if element in site["elements"]]
+
+
 def _number(value):
     if value is None:
         return None
@@ -341,7 +347,8 @@ def build_payload(inventory: dict, records: list[dict], as_of: date,
     date_index = {date: position for position, date in enumerate(series_dates)}
     compact_sites = []
     for site in normalized:
-        compact = {key: value for key, value in site.items() if key != "series"}
+        compact = {key: value for key, value in site.items()
+                   if key not in {"series", "network", "elements"}}
         compact["series_days"] = [date_index[row["date"]] for row in site["series"]]
         compact["series_values"] = [row["value_inches"] for row in site["series"]]
         compact["series_normals"] = [

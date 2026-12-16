@@ -59,7 +59,8 @@ def test_precipitation_still_keeps_a_falling_or_negative_reading_as_published():
 
 def test_a_run_refuses_to_merge_into_a_history_of_another_element(tmp_path, monkeypatch):
     inventory = tmp_path / "inventory.json"
-    inventory.write_text('{"sites": [{"station": "1:UT:SNTL"}]}', encoding="utf-8")
+    inventory.write_text('{"sites": [{"station": "1:UT:SNTL", "network": "SNTL", '
+                         '"elements": ["PREC", "WTEQ"]}]}', encoding="utf-8")
     output = tmp_path / "history.json"
     output.write_text('{"element": "PREC", "sites": []}', encoding="utf-8")
     monkeypatch.setattr("sys.argv", ["build", "--inventory", str(inventory),

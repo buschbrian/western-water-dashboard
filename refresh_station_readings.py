@@ -31,6 +31,7 @@ from refresh_snowpack import (
     USER_AGENT,
     _number,
     fetch_all,
+    stations_measuring,
     water_year_start,
     write_atomic,
 )
@@ -92,7 +93,7 @@ def station_readings(station: str, record: dict) -> dict[str, float] | None:
 
 def build_payload(inventory: dict, records: list[dict], as_of: date,
                   generated_at: datetime | None = None) -> dict:
-    roster = [site["station"] for site in inventory["sites"]]
+    roster = stations_measuring(inventory, "PREC")
     if len(set(roster)) != len(roster):
         raise ValueError("snow site inventory stations are not unique")
     by_station = {}
@@ -158,7 +159,7 @@ def main() -> int:
 
     inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
     today = args.as_of or datetime.now(ZoneInfo("America/Denver")).date()
-    station_ids = [site["station"] for site in inventory["sites"]]
+    station_ids = stations_measuring(inventory, "PREC")
     records = fetch_all(requests.Session(), station_ids, water_year_start(today),
                         today, request=_request_precipitation)
     payload = build_payload(inventory, records, today)

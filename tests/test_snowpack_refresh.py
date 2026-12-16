@@ -34,6 +34,8 @@ def site(station="1:UT:SNTL", huc6="160202", name="Test Site"):
         "huc6": huc6,
         "huc6_name": f"Area {huc6}",
         "provider_huc6": huc6,
+        "network": "SNTL",
+        "elements": ["PREC", "WTEQ"],
     }
 
 
@@ -250,6 +252,8 @@ def test_payload_covers_inventory_and_uses_the_mountain_water_year():
     assert site_out["series_values"] == [6.0]
     assert site_out["series_normals"] == [8.0]
     assert "series" not in site_out
+    # What the site measures stays in the site list (ADR-177).
+    assert not {"network", "elements"} & set(site_out)
     rebuilt = [
         [payload["series_dates"][day], value, normal]
         for day, value, normal in zip(

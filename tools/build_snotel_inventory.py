@@ -18,6 +18,12 @@ before anything draws it is exactly what an unpublished scope is for.
     python tools/build_snotel_inventory.py
     python tools/build_snotel_inventory.py --dry-run
     python tools/build_snotel_inventory.py --scope west-huc6 --dry-run
+
+Each site also says which network it belongs to and what it measures
+(ADR-177). `--measurements-only` refreshes those two fields on the committed
+list and changes nothing else, membership included.
+
+    python tools/build_snotel_inventory.py --measurements-only
 """
 
 import argparse
@@ -44,15 +50,32 @@ from watershed_scopes import SCOPES, get_scope, load_scope_units  # noqa: E402
 OUTPUT = ROOT / "snow_sites.json"
 TIMEOUT = 120
 NORMAL_PERIOD = {"start_year": 1991, "end_year": 2020}
+#: The daily elements whose refreshes take their stations from this list. Soil
+#: sensors are not here: the soil refresh asks for their depths itself.
+MEASURED_ELEMENTS = ("PREC", "WTEQ")
 
 
 def fetch_station_catalog(session=None) -> list[dict]:
+    """Active stations with daily snow water, each with the elements it measures.
+
+    One request for each element: asking for every station's element list in
+    one answer takes the service about three minutes."""
     session = session or requests.Session()
+    by_element = {element: _fetch_stations(session, element) for element in MEASURED_ELEMENTS}
+    measuring = {element: {station["stationTriplet"] for station in stations}
+                 for element, stations in by_element.items()}
+    return [{**station, "elements": [element for element in MEASURED_ELEMENTS
+                                     if station["stationTriplet"] in measuring[element]]}
+            for station in by_element["WTEQ"]]
+
+
+def _fetch_stations(session, element: str) -> list[dict]:
     response = session.get(
         AWDB_STATIONS,
         params={
             "stationTriplets": "*:*:SNTL",
-            "elements": "WTEQ",
+            "elements": element,
+            "durations": "DAILY",
             "activeOnly": "true",
         },
         headers={"User-Agent": USER_AGENT},
@@ -80,6 +103,24 @@ def fetch_precise_units(scope_name: str, session=None) -> list[dict]:
     return units_from_collection(normalized)
 
 
+def measurements(station: dict) -> dict:
+    """The station's network, and the daily elements it measures."""
+    return {
+        "network": str(station["stationTriplet"]).rsplit(":", 1)[-1],
+        "elements": list(station["elements"]),
+    }
+
+
+def add_measurements(committed: dict, stations: list[dict]) -> dict:
+    """The committed list with each site's network and elements, and no other change."""
+    found = {str(station.get("stationTriplet")): measurements(station) for station in stations}
+    lost = [site["station"] for site in committed["sites"] if site["station"] not in found]
+    if lost:
+        raise ValueError("the station catalog lists no daily snow water for: " + ", ".join(lost))
+    return {**committed, "sites": [
+        {**site, **found[site["station"]]} for site in committed["sites"]]}
+
+
 def _site(station: dict, unit: dict) -> dict:
     return {
         "station": str(station["stationTriplet"]),
@@ -93,6 +134,7 @@ def _site(station: dict, unit: dict) -> dict:
         "huc6": unit["huc6"],
         "huc6_name": unit["name"],
         "provider_huc6": str(station.get("huc") or "")[:6] or None,
+        **measurements(station),
     }
 
 
@@ -239,6 +281,9 @@ def validate_inventory(payload: dict) -> None:
         required = ("station", "name", "lat", "lon", "huc6", "huc6_name")
         if any(site.get(field) in (None, "") for field in required):
             raise ValueError(f"incomplete snow site: {site!r}")
+        if site.get("network") != site["station"].rsplit(":", 1)[-1] \
+                or "WTEQ" not in (site.get("elements") or []):
+            raise ValueError(f"snow site does not say what it measures: {site!r}")
         if site["huc6"] not in counted:
             raise ValueError(f"site uses unknown drainage area {site['huc6']}")
         counted[site["huc6"]] += 1
@@ -270,10 +315,21 @@ def main() -> int:
                         choices=tuple(sorted(SCOPES)))
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--measurements-only", action="store_true",
+                        help="refresh what each committed site measures; change nothing else")
     args = parser.parse_args()
 
     session = requests.Session()
     stations = fetch_station_catalog(session)
+    if args.measurements_only:
+        payload = add_measurements(
+            json.loads(args.output.read_text(encoding="utf-8")), stations)
+        validate_inventory(payload)
+        gauges = sum("PREC" in site["elements"] for site in payload["sites"])
+        print(f"{payload['site_count']} snow sites; {gauges} also measure precipitation")
+        if not args.dry_run:
+            write_atomic(args.output, payload)
+        return 0
     precise_units = fetch_precise_units(args.scope, session)
     generalized_units = load_scope_units(args.scope)
     payload = build_inventory(

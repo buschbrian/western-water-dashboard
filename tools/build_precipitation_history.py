@@ -61,6 +61,9 @@ from zoneinfo import ZoneInfo
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from refresh_snowpack import stations_measuring  # noqa: E402
+
 INVENTORY_PATH = ROOT / "snow_sites.json"
 OUTPUT_PATH = ROOT / "precipitation_history.json"
 DATA_URL = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data"
@@ -100,6 +103,16 @@ def usable(value, element: str) -> bool:
         return False
     return element != "WTEQ" or (not isinstance(value, bool)
                                  and math.isfinite(value) and value >= 0)
+
+
+def history_roster(inventory: dict, element: str) -> list[str]:
+    """The stations a history is built for. Snow water's is federal sites
+    only: no state sensor covers the window (ADR-177)."""
+    stations = stations_measuring(inventory, element)
+    if element != "WTEQ":
+        return stations
+    federal = {site["station"] for site in inventory["sites"] if site["network"] == "SNTL"}
+    return [station for station in stations if station in federal]
 
 
 def step_month_days() -> list[str]:
@@ -304,8 +317,7 @@ def main(*, element: str = "PREC", output_path: Path = OUTPUT_PATH,
     last = args.through or last_finished_water_year(today)
     years = range(FIRST_WATER_YEAR, last + 1)
     month_days = step_month_days()
-    roster = [site["station"] for site in
-              json.loads(args.inventory.read_text(encoding="utf-8"))["sites"]]
+    roster = history_roster(json.loads(args.inventory.read_text(encoding="utf-8")), element)
 
     existing = already_built(args.output)
     if existing and existing.get("element") != element:

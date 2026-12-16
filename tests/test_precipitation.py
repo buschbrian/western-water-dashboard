@@ -13,6 +13,7 @@ from refresh_station_readings import build_payload  # noqa: E402
 from build_precipitation_history import (  # noqa: E402
     build_site,
     encode,
+    history_roster,
     last_finished_water_year,
     step_date,
     step_month_days,
@@ -22,7 +23,8 @@ from build_precipitation_history import (  # noqa: E402
 
 def inventory(*stations):
     return {"site_count": len(stations),
-            "sites": [{"station": station} for station in stations]}
+            "sites": [{"station": station, "network": station.rsplit(":", 1)[1],
+                       "elements": ["PREC", "WTEQ"]} for station in stations]}
 
 
 def record(station, values, element="PREC"):
@@ -55,6 +57,26 @@ def test_a_station_with_no_precipitation_counts_against_the_tolerance():
     records = [record(s, [("2026-10-01", 0.0)]) for s in stations[1:]]
     with pytest.raises(ValueError, match="missing 1 of 10"):
         build_payload(inventory(*stations), records, date(2026, 10, 2), STAMP)
+
+
+def test_a_site_without_a_gauge_is_not_a_missing_gauge():
+    """ADR-177: 60 state snow sensors measure no precipitation. Counted as
+    missing, they would refuse the file every day."""
+    roster = inventory("1:UT:SNTL", *[f"S{n}:CA:MSNT" for n in range(60)])
+    for site in roster["sites"][1:]:
+        site["elements"] = ["WTEQ"]
+    payload = build_payload(
+        roster, [record("1:UT:SNTL", [("2026-10-01", 0.2)])], date(2026, 10, 2), STAMP)
+    assert [site["station"] for site in payload["sites"]] == ["1:UT:SNTL"]
+    assert payload["missing_site_count"] == 0
+
+
+def test_each_history_takes_its_stations_from_what_a_site_measures():
+    roster = inventory("1:UT:SNTL", "ALP:CA:MSNT")
+    roster["sites"][1]["elements"] = ["WTEQ"]
+    assert history_roster(roster, "PREC") == ["1:UT:SNTL"]
+    # The state sensors measure snow water, and the card is federal only.
+    assert history_roster(roster, "WTEQ") == ["1:UT:SNTL"]
 
 
 def test_late_is_measured_from_the_newest_reading():
