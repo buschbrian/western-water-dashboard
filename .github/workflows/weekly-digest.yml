@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "26"
+          check-latest: true
           cache: npm
       - name: Install locked build tools
         run: npm ci
