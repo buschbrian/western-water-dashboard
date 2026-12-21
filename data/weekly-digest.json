@@ -406,6 +406,72 @@
         ],
         "source": "Source: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard)."
       }
+    },
+    {
+      "week": "2026-12-21",
+      "published": "2026-12-21T15:09:41.806Z",
+      "through": "2026-12-21",
+      "scope": "Storage covers 421 reservoirs, Lake Powell included, Lake Mead included.",
+      "notes": [
+        "These are changes over the last seven days.",
+        "Readings are from Nov 1, 2026 to Dec 21, 2026.",
+        "58 reservoirs have late readings.",
+        "Reservoir data file: Dec 21, 2026. Latest reservoir reading: Dec 21, 2026.",
+        "Snow measurements to Dec 21, 2026.",
+        "Drought map for Dec 15, 2026."
+      ],
+      "sourceDates": {
+        "storage": "2026-12-21T12:32:41+00:00",
+        "snow": "2026-12-21",
+        "drought": "2026-12-15"
+      },
+      "sections": [
+        {
+          "heading": "Reservoir storage — 421 reservoirs",
+          "lines": [
+            "The measured reservoirs gained 224,279 acre-feet between them.",
+            "Their seasonal storage moved from 45.5% full to 45.7%, up 0.2 points.",
+            "146 fell, 147 rose and 17 did not move.",
+            "This covers the 310 reservoirs that report every day. The other 111 report once a month and cannot show a weekly change."
+          ]
+        },
+        {
+          "heading": "The week's movers, same reservoirs",
+          "lines": [
+            "Largest fall by volume: Ross fell 34,000 acre-feet, which is 2.4% of its own full level.",
+            "Largest rise by volume: Franklin D. Roosevelt Lake rose 245,400 acre-feet, which is 2.6% of its own full level.",
+            "Largest move for its own size: Camino Reservoir rose 193 acre-feet, which is 36.6% of its own full level. That is 178.7% of what it held a week earlier."
+          ]
+        },
+        {
+          "heading": "Mountain snow, whole region — 537 reporting sites",
+          "lines": [
+            "Snow gained ground against normal: 80.3% of normal on Dec 13, 2026, 85.7% on Dec 20, 2026.",
+            "Measured across 537 sites with a fair value that day."
+          ]
+        },
+        {
+          "heading": "Drought, whole region — 75 drainage areas",
+          "lines": [
+            "The drought map for the week of Dec 15, 2026 was published on Dec 17, 2026.",
+            "The most severe class with land in it is exceptional drought (D4). 28 of 75 drainage areas have land in severe drought or worse.",
+            "1 area gained land in severe drought or worse, and 2 areas lost some since Dec 8, 2026.",
+            "The largest change is Puget Sound, down 7.9 points of its land at that class."
+          ]
+        }
+      ],
+      "caption": "Week ending Dec 21, 2026\n\nStorage covers 421 reservoirs, Lake Powell included, Lake Mead included.\n\nThese are changes over the last seven days.\n\nReadings are from Nov 1, 2026 to Dec 21, 2026.\n\n58 reservoirs have late readings.\n\nReservoir data file: Dec 21, 2026. Latest reservoir reading: Dec 21, 2026.\n\nSnow measurements to Dec 21, 2026.\n\nDrought map for Dec 15, 2026.\n\nReservoir storage — 421 reservoirs\n\nThe measured reservoirs gained 224,279 acre-feet between them.\n\nTheir seasonal storage moved from 45.5% full to 45.7%, up 0.2 points.\n\n146 fell, 147 rose and 17 did not move.\n\nThis covers the 310 reservoirs that report every day. The other 111 report once a month and cannot show a weekly change.\n\nThe week's movers, same reservoirs\n\nLargest fall by volume: Ross fell 34,000 acre-feet, which is 2.4% of its own full level.\n\nLargest rise by volume: Franklin D. Roosevelt Lake rose 245,400 acre-feet, which is 2.6% of its own full level.\n\nLargest move for its own size: Camino Reservoir rose 193 acre-feet, which is 36.6% of its own full level. That is 178.7% of what it held a week earlier.\n\nMountain snow, whole region — 537 reporting sites\n\nSnow gained ground against normal: 80.3% of normal on Dec 13, 2026, 85.7% on Dec 20, 2026.\n\nMeasured across 537 sites with a fair value that day.\n\nDrought, whole region — 75 drainage areas\n\nThe drought map for the week of Dec 15, 2026 was published on Dec 17, 2026.\n\nThe most severe class with land in it is exceptional drought (D4). 28 of 75 drainage areas have land in severe drought or worse.\n\n1 area gained land in severe drought or worse, and 2 areas lost some since Dec 8, 2026.\n\nThe largest change is Puget Sound, down 7.9 points of its land at that class.\n\nSource: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard).\n\nThis is a saved weekly summary. The live dashboard can show newer readings.",
+      "frame": {
+        "name": "Week ending Dec 21, 2026",
+        "figure": "+224,279 acre-feet",
+        "stored": "Net change over seven days",
+        "lines": [
+          "310 of 421 reservoirs reported a weekly change.",
+          "Snow: 85.7% of normal on Dec 20, 2026.",
+          "Drought map: Dec 15, 2026. All figures describe the whole region."
+        ],
+        "source": "Source: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard)."
+      }
     }
   ]
 }
