@@ -1,6 +1,6 @@
 ---
 description: Python pipeline rules — module ownership, method versus schema version, freshness, provider boundaries
-globs: ["*.py", "pipeline/**/*.py", "tools/**/*.py", "tests/**/*.py"]
+paths: ["*.py", "pipeline/**/*.py", "tools/**/*.py", "tests/**/*.py"]
 ---
 
 Read [`pipeline/AGENTS.md`](../../pipeline/AGENTS.md) for the reservoir
