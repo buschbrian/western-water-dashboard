@@ -834,7 +834,7 @@ export function revealDetail(): void {
 
 export function setSummary(
   values: Record<
-    "percent" | "storage" | "count" | "updated" | "scope" | "normal" | "normal-note", string>
+    "percent" | "storage" | "storage-label" | "count" | "updated" | "scope" | "normal" | "normal-note", string>
 ): void {
   for (const [name, value] of Object.entries(values)) {
     document.querySelectorAll<HTMLElement>(`[data-value="${name}"]`)
@@ -857,12 +857,9 @@ export function setSubtotal(text: string | null): void {
   });
 }
 
-/**
- * Seasonal storage apart from steady pools and flood-control basins
- * (ADR-156), or nothing where the place holds seasonal storage only.
- */
-export function setAreaSplit(text: string | null): void {
-  document.querySelectorAll<HTMLElement>('[data-value="area-split"]').forEach((element) => {
+/** An optional line beside the storage figures in both panel copies. */
+export function setSummaryNote(name: "area-split" | "week", text: string | null): void {
+  document.querySelectorAll<HTMLElement>(`[data-value="${name}"]`).forEach((element) => {
     element.hidden = text === null;
     element.textContent = text ?? "";
   });

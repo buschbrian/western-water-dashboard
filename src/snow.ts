@@ -55,7 +55,8 @@ import {
   offeredSeasons,
   payloadAtLevel,
   payloadForStationSet,
-  percentOfNormal,
+  comparableSitePercent,
+  snowHighPointLabel,
   regionCurve,
   resolveSeason,
   shiftSeason,
@@ -114,7 +115,7 @@ import {
 import { coordinateText } from "./viz/coordinates";
 import { createSnowMap, type SnowMapController } from "./ui/snow-map";
 import { createViewMap, mapStatusNote } from "./ui/view-map";
-import { wireMobileFilterDisclosure } from "./ui/mobile-filter-disclosure";
+import { wireMobileDisclosure, wireMobileFilterDisclosure } from "./ui/mobile-filter-disclosure";
 import { wireTheme } from "./ui/theme";
 import {
   BELOW_FLOOR_LABEL, NO_VALUE_LABEL, SNOW_CLASSES, snowClassIndex
@@ -220,52 +221,37 @@ function renderSnow(
 ): void {
   const content = document.querySelector<HTMLElement>("#snow-content");
   if (!content) return;
+  const highPoint = snowHighPointLabel(seasonComplete(payload));
   const choices = basinChoices(payload);
   const regionPoints = regionCurve(payload);
   const days = regionPoints.map((point) => point.date);
   content.innerHTML = `
     <p id="snow-scope-summary" class="filter-status" role="status" hidden></p>
     <div id="snow-upstream-summary" class="filter-status upstream-filter-status" role="status" hidden></div>
-    <section class="dashboard-filterbar mobile-filterbar" aria-labelledby="snow-filter-heading">
+    <section class="dashboard-filterbar compact-place-filterbar mobile-filterbar snow-place-filterbar" aria-labelledby="snow-filter-heading">
       <div class="filterbar-head">
-        <div class="filterbar-title"><p class="eyebrow">Mountain snow</p><h2 id="snow-filter-heading">Choose a place</h2></div>
+        <div class="filterbar-title"><h2 id="snow-filter-heading">Choose a place</h2></div>
         <button id="snow-filter-toggle" class="mobile-filter-toggle" type="button"
-          aria-controls="snow-filter-controls snow-site-options"
+          aria-controls="snow-filter-controls"
           aria-expanded="false">Show filters</button>
       </div>
       <!-- Place is sequential: State, Area size, then the one hydrologic
            tier that size names (ADR-094). The controls are filled once the
            roster, payload and reference export resolve. -->
-      <div id="snow-filter-controls" class="filterbar-controls snow-place-controls">
-        <div class="control-slot" data-slot="state"></div>
-        <div class="control-slot" data-slot="level"></div>
-        <div class="control-slot" data-slot="area"></div>
-      </div>
-      <!-- These controls narrow only the measurement-site table. They stay
-           together and separate from the place that all figures describe. -->
-      <div id="snow-site-options" class="filterbar-secondary-pane snow-site-controls">
-        <div class="filterbar-pane-head">
-          <p class="map-controls-label">Site options</p>
-          <div id="snow-filter-actions" class="filterbar-head-actions"><calcite-button id="snow-reset" class="reset-button" appearance="outline" scale="s" kind="neutral">Show every site</calcite-button></div>
+      <div class="filterbar-controls snow-place-controls">
+        <div id="snow-filter-controls">
+          <div class="control-slot" data-slot="state"></div>
+          <div class="control-slot" data-slot="level"></div>
+          <div class="control-slot" data-slot="area"></div>
         </div>
-        <div id="snow-site-filter-controls" class="snow-site-filter-controls">
-          <label>Site name or county<input id="snow-query" type="search" placeholder="Search sites" autocomplete="off"></label>
-          <calcite-label>Elevation<calcite-select id="snow-elev" scale="l">${ELEVATION_BANDS.map((band) => `<calcite-option value="${band}">${elevationBandLabel(band)}</calcite-option>`).join("")}</calcite-select></calcite-label>
-          <calcite-label>Reporting<calcite-select id="snow-reporting" scale="l">
-            <calcite-option value="all">Every site</calcite-option>
-            <calcite-option value="reporting">Sending values</calcite-option>
-            <calcite-option value="late">Late data only</calcite-option>
-          </calcite-select></calcite-label>
+        <div id="snow-season-row" class="snow-season-row" hidden>
+          <calcite-label class="snow-season-control">Snow season
+            <calcite-select id="snow-season" scale="l" label="Which snow season to show">${season.offered.map((year) => `<calcite-option value="${year}"${year === season.shown ? " selected" : ""}>${year === season.current ? `This season, ${seasonName(year)}` : seasonName(year)}</calcite-option>`).join("")}</calcite-select>
+          </calcite-label>
         </div>
       </div>
+      <p id="snow-season-note" class="snow-season-note" hidden></p>
     </section>
-    <p id="snow-status" class="filter-status" role="status"></p>
-    <div id="snow-season-row" class="snow-season-row" hidden>
-      <calcite-label class="snow-season-control">Snow season
-        <calcite-select id="snow-season" scale="m" label="Which snow season to show">${season.offered.map((year) => `<calcite-option value="${year}"${year === season.shown ? " selected" : ""}>${year === season.current ? `This season, ${seasonName(year)}` : seasonName(year)}</calcite-option>`).join("")}</calcite-select>
-      </calcite-label>
-      <p id="snow-season-note" class="snow-season-note"></p>
-    </div>
     <section class="overview-kpis snow-summary" aria-label="Snow measurement summary">
       <article class="overview-kpi overview-kpi-primary"><span>Newest value</span><strong data-snow-kpi="now">—</strong><small data-snow-kpi="now-note">—</small></article>
       <article class="overview-kpi"><span>Best against normal</span><strong data-snow-kpi="peak">—</strong><small data-snow-kpi="peak-note">—</small></article>
@@ -331,6 +317,25 @@ function renderSnow(
     <section class="overview-card table-card" aria-labelledby="snow-table-heading">
       <div class="card-heading"><div><h2 id="snow-table-heading">Measurement sites</h2><p>The newest value at each site. Select a site name to see its season.</p></div><calcite-button id="snow-geojson" appearance="outline" icon-start="export" scale="s">Download these points (GeoJSON file)</calcite-button></div>
       <div class="snow-spread" id="snow-spread"></div>
+      <div id="snow-site-options" class="dashboard-filterbar mobile-filterbar snow-site-controls">
+        <div class="filterbar-pane-head">
+          <p class="map-controls-label">Site options</p>
+          <button id="snow-site-options-toggle" class="mobile-filter-toggle" type="button"
+            aria-controls="snow-site-filter-controls snow-filter-actions"
+            aria-expanded="false">Show site options</button>
+          <div id="snow-filter-actions" class="filterbar-head-actions"><calcite-button id="snow-reset" class="reset-button" appearance="outline" scale="s" kind="neutral">Show every site</calcite-button></div>
+        </div>
+        <div id="snow-site-filter-controls" class="snow-site-filter-controls">
+          <label>Site name or county<input id="snow-query" type="search" placeholder="Search sites" autocomplete="off"></label>
+          <calcite-label>Elevation<calcite-select id="snow-elev" scale="l">${ELEVATION_BANDS.map((band) => `<calcite-option value="${band}">${elevationBandLabel(band)}</calcite-option>`).join("")}</calcite-select></calcite-label>
+          <calcite-label>Reporting<calcite-select id="snow-reporting" scale="l">
+            <calcite-option value="all">Every site</calcite-option>
+            <calcite-option value="reporting">Sending values</calcite-option>
+            <calcite-option value="late">Late data only</calcite-option>
+          </calcite-select></calcite-label>
+        </div>
+      </div>
+      <p id="snow-status" class="filter-status" role="status"></p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Measurement site table, scrolls sideways"><table class="overview-table"><thead><tr><th>Site</th><th>Drainage area</th><th>Elevation (feet)</th><th>Snow water (inches)</th><th>Normal (inches)</th><th>Of normal</th><th>Observed</th></tr></thead><tbody id="snow-site-rows"></tbody></table></div>
       <p class="card-note">Sites are ordered by drainage area and name. A summer value near zero is normal: the snow melts each summer.</p>
     </section>`;
@@ -380,6 +385,15 @@ function renderSnow(
   const filterbar = document.querySelector<HTMLElement>("#snow-content .mobile-filterbar");
   const filterToggle = document.querySelector<HTMLButtonElement>("#snow-filter-toggle");
   if (filterbar && filterToggle) wireMobileFilterDisclosure(filterbar, filterToggle);
+  const siteOptions = content.querySelector<HTMLElement>("#snow-site-options");
+  const siteOptionsToggle = content.querySelector<HTMLButtonElement>("#snow-site-options-toggle");
+  if (siteOptions && siteOptionsToggle) {
+    wireMobileDisclosure(siteOptions, siteOptionsToggle, {
+      openClass: "mobile-filters-open",
+      openLabel: "Hide site options",
+      closedLabel: "Show site options"
+    });
+  }
   const spreadHost = document.querySelector<HTMLElement>("#snow-spread");
   const mapHost = document.querySelector<HTMLElement>("#snow-map-host");
   const daySlider = document.querySelector<HTMLElement & { value?: number }>("#snow-day");
@@ -477,7 +491,7 @@ function renderSnow(
 
   /* The summary tiles as sentences, with their date, place and source. */
   const copyFigures = createCopyFigures({ id: "snow-figures", level: 2 });
-  content.querySelector(".snow-summary")?.after(copyFigures.element);
+  mapHost.closest(".overview-card")?.after(copyFigures.element);
 
   /* Map state. The map arrives after the numbers; every publish of the
    * readiness signal reads whatever it has so far, adding fields and never
@@ -687,14 +701,14 @@ function renderSnow(
       const peak = observedPeak(points);
       const parts: string[] = [];
       if (latest) {
-        const percent = percentOfNormal(latest.inches, latest.normalInches);
+        const percent = comparableSitePercent(latest.inches, latest.normalInches);
         parts.push(`Newest value: ${formatInches(latest.inches)} inches` +
           `${percent === null ? "" : ` (${formatPercent(percent)} of normal)`}` +
           ` on ${formatDate(latest.date)}.`);
       }
       if (site.late) parts.push("This site has late data.");
       if (peak) {
-        parts.push(`Season high point: ${formatInches(peak.inches)} inches ` +
+        parts.push(`${highPoint} was ${formatInches(peak.inches)} inches ` +
           `on ${formatDate(peak.date)}.`);
       }
       reading.textContent = parts.join(" ");
@@ -899,8 +913,7 @@ function renderSnow(
    * newest day, and that day is no high point (ADR-121). Until the season
    * is over the deepest day is only the deepest so far, and the words say
    * so. */
-  const peakNote = seasonComplete(payload)
-    ? " · season high point" : " · most snow so far this season";
+  const peakNote = ` · ${highPoint.toLowerCase()}`;
   const describeDay = (day: string): string => {
     const point = regionPoints.find((entry) => entry.date === day);
     const sitesNote = point ? `, ${point.reportingSites} sites reporting` : "";
@@ -1103,7 +1116,7 @@ function renderSnow(
       row.append(nameCell);
       const cells = [site.basinName, formatFeet(site.elevationFeet),
         formatInches(site.inches), formatInches(site.normalInches),
-        formatPercent(site.percent), formatDate(site.latestDate)];
+        formatPercent(comparableSitePercent(site.inches, site.normalInches)), formatDate(site.latestDate)];
       cells.forEach((value, index) => {
         const cell = document.createElement("td");
         cell.textContent = value;

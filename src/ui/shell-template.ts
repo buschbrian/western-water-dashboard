@@ -31,10 +31,9 @@ function panelContents(suffix: string): string {
            They used to be written here as well, which left the state
            machine's own loading copy unreachable and free to drift. -->
       <div class="data-state" data-suffix="${suffix}" role="status" aria-live="polite"></div>
-      <p class="scope-copy" data-value="scope"></p>
       <section class="summary" aria-label="Current storage summary" hidden>
         <div class="summary-stat">
-          <span>Storage</span><strong data-value="percent">—</strong>
+          <span data-value="storage-label">Storage</span><strong data-value="percent">—</strong>
           <small data-value="storage">—</small>
         </div>
         <div class="summary-stat">
@@ -49,6 +48,7 @@ function panelContents(suffix: string): string {
           <span>Compared with normal</span><strong data-value="normal">—</strong>
           <small data-value="normal-note">—</small>
         </div>
+        <p class="summary-week" data-value="week" hidden></p>
         <!-- Seasonal storage apart from steady pools and flood-control
              basins (ADR-156). Written only where the place holds them. -->
         <p class="summary-split" data-value="area-split" hidden></p>
@@ -60,6 +60,8 @@ function panelContents(suffix: string): string {
           <p data-value="subtotal"></p>
         </div>
       </section>
+      <!-- What the figures cover, under them: the answer comes first. -->
+      <p class="scope-copy" data-value="scope" role="status"></p>
       <!-- Before the list, not after it. The list scrolls inside its own
            box, so controls placed below it sat behind a nested scroller --
            238px below the fold on a desktop panel and 815px down a phone

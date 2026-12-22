@@ -15,9 +15,13 @@ import {
   PAST_MONTH_NORMAL,
   PAST_MONTH_SEASONAL,
   describeAreaSplit,
+  describeOtherStorage,
+  describeStorageScope,
+  describeStorageWeek,
   describeSubtotal,
   type AreaSplit,
   describeUsualStorage,
+  largeReservoirPhrase,
   filteredSubtotal,
   mapSummaryText,
   usualStorageClause,
@@ -56,6 +60,87 @@ describe("the comparison with normal, in words", () => {
       .toContain("2015 through 2025");
     expect(usualStorageClause(comparison({ normalBaseline: "recent" }), CHOICES))
       .not.toContain("1991");
+  });
+});
+
+describe("the storage map headline in sentences", () => {
+  it("names the place, count, reading dates and capacity denominator", () => {
+    expect(describeStorageScope("Utah", 12, {
+      earliestDate: "2025-04-01", latestDate: "2025-04-14", percentCapacityCurrent: 85
+    }, [{ name: "Lake Powell", included: true }], false)).toBe(
+      "The figures for Utah cover 12 reservoirs. The readings are from Apr 1, 2025 to Apr 14, 2025. "
+      + "On-time readings cover 85.0% of the combined full level. "
+      + "The total includes Lake Powell."
+    );
+  });
+
+  it("uses one date for one reading day and describes seasonal coverage", () => {
+    expect(describeStorageScope("Idaho", 1, {
+      earliestDate: "2025-04-14", latestDate: "2025-04-14", percentCapacityCurrent: 100
+    }, [], true)).toBe(
+      "The figures for Idaho cover 1 reservoir. The readings are from Apr 14, 2025. "
+      + "On-time readings cover 100.0% of the combined full level of seasonal reservoirs."
+    );
+  });
+
+  it("states past-month coverage without a current reading claim", () => {
+    expect(describeStorageScope("Arizona", 2, {
+      reporting: 2, scopeCount: 4, percentCapacityReporting: 70
+    }, [{ name: "Lake Mead", included: false }], false)).toBe(
+      "The figures for Arizona cover 2 reservoirs. 2 of 4 reservoirs reported for this month. "
+      + "They account for 70.0% of the combined full level. The total leaves out Lake Mead."
+    );
+  });
+
+  it("names both very large reservoirs once, whatever each switch says", () => {
+    const both = (powell: boolean, mead: boolean) =>
+      [{ name: "Lake Powell", included: powell }, { name: "Lake Mead", included: mead }];
+    expect(largeReservoirPhrase(both(true, true))).toBe("including Lake Powell and Lake Mead");
+    expect(largeReservoirPhrase(both(false, true))).toBe("including Lake Mead, excluding Lake Powell");
+    expect(largeReservoirPhrase([])).toBe("");
+    expect(describeStorageScope("all states", 3, null, both(true, false), false))
+      .toMatch(/The total includes Lake Powell and leaves out Lake Mead\.$/);
+  });
+
+  it("leaves out absent coverage and keeps the companion storage sentences", () => {
+    expect(describeStorageScope("Utah", 0, {
+      earliestDate: null, latestDate: null, percentCapacityCurrent: null
+    }, [], false)).toBe("The figures for Utah cover 0 reservoirs.");
+    const split = {
+      percentFull: 12,
+      steadyPools: { count: 1, storageAf: 450, capacityAf: 500 },
+      floodSpace: { count: 1, storageAf: 20, capacityAf: 100, emptyAf: 80 }
+    };
+    const companion = describeOtherStorage(split);
+    expect(companion).toEqual(describeAreaSplit("Utah", split)?.slice(1));
+    expect(companion).toHaveLength(2);
+    expect(companion.join(" ")).not.toContain("12.0%");
+  });
+});
+
+describe("the storage map's seven-day change", () => {
+  const row = readPayload().reservoirs[0]!;
+  it("uses the model's net movement and counts the rows with a weekly reading", () => {
+    expect(describeStorageWeek(asScoped([
+      { ...row, change_7d_af: 500 },
+      { ...row, change_7d_af: -200 },
+      { ...row, change_7d_af: null }
+    ]), null)).toBe(
+      "Over seven days, readings from 2 reservoirs that report every day show a gain of 300 acre-feet."
+    );
+  });
+
+  it("handles one reporter, no change, and absent change", () => {
+    expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: -500 }]), null)).toBe(
+      "Over seven days, readings from 1 reservoir that reports every day show a loss of 500 acre-feet."
+    );
+    expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: 0 }]), null)).toContain("no net change");
+    expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: null }]), null))
+      .toBe("No reservoir reported a seven-day change.");
+  });
+
+  it("hides the weekly line for past months", () => {
+    expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: 10 }]), "2025-04")).toBeNull();
   });
 });
 

@@ -13,6 +13,9 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Added
 
+- The storage map summary gives the seven-day storage change for its place
+  and counts the reservoirs that report every day.
+
 - **Soil moisture compared with past years** (ADR-169). The precipitation
   map's soil mode opens on each station's soil moisture against its own past
   years on the same date, in five classes from much drier to much wetter than
@@ -245,6 +248,15 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
+- Snowpack and Drought use shorter place controls so the figures and map
+  start higher on the page. Snowpack site options now sit above the
+  measurement-site table, and the copy controls follow the map.
+- On wide screens, the most precipitation list sits beside the map.
+  The map switch calls the recent rain and snow totals Precipitation.
+- The storage map summary opens on its figures. Under them it names the
+  place, number of reservoirs, reading dates and share of the combined full
+  level with on-time readings.
+
 - **ArcGIS packages 5.2.13 and Calcite 5.2.2** (2026-12-15). Charts resolve
   Calcite `light-dark()` tokens, so the 1.1.1 pin is gone, and the Calcite
   slider names its handle from its `label`, so `src/ui/slider-label.ts` is gone.
@@ -389,6 +401,9 @@ carry their own `schema_version`, and the seasonal estimator carries its own
   `scripts/check-dist.mjs` checks `dist/` against.
 
 ### Fixed
+
+- Snowpack gives the highest reading so far for an unfinished season.
+  Site readings and the table omit the percent when normal snow is under one inch.
 
 - **Five places that said the wrong thing about missing or changing data.**
   A drought row for an area with no seasonal storage no longer says storage is
