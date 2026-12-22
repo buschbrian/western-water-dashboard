@@ -390,6 +390,14 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Three reservoirs had no county or state.** Grant Lake (Mono County,
+  California), Topaz Lake (Douglas County, Nevada) and Vail Lake (Riverside
+  County, California) joined the roster after the last full county build, so
+  every State and County filter left them out. From the next morning refresh,
+  the California state totals include Grant Lake and Vail Lake, and the
+  Nevada state totals include Topaz Lake. The test now reads every
+  provider's roster.
+
 - **Five places that said the wrong thing about missing or changing data.**
   A drought row for an area with no seasonal storage no longer says storage is
   "not available just now". The storage charts draw no 12-month history for
