@@ -381,6 +381,13 @@
       "county_name": "Mono County",
       "state": "CA"
     },
+    "10297000": {
+      "name": "Topaz Lake",
+      "county_fips": "32005",
+      "county_name": "Douglas County",
+      "state": "NV",
+      "retrieved": "2026-12-21"
+    },
     "10301700": {
       "name": "Weber Reservoir",
       "county_fips": "32021",
@@ -1829,6 +1836,13 @@
       "county_name": "Mono County",
       "state": "CA"
     },
+    "GNT": {
+      "name": "Grant Lake",
+      "county_fips": "06051",
+      "county_name": "Mono County",
+      "state": "CA",
+      "retrieved": "2026-12-21"
+    },
     "GSV": {
       "name": "Galesville Reservoir",
       "county_fips": "41019",
@@ -2559,6 +2573,13 @@
       "county_fips": "06085",
       "county_name": "Santa Clara County",
       "state": "CA"
+    },
+    "VIL": {
+      "name": "Vail Lake",
+      "county_fips": "06065",
+      "county_name": "Riverside County",
+      "state": "CA",
+      "retrieved": "2026-12-21"
     },
     "WHR": {
       "name": "Whale Rock",

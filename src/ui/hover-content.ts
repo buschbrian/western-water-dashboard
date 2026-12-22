@@ -18,7 +18,7 @@ import { isMeasured, type StorageContext } from "../drought-model";
 import type { SiteDayDepth } from "../snow-model";
 import type { DroughtUnit, NullableNumber, Reservoir, SnowSite } from "../types";
 import { DROUGHT_CLASSES, NO_DROUGHT_LABEL } from "../viz/drought-classes";
-import { formatAcreFeet, formatDate, formatPercent } from "../viz/format";
+import { formatAcreFeet, formatDate, formatPercent, relativeWaterChange } from "../viz/format";
 import {
   BELOW_FLOOR_LABEL, NO_VALUE_LABEL, SNOW_CLASSES, snowClassIndex
 } from "../viz/snow-classes";
@@ -52,10 +52,9 @@ export function storageReservoirLines(reservoir: Reservoir): string[] {
     `${formatPercent(headlinePercent(reservoir))} of ${headlineBasis(reservoir)}`,
     `${formatAcreFeet(reservoir.current_storage_af)} acre-feet stored`
   ];
-  if (reservoir.change_30d_pct !== null) {
-    const sign = reservoir.change_30d_pct > 0 ? "+" : "";
-    lines.push(`${sign}${formatPercent(reservoir.change_30d_pct)} over 30 days`);
-  }
+  const change = relativeWaterChange(reservoir.change_30d_pct, reservoir.change_30d_af,
+    reservoir.current_storage_af, reservoir.change_30d_reference_date);
+  if (change) lines.push(change);
   /* Daily reservoirs only: the payload publishes no low for a monthly feed. */
   const gain = reservoir.change_since_low_af;
   if (typeof gain === "number" && Number.isFinite(gain)) {

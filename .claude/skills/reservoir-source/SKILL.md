@@ -34,9 +34,8 @@ reviewing a held candidate.
    is the denominator (ADR-070), and it must name its source URL or the roster
    refuses to load.
 3. **Read the closest existing adapter** in `pipeline/providers.py` before
-   writing a new one. `SourceKey` (`src/types.ts`) is exhaustive across five
-   providers — rise, awdb, cdec, cdss, usgs — so a sixth is a compile error
-   until every `Record<SourceKey, …>` table names it.
+   writing a new one. `SourceKey` (`src/types.ts`) is exhaustive across every
+   provider, so a new one is a compile error until every `Record<SourceKey, …>` table names it.
 4. **Discover candidates** with the matching audit tool.
 5. **Run the admission and discrepancy screens.** A dam match is not the whole
    question — four further screens compare the provider's full level, the

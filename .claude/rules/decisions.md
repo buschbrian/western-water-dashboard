@@ -1,6 +1,6 @@
 ---
 description: Architecture decision records and documentation authority
-globs: ["docs/**"]
+paths: ["docs/**"]
 ---
 
 Read [`docs/AGENTS.md`](../../docs/AGENTS.md).
