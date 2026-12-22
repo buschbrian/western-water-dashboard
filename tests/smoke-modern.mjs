@@ -7145,7 +7145,10 @@ for (const viewport of VIEWPORTS) {
   });
   check(tableWidths.every(([content, box]) => content <= box + 1),
     `Rivers page (${viewport.name}): a table scrolls sideways ${JSON.stringify(tableWidths)}`);
-  /* A malformed fragment is not a gauge, and never takes the page down. */
+  await checkAccessibility(tab, check, `Rivers page (${viewport.name})`);
+  await tab.screenshot({ path: `screenshots/rivers-${viewport.name}.png`, fullPage: true });
+  /* A malformed fragment is not a gauge, and never takes the page down.
+   * Last, because it loads the page again. */
   if (viewport.logic) {
     await tab.evaluate(() => { window.location.hash = "#gauge-%"; });
     await tab.reload({ waitUntil: "load" });
@@ -7156,8 +7159,6 @@ for (const viewport of VIEWPORTS) {
     check(odd.failed === false && odd.rows === state.rows.length,
       `Rivers page (${viewport.name}): a malformed gauge link left ${JSON.stringify(odd)}`);
   }
-  await checkAccessibility(tab, check, `Rivers page (${viewport.name})`);
-  await tab.screenshot({ path: `screenshots/rivers-${viewport.name}.png`, fullPage: true });
   for (const message of errors) {
     failures.push(`Rivers page (${viewport.name}): ${message}`);
   }
