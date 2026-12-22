@@ -423,7 +423,7 @@ export function methodsMarkup(search: string): string {
         <dt>River flow</dt>
         <dd>The mean flow of a river for one day, in cubic feet per second, at a
           U.S. Geological Survey gauge. The <a href="./rivers.html">river flow page</a>
-          shows the last 30 days at a small reviewed set of gauges. Each value has its
+          shows the last 30 days at reviewed gauges. Each value has its
           review status. Where dams upstream store and release
           water, the flow is not compared with normal. Where little or no water is
           stored upstream, the newest flow is compared with the normal range for the
@@ -561,7 +561,7 @@ export function methodsMarkup(search: string): string {
           apart.</li>
         <li><strong>This site measures water supply, not the health of a river or a
           lake.</strong> It shows reservoir storage and surface level, mountain snow,
-          precipitation and soil moisture. It also shows daily flow at a few river gauges,
+          precipitation and soil moisture. It also shows daily flow at reviewed river gauges,
           and the weekly drought map. A full reservoir is not a healthy river, and a dry
           drainage area is not a failing one. Water temperature, groundwater, water quality
           and the condition of habitat are not on this site. Do not use these numbers in

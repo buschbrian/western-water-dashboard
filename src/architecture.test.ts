@@ -37,6 +37,16 @@ describe("SDK architecture boundaries", () => {
     expect(startMap).toBeGreaterThan(policy);
   });
 
+  it("installs anonymous auth before the reservoir page constructs a map", async () => {
+    const source = await readFile(resolve(root, "src/ui/reservoir-imagery.ts"), "utf8");
+    const policy = source.indexOf("installAnonymousAuthPolicy();");
+
+    expect(policy).toBeGreaterThanOrEqual(0);
+    for (const built of ["new GraphicsLayer(", "new ArcGISMap("]) {
+      expect(source.indexOf(built)).toBeGreaterThan(policy);
+    }
+  });
+
   it("uses components instead of deprecated ArcGIS widgets", async () => {
     const files = await productionTypeScriptFiles(resolve(root, "src"));
     const offenders: string[] = [];

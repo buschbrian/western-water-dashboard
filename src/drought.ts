@@ -401,9 +401,9 @@ function renderDrought(
 
   content.innerHTML = `
     ${scopeSentence ? `<p id="drought-scope-summary" class="filter-status">${scopeSentence}</p>` : ""}
-    <section class="dashboard-filterbar mobile-filterbar" aria-labelledby="drought-filter-heading">
+    <section class="dashboard-filterbar compact-place-filterbar mobile-filterbar" aria-labelledby="drought-filter-heading">
       <div class="filterbar-head">
-        <div class="filterbar-title"><p class="eyebrow">Land conditions</p><h2 id="drought-filter-heading">Narrow the drainage areas</h2></div>
+        <div class="filterbar-title"><h2 id="drought-filter-heading">Narrow the drainage areas</h2></div>
         <button id="drought-filter-toggle" class="mobile-filter-toggle" type="button"
           aria-controls="drought-filter-controls drought-filter-actions drought-map-controls"
           aria-expanded="false">Show filters</button>
@@ -430,11 +430,11 @@ function renderDrought(
           </div>
         </div>
         <div class="map-filter-controls">
-          <calcite-label>Show areas with<calcite-select id="drought-worse" scale="l">
+          <calcite-label>Show areas with<calcite-select id="drought-worse" scale="m">
             <calcite-option value="">Any conditions</calcite-option>
             ${DROUGHT_CLASSES.map((entry) => `<calcite-option value="${entry.key}">${entry.label} (${entry.code}) or worse</calcite-option>`).join("")}
           </calcite-select></calcite-label>
-          <calcite-label>Order by<calcite-select id="drought-sort" scale="l">
+          <calcite-label>Order by<calcite-select id="drought-sort" scale="m">
             <calcite-option value="severity">Most severe first</calcite-option>
             <calcite-option value="index">Highest severity index first</calcite-option>
             <calcite-option value="storage">Emptiest reservoirs first</calcite-option>
@@ -1047,9 +1047,7 @@ function renderDrought(
       writeLevel(params, chosen);
       const query = params.toString();
       window.location.replace(`${window.location.pathname}${query ? `?${query}` : ""}`);
-      /* Large, because the native selects it sits beside are a third taller
-       * than a Calcite control at the default scale. */
-    }, { scale: "l" });
+    }, { scale: "m" });
     const levelHost = content.querySelector<HTMLElement>(".filterbar-controls");
     if (control && levelHost) placeInSlot(levelHost, "level", control.element);
     window.__droughtReady = {
@@ -1080,7 +1078,7 @@ function renderDrought(
         params.delete("county");
         window.location.replace(
           `${window.location.pathname}?${params.toString()}`);
-      }, { scale: "l" });
+      }, { scale: "m" });
     const countyPicked = (chosen: string): void => {
         const query = searchWithPlace(window.location.search, {
           state: openingSelection.state,
@@ -1093,14 +1091,14 @@ function renderDrought(
           `${window.location.pathname}?${params.toString()}`);
       };
     const countyControl = createDroughtCountyControl(
-      county.choices, county.selected?.fips ?? null, countyPicked, { scale: "l" });
+      county.choices, county.selected?.fips ?? null, countyPicked, { scale: "m" });
     const drainageControl = createDroughtDrainageControl(
       opening.rosters,
       openingSelection,
       level,
       countyChosen ? county.scope?.codes : undefined,
       (chosen) => navigateWithPlace(selectionForDroughtArea(openingSelection, chosen)),
-      { scale: "l" });
+      { scale: "m" });
     const placeHost = content.querySelector<HTMLElement>(".filterbar-controls");
     if (placeHost) {
       placeInSlot(placeHost, "state", stateControl.element);
@@ -1108,18 +1106,18 @@ function renderDrought(
       else if (openingSelection.state !== "all" && county.requested === null) {
         const countySlot = placeHost.querySelector<HTMLElement>(
           '.control-slot[data-slot="county"]');
-        const pending = createDroughtCountyStatusControl("Loading counties", { scale: "l" });
+        const pending = createDroughtCountyStatusControl("Loading counties", { scale: "m" });
         countySlot?.append(pending.element);
         void loadCountyChoices(openingSelection.state).then((choices) => {
           const control = createDroughtCountyControl(
-            choices, null, countyPicked, { scale: "l" });
+            choices, null, countyPicked, { scale: "m" });
           if (control) countySlot?.replaceChildren(control.element);
           else countySlot?.replaceChildren(
-            createDroughtCountyStatusControl("No counties are available", { scale: "l" }).element);
+            createDroughtCountyStatusControl("No counties are available", { scale: "m" }).element);
         }).catch((error: unknown) => {
           console.warn("The county choices could not be loaded:", error);
           countySlot?.replaceChildren(
-            createDroughtCountyStatusControl("Counties are unavailable", { scale: "l" }).element);
+            createDroughtCountyStatusControl("Counties are unavailable", { scale: "m" }).element);
         });
       }
       if (drainageControl) placeInSlot(placeHost, "area", drainageControl.element);
@@ -1360,7 +1358,7 @@ function renderDrought(
         modeField.append("Map shows");
         const modeSelect = document.createElement("calcite-select");
         modeSelect.id = "drought-map-mode";
-        modeSelect.setAttribute("scale", "l");
+        modeSelect.setAttribute("scale", "m");
         modeSelect.setAttribute("label", "Which drought view the map shows");
         for (const [value, text] of [
           ["classes", "This week's classes"],

@@ -27,6 +27,8 @@ import {
   FIRST_ARCHIVED_WATER_YEAR,
   monthComparison,
   normalIsComparable,
+  comparableSitePercent,
+  snowHighPointLabel,
   offeredSeasons,
   resolveSeason,
   shiftSeason,
@@ -1019,6 +1021,20 @@ describe("one site's season", () => {
     expect(timing).toEqual({
       onset: null, peakDate: null, peakInches: null, meltout: null
     });
+  });
+
+  it("shows a site percent only when the normal reaches one inch", () => {
+    expect(comparableSitePercent(0.5, 0)).toBeNull();
+    expect(comparableSitePercent(0.5, 0.99)).toBeNull();
+    expect(comparableSitePercent(0.5, MEANINGFUL_NORMAL_INCHES)).toBe(50);
+    expect(comparableSitePercent(0, MEANINGFUL_NORMAL_INCHES)).toBe(0);
+    expect(comparableSitePercent(null, MEANINGFUL_NORMAL_INCHES)).toBeNull();
+    expect(comparableSitePercent(0.5, null)).toBeNull();
+  });
+
+  it("reserves the season high point for a finished season", () => {
+    expect(snowHighPointLabel(false)).toBe("Most snow so far this season");
+    expect(snowHighPointLabel(true)).toBe("Season high point");
   });
 
   it("finds the season's highest reading", () => {

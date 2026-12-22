@@ -7,9 +7,9 @@
  * summary in, labelled rows out. A level carries no percentage of anything
  * (ADR-112); only a caller that passes the shares gets them.
  */
-import { changeLabel, rankPosition } from "./state/detail";
+import { changeLabel, rankPosition, rankSpan } from "./state/detail";
 import type { MeasurementSummary, NullableNumber } from "./types";
-import { formatDate } from "./viz/format";
+import { formatDate, relativeWaterChange } from "./viz/format";
 
 export interface MeasurementRow {
   label: string;
@@ -42,11 +42,13 @@ export function datumName(code: string): string {
  * pairs the ordinal with a percentile once ten years stand behind it; a level
  * publishes no percentile, so the position stands alone (ADR-112).
  */
-export function rankSentence(rank: number | null, rankOf: number | null): string {
+export function rankSentence(
+  rank: number | null, rankOf: number | null, span = ""
+): string {
   if (rank === null || rankOf === null || rankOf <= 1) {
     return "No earlier years to compare with.";
   }
-  return rankPosition(rank, rankOf);
+  return rankPosition(rank, rankOf, span);
 }
 
 /** Feet to hundredths, with a thousands separator: 3,914.96. */
@@ -75,10 +77,11 @@ export function changeRows(
       return { label: base, value: "No earlier reading to compare with." };
     }
     const share = pct ? pct[`change_${window}_pct`] : null;
-    const shareText = share === null || share === undefined ? "" : ` (${signed(share, (v) => `${v.toFixed(1)}%`)})`;
+    const relative = relativeWaterChange(share ?? null, change, measure.current, reference);
     return {
       label: changeLabel(base, elapsed),
-      value: `${signed(change, format)} ${unit}${shareText} since ${formatDate(reference)}`
+      value: `${signed(change, format)} ${unit}`
+        + (relative ? `, ${relative}` : ` since ${formatDate(reference)}`)
     };
   });
 }
@@ -92,7 +95,8 @@ export function extremeRows(measure: MeasurementSummary, unit: string,
     { label: "Lowest reading",
       value: `${format(measure.record_low)} ${unit} on ${formatDate(measure.record_low_date)}` },
     { label: "History rank",
-      value: rankSentence(measure.seasonal_rank, measure.seasonal_rank_of) }
+      value: rankSentence(measure.seasonal_rank, measure.seasonal_rank_of,
+        rankSpan(measure.first_obs, measure.as_of, measure.seasonal_rank_of)) }
   ];
 }
 

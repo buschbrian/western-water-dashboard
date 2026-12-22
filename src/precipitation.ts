@@ -89,9 +89,9 @@ function renderPage(place: SnowPlace, rosters: OpeningRosters, level: number, up
   const snowHref = linkHref("./snow.html", portableSearch(window.location.search));
   content.innerHTML = `
     <p id="precip-scope-summary" class="filter-status" role="status"></p>
-    <section class="dashboard-filterbar mobile-filterbar" aria-labelledby="precip-filter-heading">
+    <section class="dashboard-filterbar compact-place-filterbar mobile-filterbar" aria-labelledby="precip-filter-heading">
       <div class="filterbar-head">
-        <div class="filterbar-title"><p class="eyebrow">Precipitation</p><h2 id="precip-filter-heading">Choose a place</h2></div>
+        <div class="filterbar-title"><h2 id="precip-filter-heading">Choose a place</h2></div>
         <button id="precip-filter-toggle" class="mobile-filter-toggle" type="button"
           aria-controls="precip-filter-controls" aria-expanded="false">Show filters</button>
       </div>

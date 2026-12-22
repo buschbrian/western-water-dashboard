@@ -292,10 +292,9 @@ arcgis-scale-bar {
  * two lines in the desktop panel at every width the panel has. */
 .scope-copy {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-wrap: balance;
+  color: var(--app-muted);
+  font-size: .8125rem;
+  line-height: 1.45;
 }
 
 .data-state {
@@ -350,7 +349,7 @@ arcgis-scale-bar {
 .summary-subtotal span { display: block; color: var(--app-muted); font-size: .75rem; }
 .summary-subtotal p { margin: .25rem 0 0; font-size: .875rem; line-height: 1.4; }
 /* Seasonal storage apart from steady pools and flood-control basins (ADR-156). */
-.summary-split {
+.summary-split, .summary-week {
   grid-column: 1 / -1;
   min-width: 0;
   margin: 0;
@@ -359,7 +358,7 @@ arcgis-scale-bar {
   font-size: .875rem;
   line-height: 1.4;
 }
-.summary-split[hidden] { display: none; }
+.summary-split[hidden], .summary-week[hidden] { display: none; }
 
 /* The phone's figures over the map. Hidden on a wide screen, where the
  * summary panel is open beside the map. Top centre, between the SDK's two
