@@ -37,6 +37,7 @@ than bundled. **Start with ADR-002.**
   [ADR-146](ADR-146-keep-river-flow-and-soil-moisture-change-day-by-day.md),
   [ADR-168](ADR-168-publish-every-bulk-queue-river-gauge.md),
   [ADR-175](ADR-175-show-river-gauges-with-dams-upstream-as-flow-only.md),
+  [ADR-178](ADR-178-map-the-river-gauges-and-open-one-card-at-a-time.md),
   [ADR-154](ADR-154-keep-a-permanent-share-address-for-every-reservoir.md),
   [ADR-174](ADR-174-count-river-gauges-on-the-rivers-share-picture.md) (rivers share picture),
   [ADR-160](ADR-160-publish-storage-history-apart-from-the-summary.md),
@@ -414,6 +415,7 @@ ADR-008, then ADR-032 and ADR-061.**
 | [ADR-175](ADR-175-show-river-gauges-with-dams-upstream-as-flow-only.md) | Show river gauges with dams upstream as flow only | Accepted (2026-11-23); extends ADR-168 and ADR-137: an unruled review row with water stored upstream (a published reservoir, or a dam with storage that is not only a dam near the gauge) is published `shaped`, with no 1991-2020 record required; reference-class natural, diversion and check rows stay in review |
 | [ADR-176](ADR-176-correct-the-weekly-snow-percent-and-announce-it.md) | Correct the weekly snow percent and announce it | Accepted (2026-12-15); extends ADR-081 and ADR-163: the weekly figures use the snowpack page's summed ratio and floor; five saved weeks are recomputed from their own captured payloads, each with a note that quotes the first figures |
 | [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md) | Count California's own snow sensors beside the federal sites | Accepted (2026-12-15); extends ADR-021, ADR-024 and ADR-117: 60 reviewed state sensors from the same federal service join the snow sites, each site says what it measures, the estimator stays and finished files are not rebuilt |
+| [ADR-178](ADR-178-map-the-river-gauges-and-open-one-card-at-a-time.md) | Map the river gauges and open one card at a time | Accepted (2026-12-22); extends ADR-136, ADR-144, ADR-145 and ADR-168: a map, one card and three tables replace a card per gauge; late readings are kept apart and dated, and take no class colour |
 | [ADR-179](ADR-179-put-the-figures-and-the-map-ahead-of-the-controls.md) | Put the figures and the map ahead of the controls | Accepted (2026-12-22); extends ADR-093, ADR-094, ADR-153 and ADR-156: one compact place row, then the figures and the map; Site options moves to the table it narrows; the storage summary gives a seven-day change of the same waters as its headline |
 
 ## Relationship to the historical journal

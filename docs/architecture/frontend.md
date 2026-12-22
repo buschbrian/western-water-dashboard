@@ -230,30 +230,41 @@ fetches `rivers.json` through `loadRivers`, whose validator refuses a rank,
 an inflow or a total on a gauge or the envelope, a band or class on a shaped
 gauge, a natural gauge's class that does not follow from its flow and band, a
 window that is not 30 consecutive days ending on the current value,
-and a notice carrying a measurement. The page opens on a summary table,
-"Flow at each gauge": one row per gauge with its flow on the newest reading
-date at three significant figures (the unit in the column heading, a late
-row with its own date) and its class in words, or "Not compared: dams
-upstream" for a shaped gauge; each row links to its card. The cards follow in
-two groups, "Compared with normal" (natural gauges) and then "Flow only: dams
-upstream" (shaped gauges), each in the payload's order. The table fits 360 px
-without scrolling; its scroller is a guard only. Each gauge is one article: its plain
+and a notice carrying a measurement.
+
+The page shows one gauge at a time (ADR-178). Under the place menus come a
+map, the chosen gauge's card, and tables that list every gauge in the place. On
+a wide screen the card holds its place beside the map and the tables; on a phone
+it follows the map. A mark, a row or a `#gauge-<station>` link chooses the
+gauge, and `openingGauge` picks the first one. `src/ui/rivers-map.ts` loads when
+its box is near the screen. `src/viz/river-classes.ts` is the one table for the
+marks and the key: a diamond is compared with normal, a circle is flow alone,
+and a late reading is hollow and has no class colour.
+
+`tableGroups` makes the tables: "Compared with normal" (natural gauges, newest
+readings first), "Flow only: dams upstream", and a closed "Flow only: late
+readings". Every row has its own day, flow at three significant figures with the
+unit in the column heading, and either the class in words or the 7-day change. A
+late class names its day. The search box filters the tables, not the map. The
+tables fit 360 px without scrolling; the scroller is a guard only.
+
+The card is one article: the gauge's plain
 name, where it is and that the river flows on toward the reviewed water
 downstream, the shaped sentence ("Dams upstream store and release water, so
 this flow is not compared with normal.") or, for a natural gauge, "Little or
 no water is stored upstream, so this flow is compared with normal for the
-date." (ADR-144), lateness, today's mean flow in cubic feet per second with
+date." (ADR-144), lateness, the newest mean flow in cubic feet per second with
 its date and review status, a natural gauge's class in words for the date with
 the normal range (p25 to p75) and its years, the median and the much-below and
-much-above lines, or why there is no comparison today; the 7-day change and the
+much-above lines, or why there is no comparison; the 7-day change and the
 window's extremes, the 30-day chart (`renderFlowChart`, hand-built SVG from
 zero, one colour from `--flow-bar`, a missing day as a gap) with every value
 in a collapsed table, the survey's station name and its monitoring-location
 page. One CSV button downloads every gauge's days. Readiness is
-`window.__riversReady`: `gauges` published, `rendered` drawn, `charts` drawn,
-`withdrawn` notices, `compared` natural gauges with a class, `failed` a fetch
-that did not answer. Each article carries `data-tier` and the id
-`gauge-<station>` the summary row links to.
+`window.__riversReady`: `gauges` published, `rendered` rows in the chosen
+place, `charts` drawn, `withdrawn` notices, `compared` natural gauges with a
+class, `late` gauges, the `selected` station, the `map` state and its `mapped`
+marks, and `failed`, a fetch that did not answer.
 
 ### The story views
 
