@@ -289,12 +289,14 @@ export function describeStorageScope(
 
 /** The seven-day change of the waters the headline totals. A steady pool's rise
  * or fall is not in the seasonal figure above it, so it is not in this one. A
- * late reading's change is for an earlier week, so it is left out as well. */
+ * late reading's change is for an earlier week, so it is left out as well, and
+ * so is a change measured over another number of days. */
 export function describeStorageWeek(rows: ScopedReservoirs, month: MonthKey | null): string | null {
   if (month !== null) return null;
   const seasonal = rows.filter(isSeasonalStorage);
   const kind = seasonal.length < rows.length ? "seasonal " : "";
-  const { measured, netAf } = weeklyStorage(seasonal.filter((row) => !row.is_stale));
+  const { measured, netAf } = weeklyStorage(seasonal.filter(
+    (row) => !row.is_stale && (row.change_7d_elapsed_days ?? 7) === 7));
   if (measured === 0) return `No ${kind}reservoir has an on-time seven-day change.`;
   const reporters = `${measured} ${kind}${measured === 1 ? "reservoir that reports" : "reservoirs that report"} every day`;
   const change = netAf === 0 ? "show no net change"
