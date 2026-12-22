@@ -1454,7 +1454,7 @@
       "station_triplet": "12452000:WA:BOR",
       "lat": 47.83472,
       "lon": -120.01276,
-      "cadence": "daily",
+      "cadence": "monthly",
       "huc6": "170200",
       "huc6_name": "Upper Columbia",
       "capacity": {
@@ -2956,7 +2956,7 @@
       "station_triplet": "12193000:WA:BOR",
       "lat": 48.54815,
       "lon": -121.74114,
-      "cadence": "daily",
+      "cadence": "monthly",
       "huc6": "171100",
       "huc6_name": "Puget Sound",
       "capacity": {
@@ -2978,7 +2978,7 @@
       "station_triplet": "12175000:WA:BOR",
       "lat": 48.73253,
       "lon": -121.0675,
-      "cadence": "daily",
+      "cadence": "monthly",
       "huc6": "171100",
       "huc6_name": "Puget Sound",
       "capacity": {
@@ -3000,7 +3000,7 @@
       "station_triplet": "12191600:WA:BOR",
       "lat": 48.649,
       "lon": -121.689,
-      "cadence": "daily",
+      "cadence": "monthly",
       "huc6": "171100",
       "huc6_name": "Puget Sound",
       "capacity": {
