@@ -22,8 +22,9 @@ import type {
 import {
   activeBaseline, baselineRowLabel, describeBaseline, FALLBACK_CHOICES
 } from "./baseline";
+import { publishedUpstream } from "../upstream-model";
 import { storageColor } from "../viz/classes";
-import { formatAcreFeet, formatDate, formatPercent } from "../viz/format";
+import { formatAcreFeet, formatDate, formatPercent, relativeWaterChange } from "../viz/format";
 import { headlineBasis, headlinePercent } from "../viz/symbols";
 
 export interface DetailRow {
@@ -111,16 +112,16 @@ function formatSignedAcreFeet(value: number | null): string {
 
 /** A movement in both absolute and relative terms, so small and large reservoirs compare. */
 export function formatChange(
-  amount: number | null, percent: number | null, since: string | null = null
+  amount: number | null, percent: number | null, since: string | null | undefined,
+  current: number | null
 ): string {
   const acreFeet = formatSignedAcreFeet(amount);
   if (acreFeet === "—") return acreFeet;
-  const relative = percent === null || !Number.isFinite(percent)
-    ? "" : ` (${percent > 0 ? "+" : ""}${formatPercent(percent)})`;
+  const relative = relativeWaterChange(percent, amount, current, since);
+  if (relative) return `${acreFeet}, ${relative}`;
   /* The reading it is a change *from*. Without it the row is a difference
    * between one named date and one the reader has to assume. */
-  const from = since ? `, since ${formatDate(since)}` : "";
-  return `${acreFeet}${relative}${from}`;
+  return since ? `${acreFeet}, since ${formatDate(since)}` : acreFeet;
 }
 
 /**
@@ -285,14 +286,30 @@ export function percentFullBasis(reservoir: Reservoir): string {
 export const MINIMUM_YEARS_FOR_PERCENTILE = 10;
 
 /**
+ * " (between 2015 and 2026)": the years a rank was taken from, from the first
+ * reading held to the reading ranked. "Between", because a year with no
+ * reading near the date is not one of them.
+ *
+ * Empty where the rank counts more years than that span holds: near the new
+ * year, an early-January reading votes with the year before it
+ * (`annual_seasonal_values`), so the first vote can precede the first reading.
+ */
+export function rankSpan(firstObs: string, asOf: string, rankOf: number | null): string {
+  const first = Number(firstObs.slice(0, 4));
+  const last = Number(asOf.slice(0, 4));
+  return first < last && (rankOf === null || rankOf <= last - first + 1)
+    ? ` (between ${first} and ${last})` : "";
+}
+
+/**
  * A position among `rankOf` years, counted from the nearer end: "Lowest of
  * 12 years", "3rd-lowest of 12 years", "2nd-highest of 12 years". "11th-lowest
  * of 12" makes the reader do the subtraction, and "1st-lowest" is not how
  * anyone says it. A middle position counts from the lowest. `rank` counts
  * from the lowest, as the pipeline publishes it.
  */
-export function rankPosition(rank: number, rankOf: number): string {
-  const years = `of ${rankOf} years`;
+export function rankPosition(rank: number, rankOf: number, span = ""): string {
+  const years = `of ${rankOf} years${span}`;
   if (rank <= 1) return `Lowest ${years}`;
   if (rank >= rankOf) return `Highest ${years}`;
   const fromTop = rankOf - rank + 1;
@@ -303,7 +320,7 @@ export function rankPosition(rank: number, rankOf: number): string {
 
 export function rankWithYears(
   percentile: number | null, years: number,
-  rank: number | null = null, rankOf: number | null = null
+  rank: number | null = null, rankOf: number | null = null, span = ""
 ): string {
   const share = formatPercent(percentile);
   if (percentile === null) return share;
@@ -311,7 +328,7 @@ export function rankWithYears(
     // The position leads either way. The percentage joins it only when the
     // sample is big enough for its steps to mean something, and never at
     // either end, where it can only repeat the position as 0% or 100%.
-    const position = rankPosition(rank, rankOf);
+    const position = rankPosition(rank, rankOf, span);
     const atAnEnd = rank <= 1 || rank >= rankOf;
     const priorYears = rankOf - 1;
     if (priorYears >= MINIMUM_YEARS_FOR_PERCENTILE && !atAnEnd) {
@@ -347,11 +364,13 @@ const SCHEDULE_NAMES: Record<string, string> = {
  * entirely (ADR-077). A screen means no set could be produced, which is
  * stated rather than shown as an empty count.
  */
-export function upstreamRows(trace: UpstreamTrace): DetailRow[] {
+export function upstreamRows(trace: UpstreamTrace, roster: readonly Reservoir[]): DetailRow[] {
   if (trace.screen != null) {
     return [{ label: "Upstream of it", value: "Not traced." }];
   }
-  const reservoirs = trace.upstream_reservoirs.length;
+  /* Published today, the count the reservoir page gives: the trace can
+   * name a reservoir withdrawn since it was taken (ADR-127). */
+  const reservoirs = publishedUpstream(trace.upstream_reservoirs, roster).length;
   const sites = trace.upstream_snow_sites.length;
   return [{
     label: "Upstream of it",
@@ -445,7 +464,7 @@ export function describeReservoir(
   baseline: BaselineId = "recent",
   choices: readonly BaselineChoice[] = FALLBACK_CHOICES,
   minimumYears = 0,
-  upstream?: UpstreamTrace,
+  upstream?: { trace: UpstreamTrace; roster: readonly Reservoir[] },
   locationRows: readonly DetailRow[] = []
 ): DetailView {
   const active = activeBaseline(reservoir, baseline, minimumYears);
@@ -488,13 +507,13 @@ export function describeReservoir(
       {
         label: changeLabel("Change in 30 days", reservoir.change_30d_elapsed_days),
         value: formatChange(reservoir.change_30d_af, reservoir.change_30d_pct,
-          reservoir.change_30d_reference_date),
+          reservoir.change_30d_reference_date, reservoir.current_storage_af),
         negative: (reservoir.change_30d_af ?? 0) < 0
       },
       {
         label: changeLabel("Change in 1 year", reservoir.change_365d_elapsed_days),
         value: formatChange(reservoir.change_365d_af, reservoir.change_365d_pct,
-          reservoir.change_365d_reference_date),
+          reservoir.change_365d_reference_date, reservoir.current_storage_af),
         negative: (reservoir.change_365d_af ?? 0) < 0
       },
       ...sinceLowRows(reservoir),
@@ -509,7 +528,8 @@ export function describeReservoir(
         label: "History rank",
         value: rankWithYears(
           reservoir.seasonal_percentile, reservoir.seasonal_sample_years,
-          reservoir.seasonal_rank ?? null, reservoir.seasonal_rank_of ?? null)
+          reservoir.seasonal_rank ?? null, reservoir.seasonal_rank_of ?? null,
+          rankSpan(reservoir.first_obs, reservoir.as_of, reservoir.seasonal_rank_of ?? null))
       },
       { label: "Reading date", value: formatDate(reservoir.as_of) },
       {
@@ -518,7 +538,7 @@ export function describeReservoir(
       },
       { label: "Measured by", value: providerName(reservoir) },
       ...locationRows,
-      ...(upstream ? upstreamRows(upstream) : [])
+      ...(upstream ? upstreamRows(upstream.trace, upstream.roster) : [])
     ],
     late: lateMessage(reservoir),
     color,
@@ -530,8 +550,9 @@ export function describeReservoir(
     note: `History rank compares this value with one value from each earlier year ` +
       `near the same date. "Third-lowest of eleven" places it among those years and ` +
       `this one. 90% means it is higher than 90% of them. The rank always uses the ` +
-      `years this site collects. Those years start in 2015, so the rank rests on a small ` +
-      `number of years and is an indication rather than a measurement. The normal value ` +
+      `years this site collects. For this reservoir they start in ` +
+      `${reservoir.first_obs.slice(0, 4)}, so the rank rests on a small number of years and is ` +
+      `an indication rather than a measurement. The normal value ` +
       `above uses the period named beside it. Storage data from the ` +
       `${providerName(reservoir)}, which can revise these values later.`
   };

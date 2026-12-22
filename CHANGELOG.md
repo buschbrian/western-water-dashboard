@@ -390,6 +390,14 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Figures that now say what they are measured against.** The normal value
+  says the share is "of normal". A change row says "1.3% more water than on"
+  a date, not "(+1.3%)", on the reservoir and lake pages, the storage map and
+  the hover cards, and gives no share where either storage is zero or less. A
+  history rank names the years it was taken from. The methods page no longer
+  says how few river gauges there are.
+- **The reservoir page's aerial image never asks a visitor to sign in**
+  (ADR-004).
 - **Three reservoirs had no county or state.** Grant Lake (Mono County,
   California), Topaz Lake (Douglas County, Nevada) and Vail Lake (Riverside
   County, California) joined the roster after the last full county build, so
@@ -430,6 +438,15 @@ carry their own `schema_version`, and the seasonal estimator carries its own
   were captured from; the week saved on Nov 23 said 129.5% of normal for Nov 22
   and now says 87.2%. Each corrected week quotes its first figures, and the
   feeds mark it as updated.
+
+- **"What is above it" counts only the reservoirs published today** (ADR-127).
+  The sentence counted every reservoir in the committed upstream trace as
+  published, so a reservoir withdrawn since the trace was taken was counted
+  twice: once in "published" and again in "N more are above it but not
+  published today". Lake Powell's page said 67 published over 65 rows. The
+  sentence, the map's "Upstream of it" row and the rows now take one count,
+  and a reservoir with no published reservoir above it still says how many
+  are not published today.
 
 - **Two false record lows are excluded** (ADR-116): Barrett's July 2024
   month-end of 1,607 acre-feet, between 32,598 and 29,306, and Box Canyon's

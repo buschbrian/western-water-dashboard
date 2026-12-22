@@ -34,6 +34,7 @@ import "@arcgis/map-components/components/arcgis-scale-bar";
 import ArcGISMap from "@arcgis/core/Map";
 import Graphic from "@arcgis/core/Graphic";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
+import { installAnonymousAuthPolicy } from "../arcgis/basemaps";
 
 export interface ReservoirImageryElement extends HTMLElement {
   map?: ArcGISMap | null | undefined;
@@ -91,6 +92,8 @@ export async function mountReservoirImagery(
   host: HTMLElement,
   options: { label: string; lon: number; lat: number }
 ): Promise<void> {
+  // A refused tile service must fail, not ask a visitor to sign in (ADR-004).
+  installAnonymousAuthPolicy();
   /* One mark, and nothing about it opens: no popup template is set, so the
      facts stay in the rows above instead of repeating over a smaller
      picture. */

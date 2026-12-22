@@ -1169,8 +1169,8 @@ function renderDetail(): void {
     setDetail(
       describeReservoir(
         reservoir, storageColor(headlinePercent(reservoir)),
-        activeBaselineId, baselineOptions, baselineMinimumYears, trace,
-        locationRows),
+        activeBaselineId, baselineOptions, baselineMinimumYears,
+        { trace, roster: published }, locationRows),
       () => downloadCsv(
         reservoirHistoryCsv(reservoir),
         reservoirCsvFilename(reservoirLabel(reservoir, inScope), publishedAt)

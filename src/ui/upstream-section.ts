@@ -6,7 +6,9 @@
 import { reservoirLabel } from "../state/selection";
 import { describeAreaSplit } from "../state/storage-summary";
 import type { Reservoir, UpstreamTrace } from "../types";
-import { GROUP_AFTER, upstreamSummary, type UpstreamGroup, type UpstreamRow } from "../upstream-model";
+import {
+  GROUP_AFTER, publishedUpstream, upstreamSummary, type UpstreamGroup, type UpstreamRow
+} from "../upstream-model";
 import { storageColor } from "../viz/classes";
 import { formatAcreFeet } from "../viz/format";
 
@@ -66,22 +68,31 @@ export function upstreamSection(
         + "when the site last asked.", "reservoir-note")
     ];
   }
-  const count = trace.upstream_reservoirs.length;
+  /* Published today, not traced: a station withdrawn since the trace was
+   * taken is in the trace and in no row below, and the storage lines count
+   * it as not published. With no row there are no storage lines, so this
+   * sentence counts it (ADR-127). */
+  const count = publishedUpstream(trace.upstream_reservoirs, roster).length;
+  const notPublished = trace.upstream_reservoirs.length - count;
   const sites = trace.upstream_snow_sites.length;
+  const unlisted = count === 0 && notPublished > 0
+    ? ` ${notPublished} reservoir${notPublished === 1 ? "" : "s"} above it `
+      + `${notPublished === 1 ? "is" : "are"} not published today.`
+    : "";
   const children: HTMLElement[] = [sectionHeading("What is above it")];
   const sentence = document.createElement("p");
   sentence.className = "reservoir-note";
   if (count === 0 && sites === 0) {
     sentence.textContent =
       "No published reservoir or snow-measuring site sits upstream of this "
-      + "one, on land that drains to it.";
+      + "one, on land that drains to it." + unlisted;
     children.push(sentence);
     return children;
   }
   sentence.textContent = `${count} published `
     + `reservoir${count === 1 ? "" : "s"} and ${sites} snow-measuring `
     + `site${sites === 1 ? "" : "s"} sit upstream of this one, on land that `
-    + "drains to it.";
+    + "drains to it." + unlisted;
   children.push(sentence);
   if (sites > 0) {
     const snowLink = document.createElement("p");
