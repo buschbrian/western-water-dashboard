@@ -245,6 +245,12 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
+- **The river-flow page opens on a map** (ADR-178, proposed). A map of the
+  gauges, one card for the gauge the reader chooses, and tables with each
+  reading's own day replace a card for every gauge. The page was about 95,000
+  pixels tall on a wide screen. Late flows have their own table, and a late
+  class says which day it was true of. Links to one gauge still work.
+
 - **ArcGIS packages 5.2.13 and Calcite 5.2.2** (2026-12-15). Charts resolve
   Calcite `light-dark()` tokens, so the 1.1.1 pin is gone, and the Calcite
   slider names its handle from its `label`, so `src/ui/slider-label.ts` is gone.

@@ -6978,15 +6978,15 @@ for (const viewport of VIEWPORTS) {
 console.log(`\n=== Lakes page: ${VIEWPORTS.length} widths`);
 
 /*
- * The river-flow page (ADR-136, ADR-144), at every width.
- *
- * What the payload published is what the page drew, one chart per gauge,
- * each shaped gauge saying why it has no comparison with normal, each
- * natural gauge saying it is compared and then either its class or why not
- * today, and every gauge linking to the survey's own page. Nothing names a gauge as an inflow or adds gauges
- * together; nothing scrolls sideways; the provider's initials stay out of
- * visible text. No number is read: the payload's own count is the oracle.
+ * The river-flow page (ADR-136, ADR-144, ADR-145, ADR-178): one table row per
+ * published gauge, natural gauges compared with normal first, late flows in
+ * their own closed table; one card for the chosen gauge; and a map that draws
+ * the same gauges. A `#gauge-` link, a row and a mark all choose a gauge.
+ * Nothing names a gauge as an inflow or adds gauges together; nothing scrolls
+ * sideways; the provider's initials stay out of visible text. No number is
+ * read: the payload's own records are the oracle.
  */
+const riverRecords = JSON.parse(await readFile(path.join(REPO_ROOT, "rivers.json"), "utf8")).gauges;
 for (const viewport of VIEWPORTS) {
   const context = await newPageContext(browser,
     { width: viewport.width, height: viewport.height });
@@ -6997,34 +6997,28 @@ for (const viewport of VIEWPORTS) {
   await tab.goto(`${URL}rivers.html`, { waitUntil: "load", timeout: 90000 });
   await tab.waitForFunction(() => window.__riversReady !== undefined,
     null, { timeout: 90000 }).catch(() => {});
+  await tab.locator(".rivers-map-host").scrollIntoViewIfNeeded().catch(() => {});
+  await tab.waitForFunction(() => ["ready", "failed"].includes(window.__riversReady?.map),
+    null, { timeout: 90000 }).catch(() => {});
   const state = await tab.evaluate(() => ({
     ready: window.__riversReady ?? null,
     busy: document.querySelector("#rivers-main")?.getAttribute("aria-busy"),
+    mapBusy: document.querySelector(".rivers-map-host")?.getAttribute("aria-busy"),
+    mapNote: document.querySelector(".rivers-map-host .chart-empty")?.textContent ?? null,
     text: document.body.innerText,
     articles: document.querySelectorAll("#rivers-main article.river[data-station]").length,
     charts: document.querySelectorAll("#rivers-main svg.flow-chart").length,
-    tiers: [...document.querySelectorAll("#rivers-main article.river[data-station]")]
-      .map((article) => ({
-        tier: article.getAttribute("data-tier"),
-        shortRecord: article.getAttribute("data-short-record") === "true",
-        short: article.querySelector(".river-short")?.textContent ?? null,
-        shaped: article.querySelector(".river-shaped")?.textContent ?? null,
-        natural: article.querySelector(".river-natural")?.textContent ?? null,
-        verdict: article.querySelector(".river-class")?.textContent ?? null,
-        withheld: article.querySelector(".river-withheld")?.textContent ?? null
-      })),
-    pageLinks: [...document.querySelectorAll("#rivers-main a[href]")]
-      .filter((link) => link.href.startsWith("https://waterdata.usgs.gov/monitoring-location/"))
-      .length,
-    /* The summary table: one row per card, in the cards' order, each row
-     * linking to its card; natural gauges before shaped ones. */
-    summary: [...document.querySelectorAll(".rivers-summary-table tbody tr")].map((row) => ({
+    /* Every gauge once: its table, its link, its day and its comparison. */
+    rows: [...document.querySelectorAll(".rivers-table tbody tr[data-station]")].map((row) => ({
+      station: row.dataset.station,
+      tier: row.dataset.tier,
+      late: row.dataset.late === "true",
+      inLateTable: row.closest("details.rivers-late") !== null,
       target: row.querySelector("a")?.getAttribute("href") ?? "",
-      tier: row.getAttribute("data-tier"),
-      comparison: row.lastElementChild?.textContent ?? ""
+      day: row.querySelector(".rivers-day")?.textContent ?? "",
+      comparison: row.dataset.tier === "natural" ? row.lastElementChild?.textContent ?? "" : null
     })),
-    cardOrder: [...document.querySelectorAll("#rivers-main article.river[data-station]")]
-      .map((article) => `#${article.id}`),
+    lateOpen: document.querySelector("details.rivers-late")?.open ?? null,
     scroll: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth
   }));
@@ -7032,41 +7026,90 @@ for (const viewport of VIEWPORTS) {
     `Rivers page (${viewport.name}): readiness ${JSON.stringify(state.ready)} `
     + `with aria-busy="${state.busy}" -- every exit clears it`);
   check(state.ready?.failed === false && state.ready?.gauges > 0
-    && state.ready?.rendered === state.ready?.gauges && state.articles === state.ready?.gauges,
+    && state.ready?.rendered === state.ready?.gauges && state.rows.length === state.ready?.gauges
+    && new Set(state.rows.map((row) => row.station)).size === state.ready?.gauges,
   `Rivers page (${viewport.name}): published ${state.ready?.gauges} gauge(s), drew `
-    + `${state.ready?.rendered}, found ${state.articles} articles`);
+    + `${state.ready?.rendered}, found ${state.rows.length} rows`);
   check(state.ready?.placeMenus === 2,
     `Rivers page (${viewport.name}): ${state.ready?.placeMenus} place menus; Where and `
     + "Drainage area are both offered (ADR-168)");
-  check(state.charts === state.articles && state.ready?.charts === state.articles,
-    `Rivers page (${viewport.name}): ${state.charts} charts for ${state.articles} gauges`);
-  const shaped = state.tiers.filter((a) => a.tier === "shaped");
-  const natural = state.tiers.filter((a) => a.tier === "natural");
-  check(shaped.length + natural.length === state.articles,
-    `Rivers page (${viewport.name}): an article has no tier`);
-  check(shaped.every((a) => a.shaped?.includes("not compared with normal")
-    && a.natural === null && a.verdict === null && a.withheld === null),
-  `Rivers page (${viewport.name}): a shaped gauge is missing why it has no normal, or shows one`);
-  check(natural.every((a) => a.natural?.includes("compared with normal") && a.shaped === null
-    && ((a.verdict !== null && /\bnormal for [A-Z][a-z]+ \d{1,2}$/i.test(a.verdict)
-      && a.withheld === null)
-      || (a.verdict === null && a.withheld?.includes("not compared with normal")))),
-  `Rivers page (${viewport.name}): a natural gauge shows neither its class nor why it has none`);
-  check(state.tiers.every((a) => (a.shortRecord && a.tier === "natural" && a.verdict !== null
-    && /fewer than the usual 30\.$/.test(a.short ?? "")) || (!a.shortRecord && a.short === null)),
-  `Rivers page (${viewport.name}): a short record does not say so beside its comparison`);
-  check(natural.filter((a) => a.verdict !== null).length === state.ready?.compared,
-    `Rivers page (${viewport.name}): ${state.ready?.compared} compared in readiness, `
-    + `${natural.filter((a) => a.verdict !== null).length} classes drawn`);
-  check(state.summary.length === state.articles
-    && state.summary.map((row) => row.target).join() === state.cardOrder.join()
-    && state.summary.every((row) => row.tier === "natural"
-      || row.comparison === "Not compared: dams upstream")
-    && /^(natural,)*(shaped,)*$/.test(state.summary.map((row) => `${row.tier},`).join("")),
-  `Rivers page (${viewport.name}): the summary table does not match the grouped cards `
-    + JSON.stringify(state.summary.slice(0, 3)));
-  check(state.pageLinks === state.articles,
-    `Rivers page (${viewport.name}): ${state.pageLinks} survey page links for ${state.articles} gauges`);
+  check(state.articles === 1 && state.charts === 1 && state.ready?.charts === 1,
+    `Rivers page (${viewport.name}): ${state.articles} cards and ${state.charts} charts; one gauge is open at a time`);
+  check(["ready", "failed"].includes(state.ready?.map) && state.mapBusy === "false"
+    && (state.ready?.map === "ready" ? state.ready?.mapped === state.ready?.rendered : state.mapNote !== null),
+  `Rivers page (${viewport.name}): map ${state.ready?.map}, ${state.ready?.mapped} marks, busy ${state.mapBusy}, note ${state.mapNote}`);
+  check(state.rows.every((row) => row.target === `#gauge-${row.station}`)
+    && /^(natural,)*(shaped,)*$/.test(state.rows.map((row) => `${row.tier},`).join("")),
+  `Rivers page (${viewport.name}): a row does not link to its gauge, or natural gauges are not first`);
+  check(state.rows.every((row) => row.late === /, late$/.test(row.day)
+    && row.inLateTable === (row.late && row.tier === "shaped"))
+    && state.rows.filter((row) => row.late).length === state.ready?.late
+    && state.lateOpen !== true,
+  `Rivers page (${viewport.name}): a late flow is not marked late in its own closed table`);
+  check(state.rows.every((row) => {
+    const gauge = riverRecords.find((entry) => entry.source_station_id === row.station);
+    if (!gauge || row.tier !== gauge.tier) return false;
+    if (gauge.tier !== "natural") return true;
+    if (!gauge.compared_with_normal) return row.comparison.startsWith("Not compared");
+    return / normal\b|^Normal\b/.test(row.comparison) && (!gauge.is_stale || / on [A-Z][a-z]{2}\s\d/.test(row.comparison))
+      && (!gauge.short_record || /years of record\)$/.test(row.comparison));
+  }), `Rivers page (${viewport.name}): a natural gauge's row does not say its class, its day or why it has none`);
+
+  /* One gauge of each kind, opened by its link. */
+  const kinds = {
+    shaped: (gauge) => gauge.tier === "shaped",
+    compared: (gauge) => gauge.compared_with_normal,
+    short: (gauge) => gauge.compared_with_normal && gauge.short_record,
+    withheld: (gauge) => gauge.tier === "natural" && !gauge.compared_with_normal,
+    late: (gauge) => gauge.is_stale
+  };
+  for (const [kind, test] of Object.entries(kinds)) {
+    const gauge = riverRecords.find(test);
+    if (!gauge) continue;
+    await tab.evaluate((id) => { window.location.hash = id; }, `#gauge-${gauge.source_station_id}`);
+    await tab.waitForFunction((id) => window.__riversReady?.selected === id
+      && document.querySelector(`article.river[data-station="${id}"]`) !== null,
+    gauge.source_station_id, { timeout: 15000 }).catch(() => {});
+    const card = await tab.evaluate(() => {
+      const article = document.querySelector("article.river[data-station]");
+      const text = (selector) => article?.querySelector(selector)?.textContent ?? null;
+      return {
+        id: article?.id ?? null, name: text("h3"), focused: document.activeElement === article?.querySelector("h3"),
+        shaped: text(".river-shaped"), natural: text(".river-natural"), verdict: text(".river-class"),
+        withheld: text(".river-withheld"), short: text(".river-short"), late: text(".detail-late"),
+        source: [...(article?.querySelectorAll("a[href]") ?? [])]
+          .filter((link) => link.href.startsWith("https://waterdata.usgs.gov/monitoring-location/")).length,
+        moreOpen: article?.querySelector("details.river-more")?.open ?? null,
+        current: document.querySelector('.rivers-table a[aria-current="true"]')?.getAttribute("href") ?? null
+      };
+    });
+    const label = `Rivers page (${viewport.name}), a ${kind} gauge: ${JSON.stringify(card)}`;
+    check(card.id === `gauge-${gauge.source_station_id}` && card.name === gauge.name && card.focused
+      && card.current === `#${card.id}` && card.source === 1 && card.moreOpen === false, label);
+    check(gauge.tier === "shaped"
+      ? card.shaped?.includes("not compared with normal") && card.natural === null
+        && card.verdict === null && card.withheld === null
+      : card.shaped === null && card.natural?.includes("compared with normal")
+        && (gauge.compared_with_normal
+          ? /\bnormal for [A-Z][a-z]+ \d{1,2}$/i.test(card.verdict ?? "") && card.withheld === null
+          : card.verdict === null && card.withheld?.includes("not compared with normal")),
+    `${label} -- the comparison, or why there is none, is wrong`);
+    check(gauge.short_record ? /fewer than the usual 30\.$/.test(card.short ?? "") : card.short === null,
+      `${label} -- a short record does not say so beside its comparison`);
+    check(gauge.is_stale ? card.late?.includes("late") : true, `${label} -- a late reading does not say so`);
+  }
+
+  /* The name filter narrows the tables and says how many it found. */
+  const named = riverRecords[0];
+  await tab.locator(".rivers-search input").fill(named.source_station_id);
+  const found = await tab.evaluate(() => ({
+    rows: [...document.querySelectorAll(".rivers-table tbody tr[data-station]")].map((row) => row.dataset.station),
+    said: document.querySelector(".rivers-matches")?.textContent ?? ""
+  }));
+  check(found.rows.join() === named.source_station_id && /matches this search/.test(found.said),
+    `Rivers page (${viewport.name}): the name filter found ${JSON.stringify(found)}`);
+  await tab.locator(".rivers-search input").fill("");
+
   check(state.text.includes("cubic feet per second"),
     `Rivers page (${viewport.name}): the flow unit is not written out`);
   check(!/\binflow\b|\btotal flow\b|combined flow/i.test(state.text),
@@ -8801,15 +8844,14 @@ async function checkRiverPlaces() {
         const shown = await tab.evaluate(() => ({
           ready: window.__riversReady,
           busy: document.querySelector("main")?.getAttribute("aria-busy"),
-          names: [...document.querySelectorAll(".rivers-group article.river")]
-            .filter((article) => !article.querySelector(".reservoir-withdrawn"))
-            .map((article) => article.querySelector("h3")?.textContent ?? ""),
-          emptyNote: [...document.querySelectorAll("p")].some((p) => /No published gauge is in this place/.test(p.textContent ?? "")),
+          names: [...document.querySelectorAll(".rivers-table tbody tr[data-station] a")]
+            .map((link) => link.textContent ?? ""),
+          emptyNote: [...document.querySelectorAll("p:not([hidden])")].some((p) => /No published gauge is in this place/.test(p.textContent ?? "")),
           search: window.location.search,
           scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
-          /* Each card keeps its figures and source behind one closed
-           * disclosure, so 142 gauges stay a readable page on a phone. */
-          collapsed: [...document.querySelectorAll(".rivers-group article.river[data-station]")]
+          /* The open card keeps its figures and source behind one closed
+           * disclosure (ADR-178). */
+          collapsed: [...document.querySelectorAll("article.river[data-station]")]
             .every((article) => {
               const more = article.querySelector("details.river-more");
               return more !== null && !more.open && more.querySelector(".river-status") !== null

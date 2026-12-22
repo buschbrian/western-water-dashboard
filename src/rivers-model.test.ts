@@ -5,9 +5,10 @@ import {
 } from "./data/river-fixture";
 import {
   NATURAL_SENTENCE, SHAPED_SENTENCE, SHAPED_SUMMARY, approvalText, calendarDay, describeGauge,
-  formatFlow, formatFlowFigures, gaugeAnchor, groupGauges, lateMessage, riversCsv,
-  riversCsvFilename, shortRecordSentence, summaryDate, summaryFlowHeading, summaryRow,
-  whereSentence, withdrawnSentence, drainageHasGauge, gaugeInPlace, orderGauges, placeCountSentence
+  drainageHasGauge, formatFlow, formatFlowFigures, freshnessSentence, gaugeAnchor, gaugeBounds,
+  gaugeInPlace, gaugeMapLines, gaugeMatches, groupGauges, lateMessage, openingGauge, orderGauges,
+  placeCountSentence, riversCsv, riversCsvFilename, shortRecordSentence, summaryDate, tableGroups,
+  tableRow, whereSentence, withdrawnSentence
 } from "./rivers-model";
 import type { RiverGauge } from "./types";
 
@@ -164,27 +165,68 @@ describe("river model", () => {
     expect(groups.shaped).toEqual([shapedA, shapedB]);
   });
 
-  it("summarises each gauge in one row that links to its card", () => {
-    const shaped = riverGauge({ current_cfs: 3921.4 });
-    const natural = naturalRiverGauge({ current_cfs: 15.44 });
-    const date = summaryDate([shaped, natural]);
-    expect(summaryFlowHeading(date)).toMatch(/^Flow on [A-Z][a-z]{2} \d{1,2}$/);
-    expect(summaryRow(shaped, date)).toMatchObject({
-      anchor: gaugeAnchor(shaped), flow: "3,921", comparison: SHAPED_SUMMARY });
-    expect(summaryRow(natural, date)).toMatchObject({ flow: "15.4", comparison: "Normal" });
+  it("gives each gauge one row that links to its card and carries its own day", () => {
+    const shaped = riverGauge({ current_cfs: 3921.4, change_7d_cfs: -70.26, as_of: "2026-10-26" });
+    const natural = naturalRiverGauge({ current_cfs: 15.44, change_7d_cfs: 0 });
+    expect(tableRow(shaped)).toMatchObject({ anchor: gaugeAnchor(shaped), flow: "3,921",
+      change: "−70.3", day: "Oct 26", late: false, comparison: SHAPED_SUMMARY });
+    expect(tableRow(natural)).toMatchObject({ flow: "15.4", change: "0", comparison: "Normal" });
+    expect(tableRow(riverGauge({ change_7d_cfs: 12 })).change).toBe("+12");
+    expect(tableRow(riverGauge({ change_7d_cfs: null })).change).toBe("No value");
     const short = { ...natural, short_record: true,
       normal_band: riverBand(natural.as_of, { years: 22 }) } as typeof natural;
-    expect(summaryRow(short, date).comparison).toBe("Normal (22 years of record)");
-    expect(summaryRow(naturalRiverGauge({}, "ten_years_or_fewer"), date).comparison)
+    expect(tableRow(short).comparison).toBe("Normal (22 years of record)");
+    expect(tableRow(naturalRiverGauge({}, "ten_years_or_fewer")).comparison)
       .toBe("Not compared: 10 years of record or fewer");
   });
 
-  it("dates a row whose reading is older than the column's", () => {
-    const late = riverGauge({ as_of: "2026-10-24", current_cfs: 101 });
-    const row = summaryRow(late, "2026-10-26");
-    expect(row.flow).toBe("101 on Oct 24");
+  it("says which day a late reading and its class belong to (ADR-178)", () => {
+    const late = naturalRiverGauge({ as_of: "2026-10-04", is_stale: true, days_stale: 22 });
+    expect(tableRow(late)).toMatchObject({ day: "Oct 4, late", comparison: "Normal on Oct 4",
+      late: true });
+    expect(gaugeMapLines(late)).toEqual([
+      expect.stringMatching(/cubic feet per second on Oct 4, 2026$/), "Normal on Oct 4",
+      "This reading is late by 22 days."]);
     expect(summaryDate([late, riverGauge({ as_of: "2026-10-26" })])).toBe("2026-10-26");
     expect(summaryDate([])).toBeNull();
+  });
+
+  it("keeps late flows out of the newest table, and never drops a gauge", () => {
+    const old = { is_stale: true, days_stale: 9 };
+    const gauges: RiverGauge[] = [
+      riverGauge({ source_station_id: "late", ...old }), naturalRiverGauge({ source_station_id: "n-late", ...old }),
+      riverGauge({ source_station_id: "new" }), naturalRiverGauge({ source_station_id: "n-new" })
+    ];
+    const ids = (rows: RiverGauge[]) => rows.map((gauge) => gauge.source_station_id);
+    const tables = tableGroups(gauges);
+    expect(ids(tables.natural)).toEqual(["n-new", "n-late"]);
+    expect(ids(tables.newest)).toEqual(["new"]);
+    expect(ids(tables.late)).toEqual(["late"]);
+    expect(openingGauge(gauges)?.source_station_id).toBe("n-new");
+    expect(openingGauge(gauges.slice(0, 3))?.source_station_id).toBe("new");
+    expect(openingGauge(gauges.slice(0, 2))?.source_station_id).toBe("late");
+    expect(openingGauge([])).toBeNull();
+  });
+
+  it("finds a gauge by name, station number or subbasin, whatever the word order", () => {
+    const gauge = riverGauge({ name: "San Juan River near Bluff", source_station_id: "09379500",
+      huc8_name: "Lower San Juan-Four Corners" });
+    for (const query of ["bluff", "Bluff san juan", "093795", "four corners"]) {
+      expect(gaugeMatches(gauge, query)).toBe(true);
+    }
+    expect(gaugeMatches(gauge, "bluff green")).toBe(false);
+  });
+
+  it("frames every gauge with room, and one gauge on the country around it", () => {
+    const [[west, south], [east, north]] = gaugeBounds([
+      riverGauge({ lon: -114, lat: 33 }), riverGauge({ lon: -106, lat: 41 })])!;
+    expect(west).toBeLessThan(-114);
+    expect(south).toBeLessThan(33);
+    expect(east).toBeGreaterThan(-106);
+    expect(north).toBeGreaterThan(41);
+    const [[left], [right]] = gaugeBounds([riverGauge({ lon: -110, lat: 38 })])!;
+    expect(right - left).toBeCloseTo(1);
+    expect(gaugeBounds([])).toBeNull();
   });
 });
 
@@ -214,5 +256,14 @@ describe("the river page's place filter (ADR-168)", () => {
   it("says how many gauges it shows", () => {
     expect(placeCountSentence(3, 3, ["Utah"])).toBe("This page covers 3 reviewed gauges in Utah.");
     expect(placeCountSentence(1, 3, ["Utah"])).toBe("This page shows 1 of 3 reviewed gauges in Utah.");
+  });
+
+  it("says how new the readings are, and how many are late", () => {
+    const current = riverGauge({ as_of: "2026-10-26" });
+    const late = riverGauge({ as_of: "2026-10-04", is_stale: true, days_stale: 22 });
+    expect(freshnessSentence([current])).toBe("The newest reading is from Oct 26, 2026.");
+    expect(freshnessSentence([current, late])).toMatch(/One gauge has a late reading\.$/);
+    expect(freshnessSentence([current, late, late])).toMatch(/2 gauges have late readings\.$/);
+    expect(freshnessSentence([])).toBe("");
   });
 });

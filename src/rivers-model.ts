@@ -279,18 +279,31 @@ export function describeGauge(gauge: RiverGauge): RiverView {
   };
 }
 
-/** One row of the summary table above the cards. */
-export interface RiverSummaryRow {
+/** One row of the gauge tables (ADR-178). */
+export interface RiverTableRow {
   station: string;
-  /** The id of the gauge's card, which the row links to. */
+  /** The id the gauge's card takes, which the row links to. */
   anchor: string;
   name: string;
+  state: string;
   flow: string;
+  change: string;
+  /** The reading's own day, "Nov 4, late" when it is late. */
+  day: string;
   comparison: string;
   tier: RiverGauge["tier"];
+  late: boolean;
 }
 
-/** The two groups the cards are shown in, natural gauges first. */
+/** The three tables: gauges compared with normal, newest readings first;
+ * then flow alone, with late readings kept apart from current ones. */
+export interface RiverTables {
+  natural: RiverGauge[];
+  newest: RiverGauge[];
+  late: RiverGauge[];
+}
+
+/** The two tiers the page tells apart, natural gauges first. */
 export interface RiverGroups {
   natural: RiverGauge[];
   shaped: RiverGauge[];
@@ -298,7 +311,10 @@ export interface RiverGroups {
 
 export const NATURAL_GROUP_HEADING = "Compared with normal";
 export const SHAPED_GROUP_HEADING = "Flow only: dams upstream";
+export const LATE_GROUP_HEADING = "Flow only: late readings";
 export const SHAPED_SUMMARY = "Not compared: dams upstream";
+export const SHAPED_GROUP_SENTENCE =
+  "Dams upstream store and release water, so these flows are not compared with normal.";
 
 export function gaugeAnchor(gauge: RiverGauge): string {
   return `gauge-${gauge.source_station_id}`;
@@ -312,39 +328,103 @@ export function groupGauges(gauges: readonly RiverGauge[]): RiverGroups {
   };
 }
 
-/** The newest reading date of any gauge: the date the flow column names. */
+/** The gauges of each table. A late reading is weeks old in some rows, so it
+ * is never mixed with the newest ones (ADR-178). */
+export function tableGroups(gauges: readonly RiverGauge[]): RiverTables {
+  const { natural, shaped } = groupGauges(gauges);
+  return {
+    natural: [...natural.filter((gauge) => !gauge.is_stale),
+      ...natural.filter((gauge) => gauge.is_stale)],
+    newest: shaped.filter((gauge) => !gauge.is_stale),
+    late: shaped.filter((gauge) => gauge.is_stale)
+  };
+}
+
+/** The gauge the page opens on: the first compared with normal on a current
+ * reading, then any current reading, then the first there is. */
+export function openingGauge(gauges: readonly RiverGauge[]): RiverGauge | null {
+  return gauges.find((gauge) => gauge.compared_with_normal && !gauge.is_stale)
+    ?? gauges.find((gauge) => !gauge.is_stale) ?? gauges[0] ?? null;
+}
+
+/** Does this gauge answer the search? Every word must be in its name, the
+ * survey's name, its station number or its subbasin. */
+export function gaugeMatches(gauge: RiverGauge, query: string): boolean {
+  const text = [gauge.name, gauge.usgs_name, gauge.source_station_id, gauge.huc8_name]
+    .join(" ").toLowerCase();
+  return query.toLowerCase().split(/\s+/).every((word) => text.includes(word));
+}
+
+/** The newest reading date of any gauge. */
 export function summaryDate(gauges: readonly RiverGauge[]): string | null {
   return gauges.reduce<string | null>((newest, gauge) =>
     newest === null || gauge.as_of > newest ? gauge.as_of : newest, null);
-}
-
-export function summaryFlowHeading(date: string | null): string {
-  return date === null ? "Flow" : `Flow on ${formatShortDate(date)}`;
 }
 
 function summaryComparison(gauge: RiverGauge): string {
   if (gauge.tier !== "natural") return SHAPED_SUMMARY;
   if (gauge.compared_with_normal) {
     const qualifier = gauge.short_record ? ` (${gauge.normal_band.years} years of record)` : "";
-    return FLOW_CLASS_WORDS[gauge.flow_class] + qualifier;
+    /* The band is the normal for the reading's own day, so a late class says
+     * which day it was true of (ADR-178). */
+    const day = gauge.is_stale ? ` on ${formatShortDate(gauge.as_of)}` : "";
+    return FLOW_CLASS_WORDS[gauge.flow_class] + day + qualifier;
   }
   return gauge.normal_withheld === "ten_years_or_fewer"
     ? "Not compared: 10 years of record or fewer"
     : "Not compared: no normal for this date";
 }
 
-/** A gauge's row: the flow at three significant figures, with its own date
- * when it is older than the column's. */
-export function summaryRow(gauge: RiverGauge, date: string | null): RiverSummaryRow {
-  const flow = formatFlowFigures(gauge.current_cfs);
+/** A change at three significant figures with its sign (ADR-145's rounding). */
+function changeFigures(value: number | null): string {
+  if (value === null) return "No value";
+  const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+  return `${sign}${formatFlowFigures(Math.abs(value))}`;
+}
+
+/** A gauge's row: flow and change at three significant figures, and the day
+ * the reading is from, on every row. */
+export function tableRow(gauge: RiverGauge): RiverTableRow {
+  const day = formatShortDate(gauge.as_of);
   return {
     station: gauge.source_station_id,
     anchor: gaugeAnchor(gauge),
     name: gauge.name,
-    flow: date !== null && gauge.as_of !== date ? `${flow} on ${formatShortDate(gauge.as_of)}` : flow,
+    state: gauge.state,
+    flow: formatFlowFigures(gauge.current_cfs),
+    change: changeFigures(gauge.change_7d_cfs),
+    day: gauge.is_stale ? `${day}, late` : day,
     comparison: summaryComparison(gauge),
-    tier: gauge.tier
+    tier: gauge.tier,
+    late: gauge.is_stale
   };
+}
+
+/** The lines the map says about a gauge under the pointer. */
+export function gaugeMapLines(gauge: RiverGauge): string[] {
+  const late = lateMessage(gauge);
+  return [
+    `${cfsText(gauge.current_cfs)} on ${formatDate(gauge.as_of)}`,
+    summaryComparison(gauge),
+    ...(late ? [late] : [])
+  ];
+}
+
+/** The box around a set of gauges with room at its edges, never smaller than
+ * a degree, so one gauge still opens on the country around it. */
+export function gaugeBounds(gauges: readonly RiverGauge[]):
+[[number, number], [number, number]] | null {
+  if (gauges.length === 0) return null;
+  const lons = gauges.map((gauge) => gauge.lon);
+  const lats = gauges.map((gauge) => gauge.lat);
+  const pad = (low: number, high: number): [number, number] => {
+    const middle = (low + high) / 2;
+    const half = Math.max(0.5, ((high - low) / 2) * 1.12);
+    return [middle - half, middle + half];
+  };
+  const [west, east] = pad(Math.min(...lons), Math.max(...lons));
+  const [south, north] = pad(Math.min(...lats), Math.max(...lats));
+  return [[west, south], [east, north]];
 }
 
 /** What the page says about a gauge the payload withdrew (ADR-056). */
@@ -414,8 +494,20 @@ export function drainageHasGauge(code: string, gauges: readonly RiverGauge[],
 /** The sentence above the list: how many gauges the reader is looking at. */
 export function placeCountSentence(shown: number, total: number,
   states: readonly string[]): string {
-  const where = states.length ? ` in ${states.join(", ")}` : "";
+  const where = states.length
+    ? ` in ${new Intl.ListFormat("en-US").format(states)}` : "";
   return shown === total
     ? `This page covers ${total} reviewed gauges${where}.`
     : `This page shows ${shown} of ${total} reviewed gauges${where}.`;
+}
+
+/** How current the gauges in view are: the newest day, and how many are late. */
+export function freshnessSentence(gauges: readonly RiverGauge[]): string {
+  const date = summaryDate(gauges);
+  if (date === null) return "";
+  const late = gauges.filter((gauge) => gauge.is_stale).length;
+  const newest = `The newest reading is from ${formatDate(date)}.`;
+  if (late === 0) return newest;
+  return late === 1 ? `${newest} One gauge has a late reading.`
+    : `${newest} ${late.toLocaleString("en-US")} gauges have late readings.`;
 }
