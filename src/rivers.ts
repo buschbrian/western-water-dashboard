@@ -30,6 +30,7 @@ import type { RiverPlace, RiverRow } from "./rivers-model";
 import { createDrainageMenu, createWhereMenu } from "./ui/where-control";
 import type { RiverFlowClass, RiverGauge, RiverPayload } from "./types";
 import { setupPlaceChooser } from "./ui/opening-splash";
+import { updatePageLinks } from "./ui/page-header";
 import { setupPlaceSearch } from "./ui/place-search";
 import { riversTemplate } from "./ui/rivers-template";
 import type { RiversMapController } from "./ui/rivers-map";
@@ -290,8 +291,9 @@ interface RiversView {
 }
 
 function stationFromHash(gauges: readonly RiverGauge[]): string | null {
-  /* Not decoded: an anchor is plain text, and a malformed escape would throw. */
-  const id = window.location.hash.slice(1);
+  let id = window.location.hash.slice(1);
+  /* A malformed escape throws, and then the anchor is read as written. */
+  try { id = decodeURIComponent(id); } catch { /* as written */ }
   return gauges.find((gauge) => gaugeAnchor(gauge) === id)?.source_station_id ?? null;
 }
 
@@ -410,6 +412,8 @@ function buildView(payload: RiverPayload, placeMenus: number,
     };
     add("rivers-natural", NATURAL_GROUP_HEADING, natural, "normal", null);
     add("rivers-newest", SHAPED_GROUP_HEADING, newest, "change", SHAPED_GROUP_SENTENCE);
+    /* With no newest flow, the late table is the first one that needs the reason. */
+    if (newest.length === 0 && late.length > 0) children.push(note(SHAPED_GROUP_SENTENCE));
     if (late.length > 0) {
       const details = document.createElement("details");
       details.className = "rivers-group rivers-late";
@@ -578,6 +582,7 @@ async function run(): Promise<void> {
     let view: RiversView | null = null;
     const controls = placeControls(payload, rosters, start, (place) => {
       writePlace(place);
+      updatePageLinks(window.location.search);
       view?.setPlace(place);
     });
     view = buildView(payload, controls.count, controls.element);

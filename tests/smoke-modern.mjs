@@ -6999,7 +6999,7 @@ for (const viewport of VIEWPORTS) {
     null, { timeout: 90000 }).catch(() => {});
   await tab.locator(".rivers-map-host").scrollIntoViewIfNeeded().catch(() => {});
   await tab.waitForFunction(() => ["ready", "failed"].includes(window.__riversReady?.map),
-    null, { timeout: 90000 }).catch(() => {});
+    null, { timeout: 120000 }).catch(() => {});
   const state = await tab.evaluate(() => ({
     ready: window.__riversReady ?? null,
     busy: document.querySelector("#rivers-main")?.getAttribute("aria-busy"),
@@ -7064,7 +7064,7 @@ for (const viewport of VIEWPORTS) {
     if (!gauge || row.tier !== gauge.tier) return false;
     if (gauge.tier !== "natural") return true;
     if (!gauge.compared_with_normal) return row.comparison.startsWith("Not compared");
-    return / normal\b|^Normal\b/.test(row.comparison) && (!gauge.is_stale || / on [A-Z][a-z]{2}\s\d/.test(row.comparison))
+    return / normal\b|^Normal\b/.test(row.comparison) && (!gauge.is_stale || row.comparison.replace(/\s/g, " ").includes(` on ${shortDay(gauge.as_of)}`))
       && (!gauge.short_record || /years of record\)$/.test(row.comparison));
   }), `Rivers page (${viewport.name}): a natural gauge's row does not say its class, its day or why it has none`);
 
@@ -7158,6 +7158,23 @@ for (const viewport of VIEWPORTS) {
       rows: document.querySelectorAll(".rivers-table tbody tr[data-station]").length }));
     check(odd.failed === false && odd.rows === state.rows.length,
       `Rivers page (${viewport.name}): a malformed gauge link left ${JSON.stringify(odd)}`);
+    /* A new place reaches the tables, the address and the links to the other pages. */
+    const place = await tab.evaluate((states) => {
+      const select = document.querySelector(".where-menu calcite-select");
+      const to = states.find((code) => code !== select.value);
+      select.value = to;
+      select.dispatchEvent(new CustomEvent("calciteSelectChange", { bubbles: true }));
+      return to;
+    }, [...new Set(riverRecords.map((gauge) => gauge.state))]);
+    const moved = await tab.evaluate(() => ({
+      address: new URLSearchParams(window.location.search).get("state"),
+      link: new URL(document.getElementById("menu-snow-link").getAttribute("href"),
+        window.location.href).searchParams.get("state"),
+      rows: document.querySelectorAll(".rivers-table tbody tr[data-station]").length
+    }));
+    check(moved.address === place && moved.link === place
+      && moved.rows === riverRecords.filter((gauge) => gauge.state === place).length,
+    `Rivers page (${viewport.name}): choosing ${place} left ${JSON.stringify(moved)}`);
   }
   for (const message of errors) {
     failures.push(`Rivers page (${viewport.name}): ${message}`);

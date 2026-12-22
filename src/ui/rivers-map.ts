@@ -92,6 +92,8 @@ export async function createRiversMap(
   element.map = map;
 
   let chosen: string | null = null;
+  /* A click's answer counts only if nothing was chosen while it was awaited. */
+  let request = 0;
   let shown = new Set(start.map((gauge) => gauge.source_station_id));
   const applyVisibility = (): void => {
     for (const [station, graphic] of graphics) graphic.visible = shown.has(station);
@@ -122,9 +124,10 @@ export async function createRiversMap(
   element.addEventListener("arcgisViewClick", (event) => {
     const point = eventPoint(event);
     if (!point) return;
+    const asked = ++request;
     void element.hitTest(point, { include: [layer] }).then(({ results }) => {
       const found = gaugeOf(results);
-      if (found) onSelect(found.gauge.source_station_id);
+      if (found && asked === request) onSelect(found.gauge.source_station_id);
     });
   });
 
@@ -139,6 +142,7 @@ export async function createRiversMap(
     get mapped() { return shown.size; },
     get viewReady() { return Boolean(element.view?.ready); },
     show(next) {
+      request += 1;
       shown = new Set(next.map((gauge) => gauge.source_station_id));
       applyVisibility();
       hover.clear();
@@ -149,6 +153,7 @@ export async function createRiversMap(
       void Promise.resolve(view.goTo(bounds, { animate })).catch(() => undefined);
     },
     select(station) {
+      request += 1;
       if (chosen === station) return;
       const before = chosen === null ? undefined : graphics.get(chosen);
       if (before) before.symbol = symbol(byStation.get(chosen!)!, false) as never;
