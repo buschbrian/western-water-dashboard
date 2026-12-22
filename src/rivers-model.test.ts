@@ -200,6 +200,12 @@ describe("river model", () => {
     const ids = (rows: RiverGauge[]) => rows.map((gauge) => gauge.source_station_id);
     const tables = tableGroups(gauges);
     expect(ids(tables.natural)).toEqual(["n-new", "n-late"]);
+    /* Newest day first inside each half, whatever order the payload has. */
+    const day = (id: string, as_of: string, is_stale: boolean): RiverGauge =>
+      naturalRiverGauge({ source_station_id: id, as_of, is_stale });
+    expect(ids(tableGroups([day("a", "2026-12-01", true), day("b", "2026-12-09", true),
+      day("c", "2026-12-18", false), day("d", "2026-12-20", false)]).natural))
+      .toEqual(["d", "c", "b", "a"]);
     expect(ids(tables.newest)).toEqual(["new"]);
     expect(ids(tables.late)).toEqual(["late"]);
     expect(openingGauge(gauges)?.source_station_id).toBe("n-new");

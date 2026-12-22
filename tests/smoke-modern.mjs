@@ -7041,8 +7041,21 @@ for (const viewport of VIEWPORTS) {
   check(state.rows.every((row) => row.target === `#gauge-${row.station}`)
     && /^(natural,)*(shaped,)*$/.test(state.rows.map((row) => `${row.tier},`).join("")),
   `Rivers page (${viewport.name}): a row does not link to its gauge, or natural gauges are not first`);
-  check(state.rows.every((row) => row.late === /, late$/.test(row.day)
-    && row.inLateTable === (row.late && row.tier === "shaped"))
+  const shortDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US",
+    { month: "short", day: "numeric", timeZone: "UTC" });
+  const recordOf = (row) => riverRecords.find((entry) => entry.source_station_id === row.station);
+  /* Each row against its own published record, not against itself. */
+  const wrongDay = state.rows.find((row) => {
+    const gauge = recordOf(row);
+    return !gauge || row.late !== gauge.is_stale || row.day.replace(/\s/g, " ")
+      !== shortDay(gauge.as_of) + (gauge.is_stale ? ", late" : "");
+  });
+  check(!wrongDay, `Rivers page (${viewport.name}): a row does not give its reading's own day: ${JSON.stringify(wrongDay)}`);
+  const naturalDays = state.rows.filter((row) => row.tier === "natural").map((row) => recordOf(row))
+    .map((gauge) => `${gauge?.is_stale ? 0 : 1} ${gauge?.as_of}`);
+  check(naturalDays.join() === [...naturalDays].sort().reverse().join(),
+    `Rivers page (${viewport.name}): the compared gauges are not newest first: ${naturalDays}`);
+  check(state.rows.every((row) => row.inLateTable === (row.late && row.tier === "shaped"))
     && state.rows.filter((row) => row.late).length === state.ready?.late
     && state.lateOpen !== true,
   `Rivers page (${viewport.name}): a late flow is not marked late in its own closed table`);
@@ -7120,6 +7133,29 @@ for (const viewport of VIEWPORTS) {
   const retired = RETIRED_TERMS.exec(visible);
   check(retired === null,
     `Rivers page (${viewport.name}): visible text uses a retired term: "${retired?.[0]}"`);
+  /* A table scrolls in its own box, so the page's width cannot show one that
+   * does not fit. */
+  const tableWidths = await tab.evaluate(() => {
+    const late = document.querySelector("details.rivers-late");
+    if (late) late.open = true;
+    const widths = [...document.querySelectorAll(".rivers-table-scroll")]
+      .map((box) => [box.scrollWidth, box.clientWidth]);
+    if (late) late.open = false;
+    return widths;
+  });
+  check(tableWidths.every(([content, box]) => content <= box + 1),
+    `Rivers page (${viewport.name}): a table scrolls sideways ${JSON.stringify(tableWidths)}`);
+  /* A malformed fragment is not a gauge, and never takes the page down. */
+  if (viewport.logic) {
+    await tab.evaluate(() => { window.location.hash = "#gauge-%"; });
+    await tab.reload({ waitUntil: "load" });
+    await tab.waitForFunction(() => window.__riversReady !== undefined,
+      null, { timeout: 90000 }).catch(() => {});
+    const odd = await tab.evaluate(() => ({ failed: window.__riversReady?.failed,
+      rows: document.querySelectorAll(".rivers-table tbody tr[data-station]").length }));
+    check(odd.failed === false && odd.rows === state.rows.length,
+      `Rivers page (${viewport.name}): a malformed gauge link left ${JSON.stringify(odd)}`);
+  }
   await checkAccessibility(tab, check, `Rivers page (${viewport.name})`);
   await tab.screenshot({ path: `screenshots/rivers-${viewport.name}.png`, fullPage: true });
   for (const message of errors) {

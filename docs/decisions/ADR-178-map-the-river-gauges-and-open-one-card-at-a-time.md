@@ -36,7 +36,7 @@ has its own day, and "late" is written after a late one. A late class names its
 day: "Much above normal on Nov 4".
 
 **The marks.** A diamond is a gauge compared with normal; a circle is flow
-alone. Only a current comparison has a class colour, from the soil map's
+alone, which includes a natural gauge whose comparison is withheld. Only a current comparison has a class colour, from the soil map's
 past-years table (ADR-169), drier brown to wetter blue. Flow alone is one slate.
 A late reading is hollow in the storage map's late colour and never takes a
 class colour. Three sizes show flow under 100, 100 to 1,000, and over 1,000
@@ -46,8 +46,11 @@ cubic feet per second.
 place of a column that said "Not compared: dams upstream" on every row. The
 sentence is said once above the table.
 
-**The map loads near the screen**, after the tables, and its failure leaves a
-note and the tables.
+**The map loads near the screen**, after the tables. If its code, its background
+chain or its view does not finish in time, the page shows a note and the tables.
+
+**A choice replaces the address, as the place menus do.** It does not add a
+step to the browser's history, so Back leaves the page.
 
 ## Rejected alternatives
 

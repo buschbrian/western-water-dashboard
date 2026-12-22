@@ -16,7 +16,7 @@ describe("river map marks (ADR-178)", () => {
     expect(riverMark(naturalRiverGauge())).toMatchObject({ shape: "diamond", fill: RIVER_CLASS_COLORS.normal });
     expect(riverMark(riverGauge())).toMatchObject({ shape: "circle", fill: FLOW_ONLY_COLOR });
     expect(riverMark(naturalRiverGauge({}, "percentile_missing"))).toMatchObject({
-      shape: "diamond", fill: FLOW_ONLY_COLOR });
+      shape: "circle", fill: FLOW_ONLY_COLOR });
     expect(Object.values(RIVER_CLASS_COLORS)).not.toContain(FLOW_ONLY_COLOR);
   });
 
@@ -28,7 +28,7 @@ describe("river map marks (ADR-178)", () => {
   });
 
   it("sizes a mark by its flow alone", () => {
-    const px = [0, 99.9, 100, 999, 1000, 50000].map((current_cfs) => riverMark(riverGauge({ current_cfs })).px);
+    const px = [0, 99.9, 100, 1000, 1000.1, 50000].map((current_cfs) => riverMark(riverGauge({ current_cfs })).px);
     const [small, middle, large] = RIVER_SIZES.map((row) => row.px);
     expect(px).toEqual([small, small, middle, middle, large, large]);
   });

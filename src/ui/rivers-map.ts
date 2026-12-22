@@ -16,7 +16,7 @@ import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import { gaugeBounds, gaugeMapLines } from "../rivers-model";
 import type { RiverGauge } from "../types";
 import { mapExtentFromBox } from "../viz/extent";
-import { RIVER_INK, riverMark } from "../viz/river-classes";
+import { LATE_FILL_ALPHA, RIVER_INK, riverMark } from "../viz/river-classes";
 import type { GraphicHit } from "./hit";
 import { eventPoint, wireMapHover } from "./map-hover";
 import { followThemeBasemap } from "./theme-basemap";
@@ -37,8 +37,9 @@ function symbol(gauge: RiverGauge, selected: boolean): unknown {
     type: "simple-marker",
     style: mark.shape,
     size: mark.px + (mark.shape === "diamond" ? 4 : 0) + (selected ? 6 : 0),
-    color: mark.fill === null ? hexRgba("#ffffff", 0.55) : hexRgba(mark.fill, 0.95),
-    outline: selected ? { color: RIVER_INK, width: 3 }
+    color: mark.fill === null ? hexRgba("#ffffff", LATE_FILL_ALPHA) : hexRgba(mark.fill, 0.95),
+    /* A chosen late mark keeps its late colour: larger and heavier says chosen. */
+    outline: selected ? { color: mark.fill === null ? mark.ring : RIVER_INK, width: 3.5 }
       : { color: mark.ring, width: mark.fill === null ? 1.8 : 0.9 }
   };
 }

@@ -35,7 +35,7 @@ import { riversTemplate } from "./ui/rivers-template";
 import type { RiversMapController } from "./ui/rivers-map";
 import { wireTheme } from "./ui/theme";
 import { renderFlowChart, renderFlowTable } from "./viz/flow-chart";
-import { FLOW_ONLY_COLOR, RIVER_CLASS_COLORS, RIVER_INK, RIVER_LATE_COLOR, RIVER_SIZES } from "./viz/river-classes";
+import { FLOW_ONLY_COLOR, LATE_FILL_ALPHA, RIVER_CLASS_COLORS, RIVER_INK, RIVER_LATE_COLOR, RIVER_SIZES } from "./viz/river-classes";
 import "./styles/rivers.css";
 
 setCalciteAssetPath(new URL(/* @vite-ignore */ "../", import.meta.url).href);
@@ -252,7 +252,7 @@ function mapKey(): HTMLElement {
     const li = document.createElement("li");
     const mark = document.createElement("span");
     mark.className = `rivers-mark rivers-mark-${shape}`;
-    mark.style.setProperty("--mark-fill", fill ?? "transparent");
+    mark.style.setProperty("--mark-fill", fill ?? `rgb(255 255 255 / ${LATE_FILL_ALPHA})`);
     mark.style.setProperty("--mark-ring", ring);
     mark.style.setProperty("--mark-size", `${px}px`);
     mark.setAttribute("aria-hidden", "true");
@@ -270,13 +270,17 @@ function mapKey(): HTMLElement {
   group("Compared with normal for the day", (Object.keys(FLOW_CLASS_WORDS) as RiverFlowClass[])
     .map((id) => item(FLOW_CLASS_WORDS[id], "diamond", RIVER_CLASS_COLORS[id], RIVER_INK)));
   group("Other marks", [
-    item("Flow only: dams upstream", "circle", FLOW_ONLY_COLOR, "#ffffff"),
+    item("Flow only: not compared with normal", "circle", FLOW_ONLY_COLOR, "#ffffff"),
     item("Late reading", "circle", null, RIVER_LATE_COLOR)
   ]);
   group("Flow, in cubic feet per second", RIVER_SIZES.map((row) =>
     item(row.label, "circle", FLOW_ONLY_COLOR, "#ffffff", row.px + 2)));
   return key;
 }
+
+/** How long the map's code may take to arrive. The background and the view
+ * have deadlines of their own. */
+const MAP_CODE_TIMEOUT_MS = 60000;
 
 interface RiversView {
   /** Show the gauges in a place: count, tables, map and card. */
@@ -286,7 +290,8 @@ interface RiversView {
 }
 
 function stationFromHash(gauges: readonly RiverGauge[]): string | null {
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  /* Not decoded: an anchor is plain text, and a malformed escape would throw. */
+  const id = window.location.hash.slice(1);
   return gauges.find((gauge) => gaugeAnchor(gauge) === id)?.source_station_id ?? null;
 }
 
@@ -424,14 +429,18 @@ function buildView(payload: RiverPayload, placeMenus: number,
   const startMap = async (): Promise<void> => {
     finish({ map: "loading" });
     try {
-      const [{ installAnonymousAuthPolicy }, { createRiversMap }] = await Promise.all([
-        import("./arcgis/basemaps"), import("./ui/rivers-map")
+      const [{ installAnonymousAuthPolicy }, { createRiversMap }] = await Promise.race([
+        Promise.all([import("./arcgis/basemaps"), import("./ui/rivers-map")]),
+        new Promise<never>((_, reject) => setTimeout(
+          () => reject(new Error("the map's code did not arrive in time")), MAP_CODE_TIMEOUT_MS))
       ]);
       /* Before any map or basemap exists: a 401 must fail, never ask a
        * visitor to sign in (src/arcgis/auth.ts). */
       installAnonymousAuthPolicy();
       const placed = shown;
-      map = await createRiversMap(mapHost, payload.gauges, placed, select);
+      const started = await createRiversMap(mapHost, payload.gauges, placed, select);
+      if (!started.viewReady) throw new Error("the map's view was not ready in time");
+      map = started;
       if (placed !== shown) map.show(shown);
       map.select(selected);
       finish({ map: "ready", mapped: map.mapped });

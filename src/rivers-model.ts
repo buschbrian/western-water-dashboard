@@ -333,8 +333,8 @@ export function groupGauges(gauges: readonly RiverGauge[]): RiverGroups {
 export function tableGroups(gauges: readonly RiverGauge[]): RiverTables {
   const { natural, shaped } = groupGauges(gauges);
   return {
-    natural: [...natural.filter((gauge) => !gauge.is_stale),
-      ...natural.filter((gauge) => gauge.is_stale)],
+    natural: [...natural].sort((a, b) => Number(a.is_stale) - Number(b.is_stale)
+      || b.as_of.localeCompare(a.as_of)),
     newest: shaped.filter((gauge) => !gauge.is_stale),
     late: shaped.filter((gauge) => gauge.is_stale)
   };
