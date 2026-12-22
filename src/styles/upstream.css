@@ -29,7 +29,8 @@
   font-size: .85rem;
   color: var(--app-muted);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  /* "Seasonal storage 92% · 1,234,567 acre-feet" is wider than the column. */
+  text-wrap: balance;
   text-align: end;
 }
 .upstream-group {
