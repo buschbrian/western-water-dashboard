@@ -16,7 +16,7 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 - The storage map summary gives the seven-day storage change for its place
   and counts the reservoirs that report every day (ADR-179, proposed). Where
   the place also holds steady pools or flood-control basins, the change is of
-  its seasonal reservoirs, as the headline is.
+  its seasonal reservoirs, as the headline is. Late readings are left out.
 
 - **Soil moisture compared with past years** (ADR-169). The precipitation
   map's soil mode opens on each station's soil moisture against its own past

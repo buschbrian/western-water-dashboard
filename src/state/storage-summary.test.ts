@@ -119,14 +119,14 @@ describe("the storage map headline in sentences", () => {
 });
 
 describe("the storage map's seven-day change", () => {
-  const row = readPayload().reservoirs[0]!;
+  const row = { ...readPayload().reservoirs[0]!, is_stale: false };
   it("uses the model's net movement and counts the rows with a weekly reading", () => {
     expect(describeStorageWeek(asScoped([
       { ...row, change_7d_af: 500 },
       { ...row, change_7d_af: -200 },
       { ...row, change_7d_af: null }
     ]), null)).toBe(
-      "Over seven days, readings from 2 reservoirs that report every day show a gain of 300 acre-feet."
+      "Over seven days, on-time readings from 2 reservoirs that report every day show a gain of 300 acre-feet."
     );
   });
 
@@ -136,17 +136,26 @@ describe("the storage map's seven-day change", () => {
       { ...row, change_7d_af: -9000,
         operating_character: { character: "run_of_river", source_url: "https://example.gov/pool" } }
     ]), null)).toBe(
-      "Over seven days, readings from 1 seasonal reservoir that reports every day show a gain of 500 acre-feet."
+      "Over seven days, on-time readings from 1 seasonal reservoir that reports every day show a gain of 500 acre-feet."
     );
   });
 
   it("handles one reporter, no change, and absent change", () => {
     expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: -500 }]), null)).toBe(
-      "Over seven days, readings from 1 reservoir that reports every day show a loss of 500 acre-feet."
+      "Over seven days, on-time readings from 1 reservoir that reports every day show a loss of 500 acre-feet."
     );
     expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: 0 }]), null)).toContain("no net change");
     expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: null }]), null))
-      .toBe("No reservoir reported a seven-day change.");
+      .toBe("No reservoir has an on-time seven-day change.");
+  });
+
+  it("leaves out a late reading, whose change is for an earlier week", () => {
+    expect(describeStorageWeek(asScoped([
+      { ...row, change_7d_af: 500, is_stale: false },
+      { ...row, change_7d_af: -9000, is_stale: true }
+    ]), null)).toBe(
+      "Over seven days, on-time readings from 1 reservoir that reports every day show a gain of 500 acre-feet."
+    );
   });
 
   it("hides the weekly line for past months", () => {

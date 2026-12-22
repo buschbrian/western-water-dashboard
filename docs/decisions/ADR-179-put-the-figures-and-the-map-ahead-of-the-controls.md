@@ -34,6 +34,9 @@ It also gives the change over seven days. That line counts the same waters as
 the figure above it: seasonal reservoirs only, where the place also holds
 steady pools or flood-control basins. The weekly summary pages count every
 reservoir that reports each day, and say so, so the two numbers can differ.
+Late readings are left out of this line, because their seven days ended in an
+earlier week. The scope sentence names Lake Powell and Lake Mead in the words
+the Storage tile uses (ADR-153).
 
 ## Rejected alternatives
 

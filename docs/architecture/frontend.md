@@ -616,8 +616,9 @@ applicable (ADR-153). The Storage tile names seasonal storage when the
 place also holds steady pools or flood-control basins. Their volumes appear
 below the tiles (ADR-156). The seven-day volume change uses `weeklyStorage`
 over the same waters as the headline: the same place and lake choices, and
-seasonal reservoirs only (ADR-179). The line counts the reservoirs that report
-every day and disappears when the map shows a past month.
+seasonal reservoirs only (ADR-179). It leaves out late readings, whose seven
+days ended in an earlier week. The line counts the reservoirs that report every
+day and disappears when the map shows a past month.
 
 **The storage charts' weekly card follows every filter** (ADR-149). Its
 storage figures are made from the rows the table shows: both dominant switches
