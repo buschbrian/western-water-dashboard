@@ -22,6 +22,9 @@ import { eventPoint, wireMapHover } from "./map-hover";
 import { followThemeBasemap } from "./theme-basemap";
 import { createViewMap, hexRgba, mapStatusNote, viewReadyWithin } from "./view-map";
 
+/** An answer to a click later than this would move a reader who has gone on. */
+const CLICK_ANSWER_MS = 5000;
+
 export interface RiversMapController {
   /** Marks drawn for the chosen place. */
   readonly mapped: number;
@@ -127,9 +130,10 @@ export async function createRiversMap(
     const point = eventPoint(event);
     if (!point) return;
     const asked = ++request;
+    const at = performance.now();
     void element.hitTest(point, { include: [layer] }).then(({ results }) => {
       const found = gaugeOf(results);
-      if (found && asked === request) onSelect(found.gauge.source_station_id);
+      if (found && asked === request && performance.now() - at < CLICK_ANSWER_MS) onSelect(found.gauge.source_station_id);
     }).catch((error: unknown) => {
       console.warn("The river map could not answer a click:", error);
     });
