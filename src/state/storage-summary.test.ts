@@ -119,7 +119,9 @@ describe("the storage map headline in sentences", () => {
 });
 
 describe("the storage map's seven-day change", () => {
-  const row = { ...readPayload().reservoirs[0]!, is_stale: false };
+  /* Fixed here, so no morning's refresh can change what these cases test. */
+  const row = { ...readPayload().reservoirs[0]!, is_stale: false, change_7d_elapsed_days: 7 };
+  delete row.operating_character;
   it("uses the model's net movement and counts the rows with a weekly reading", () => {
     expect(describeStorageWeek(asScoped([
       { ...row, change_7d_af: 500 },
@@ -165,6 +167,12 @@ describe("the storage map's seven-day change", () => {
     ]), null)).toBe(
       "Over seven days, on-time readings from 1 reservoir that reports every day show a gain of 500 acre-feet."
     );
+  });
+
+  it("reads a file from before the days were published", () => {
+    const older = { ...row, change_7d_af: 500 };
+    delete (older as Partial<typeof older>).change_7d_elapsed_days;
+    expect(describeStorageWeek(asScoped([older]), null)).toContain("a gain of 500 acre-feet");
   });
 
   it("hides the weekly line for past months", () => {
