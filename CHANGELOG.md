@@ -390,6 +390,15 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Figures that now say what they are measured against.** The normal value
+  says the share is "of normal". A change row says "1.3% more water than on"
+  a date, not "(+1.3%)", on the reservoir and lake pages, the storage map and
+  the hover cards, and gives no share where either storage is zero or less. A
+  history rank names the years it was taken from. The methods page no longer
+  says how few river gauges there are.
+- **The reservoir page's aerial image never asks a visitor to sign in**
+  (ADR-004).
+
 - **Five places that said the wrong thing about missing or changing data.**
   A drought row for an area with no seasonal storage no longer says storage is
   "not available just now". The storage charts draw no 12-month history for
