@@ -92,11 +92,11 @@ export async function mountReservoirImagery(
   host: HTMLElement,
   options: { label: string; lon: number; lat: number }
 ): Promise<void> {
+  // A refused tile service must fail, not ask a visitor to sign in (ADR-004).
+  installAnonymousAuthPolicy();
   /* One mark, and nothing about it opens: no popup template is set, so the
      facts stay in the rows above instead of repeating over a smaller
      picture. */
-  // A refused tile service must fail, not ask a visitor to sign in (ADR-004).
-  installAnonymousAuthPolicy();
   const markerLayer = new GraphicsLayer();
   /* Two marks for one point: a wide translucent halo so the site reads
      against imagery of any season, and the solid dot inside it. */

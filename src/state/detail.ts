@@ -546,7 +546,8 @@ export function describeReservoir(
       `near the same date. "Third-lowest of eleven" places it among those years and ` +
       `this one. 90% means it is higher than 90% of them. The rank always uses the ` +
       `years this site collects. For this reservoir they start in ` +
-      `${reservoir.first_obs.slice(0, 4)}, so the rank rests on a small number of years and is an indication rather than a measurement. The normal value ` +
+      `${reservoir.first_obs.slice(0, 4)}, so the rank rests on a small number of years and is ` +
+      `an indication rather than a measurement. The normal value ` +
       `above uses the period named beside it. Storage data from the ` +
       `${providerName(reservoir)}, which can revise these values later.`
   };
