@@ -250,7 +250,7 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
-- **The river-flow page opens on a map** (ADR-178, proposed). A map of the
+- **The river-flow page opens on a map** (ADR-178). A map of the
   gauges, one card for the gauge the reader chooses, and tables with each
   reading's own day replace a card for every gauge. The page was about 95,000
   pixels tall on a wide screen. Late flows have their own table, and a late

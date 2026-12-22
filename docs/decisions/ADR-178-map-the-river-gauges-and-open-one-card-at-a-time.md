@@ -1,6 +1,6 @@
 # ADR-178: Map the river gauges and open one card at a time
 
-- Status: Proposed
+- Status: Accepted (Brian Busch, 2026-12-22)
 - Date: 2026-12-21
 - Extends: ADR-136 (the river page), ADR-144 and ADR-145 (the comparison and
   its rounding), ADR-168 (the place menus)
