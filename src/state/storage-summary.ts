@@ -250,11 +250,21 @@ export function largeReservoirPhrase(choices: readonly LargeReservoirChoice[]): 
   return [inside && `including ${inside}`, outside && `excluding ${outside}`].filter(Boolean).join(", ");
 }
 
+/** What the figures cover. `seasonalCount` is null where every water here is
+ * seasonal storage, so the two counts would be the same one (ADR-156). */
 export function describeStorageScope(
   place: string, count: number, coverage: SummaryCoverage | null,
-  large: readonly LargeReservoirChoice[], seasonalOnly: boolean
+  large: readonly LargeReservoirChoice[], seasonalCount: number | null
 ): string {
-  const lines = [`The figures for ${place} cover ${reservoirCount(count)}.`];
+  const seasonalOnly = seasonalCount !== null;
+  const byMonth = coverage !== null && "reporting" in coverage;
+  const lines = byMonth
+    ? [`The figures for ${place} cover the ${seasonalOnly ? "seasonal " : ""}reservoirs that reported `
+      + `for this month: ${coverage.reporting} of ${coverage.scopeCount}.`]
+    : [seasonalOnly
+      ? `The figures for ${place} cover ${seasonalCount} seasonal ${seasonalCount === 1 ? "reservoir" : "reservoirs"} `
+        + `of the ${count} here.`
+      : `The figures for ${place} cover ${reservoirCount(count)}.`];
   const fullLevel = seasonalOnly ? "combined full level of seasonal reservoirs" : "combined full level";
   if (coverage && "earliestDate" in coverage) {
     const { earliestDate, latestDate, percentCapacityCurrent } = coverage;
@@ -267,8 +277,7 @@ export function describeStorageScope(
       lines.push(`On-time readings cover ${formatPercent(percentCapacityCurrent)} of the ${fullLevel}.`);
     }
   } else if (coverage && coverage.percentCapacityReporting !== null) {
-    lines.push(`${coverage.reporting} of ${coverage.scopeCount} reservoirs reported for this month. `
-      + `They account for ${formatPercent(coverage.percentCapacityReporting)} of the ${fullLevel}.`);
+    lines.push(`They account for ${formatPercent(coverage.percentCapacityReporting)} of the ${fullLevel}.`);
   }
   const [inside, outside] = [largeReservoirNames(large, true), largeReservoirNames(large, false)];
   if (inside || outside) {
@@ -278,11 +287,15 @@ export function describeStorageScope(
   return lines.join(" ");
 }
 
+/** The seven-day change of the waters the headline totals. A steady pool's rise
+ * or fall is not in the seasonal figure above it, so it is not in this one. */
 export function describeStorageWeek(rows: ScopedReservoirs, month: MonthKey | null): string | null {
   if (month !== null) return null;
-  const { measured, netAf } = weeklyStorage(rows);
-  if (measured === 0) return "No reservoir reported a seven-day change.";
-  const reporters = `${reservoirCount(measured)} that ${measured === 1 ? "reports" : "report"} every day`;
+  const seasonal = rows.filter(isSeasonalStorage);
+  const kind = seasonal.length < rows.length ? "seasonal " : "";
+  const { measured, netAf } = weeklyStorage(seasonal);
+  if (measured === 0) return `No ${kind}reservoir reported a seven-day change.`;
+  const reporters = `${measured} ${kind}${measured === 1 ? "reservoir that reports" : "reservoirs that report"} every day`;
   const change = netAf === 0 ? "show no net change"
     : `show a ${netAf > 0 ? "gain" : "loss"} of ${formatAcreFeet(Math.abs(netAf))} acre-feet`;
   return `Over seven days, readings from ${reporters} ${change}.`;

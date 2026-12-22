@@ -430,8 +430,16 @@
 .precip-map-mode-head { margin-block-start: var(--space-2); }
 
 .precip-map-and-results > *,
-.precip-map-mode-head .precip-range,
-.precip-map-mode-head .precip-range button { min-width: 0; }
+.precip-map-mode-head .precip-range { min-width: 0; }
+/* Three long names do not fit one row on a phone, and a name cannot break. */
+@media (max-width: 42rem) {
+  .precip-map-mode-head .precip-range { flex-wrap: wrap; gap: var(--space-1); }
+  .precip-map-mode-head .precip-range button {
+    border-radius: .35rem;
+    border-inline-start: 1px solid var(--app-border);
+  }
+  .precip-map-mode-head .precip-range button[aria-pressed="true"] { border-color: var(--app-accent); }
+}
 @media (min-width: 72rem) {
   .precip-map-and-results:has(> .precip-storm-results:not([hidden])) {
     display: grid;

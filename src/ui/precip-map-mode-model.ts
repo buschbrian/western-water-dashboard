@@ -39,9 +39,9 @@ export interface PrecipMapModeView {
   failure: string | null;
 }
 
-export const SOIL_FAILED_TEXT = "The soil moisture measurements could not load. The map shows rain. Try again later.";
+export const SOIL_FAILED_TEXT = "The soil moisture measurements could not load. The map shows precipitation. Try again later.";
 
-export const YEARS_FAILED_TEXT = "The past years could not load. The map shows rain. Try again later.";
+export const YEARS_FAILED_TEXT = "The past years could not load. The map shows precipitation. Try again later.";
 
 export function precipMapModeView(
   requested: PrecipMapMode, soil: SoilLoadState, years: YearsLoadState = "waiting"

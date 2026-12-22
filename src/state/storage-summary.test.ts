@@ -67,7 +67,7 @@ describe("the storage map headline in sentences", () => {
   it("names the place, count, reading dates and capacity denominator", () => {
     expect(describeStorageScope("Utah", 12, {
       earliestDate: "2025-04-01", latestDate: "2025-04-14", percentCapacityCurrent: 85
-    }, [{ name: "Lake Powell", included: true }], false)).toBe(
+    }, [{ name: "Lake Powell", included: true }], null)).toBe(
       "The figures for Utah cover 12 reservoirs. The readings are from Apr 1, 2025 to Apr 14, 2025. "
       + "On-time readings cover 85.0% of the combined full level. "
       + "The total includes Lake Powell."
@@ -75,10 +75,10 @@ describe("the storage map headline in sentences", () => {
   });
 
   it("uses one date for one reading day and describes seasonal coverage", () => {
-    expect(describeStorageScope("Idaho", 1, {
+    expect(describeStorageScope("Idaho", 3, {
       earliestDate: "2025-04-14", latestDate: "2025-04-14", percentCapacityCurrent: 100
-    }, [], true)).toBe(
-      "The figures for Idaho cover 1 reservoir. The readings are from Apr 14, 2025. "
+    }, [], 1)).toBe(
+      "The figures for Idaho cover 1 seasonal reservoir of the 3 here. The readings are from Apr 14, 2025. "
       + "On-time readings cover 100.0% of the combined full level of seasonal reservoirs."
     );
   });
@@ -86,8 +86,8 @@ describe("the storage map headline in sentences", () => {
   it("states past-month coverage without a current reading claim", () => {
     expect(describeStorageScope("Arizona", 2, {
       reporting: 2, scopeCount: 4, percentCapacityReporting: 70
-    }, [{ name: "Lake Mead", included: false }], false)).toBe(
-      "The figures for Arizona cover 2 reservoirs. 2 of 4 reservoirs reported for this month. "
+    }, [{ name: "Lake Mead", included: false }], null)).toBe(
+      "The figures for Arizona cover the reservoirs that reported for this month: 2 of 4. "
       + "They account for 70.0% of the combined full level. The total leaves out Lake Mead."
     );
   });
@@ -98,14 +98,14 @@ describe("the storage map headline in sentences", () => {
     expect(largeReservoirPhrase(both(true, true))).toBe("including Lake Powell and Lake Mead");
     expect(largeReservoirPhrase(both(false, true))).toBe("including Lake Mead, excluding Lake Powell");
     expect(largeReservoirPhrase([])).toBe("");
-    expect(describeStorageScope("all states", 3, null, both(true, false), false))
+    expect(describeStorageScope("all states", 3, null, both(true, false), null))
       .toMatch(/The total includes Lake Powell and leaves out Lake Mead\.$/);
   });
 
   it("leaves out absent coverage and keeps the companion storage sentences", () => {
     expect(describeStorageScope("Utah", 0, {
       earliestDate: null, latestDate: null, percentCapacityCurrent: null
-    }, [], false)).toBe("The figures for Utah cover 0 reservoirs.");
+    }, [], null)).toBe("The figures for Utah cover 0 reservoirs.");
     const split = {
       percentFull: 12,
       steadyPools: { count: 1, storageAf: 450, capacityAf: 500 },
@@ -127,6 +127,16 @@ describe("the storage map's seven-day change", () => {
       { ...row, change_7d_af: null }
     ]), null)).toBe(
       "Over seven days, readings from 2 reservoirs that report every day show a gain of 300 acre-feet."
+    );
+  });
+
+  it("leaves a steady pool out of the change, as the headline leaves it out", () => {
+    expect(describeStorageWeek(asScoped([
+      { ...row, change_7d_af: 500 },
+      { ...row, change_7d_af: -9000,
+        operating_character: { character: "run_of_river", source_url: "https://example.gov/pool" } }
+    ]), null)).toBe(
+      "Over seven days, readings from 1 seasonal reservoir that reports every day show a gain of 500 acre-feet."
     );
   });
 

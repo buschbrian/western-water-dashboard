@@ -359,7 +359,8 @@ function updateSummary(): void {
     "normal-note": current
       ? describeUsualStorage(current, baselineOptions)
       : PAST_MONTH_NORMAL,
-    scope: describeStorageScope(place, rollup.count, current?.coverage ?? monthly, large, seasonalOnly)
+    scope: describeStorageScope(place, rollup.count, current?.coverage ?? monthly, large,
+      seasonalOnly ? current?.seasonalCount ?? rollup.count : null)
   });
   /* The headline stays the wider total under a county, area or class
    * filter (ADR-029, ADR-095). The filtered rows get their own labelled

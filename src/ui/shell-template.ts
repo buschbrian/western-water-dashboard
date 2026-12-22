@@ -61,7 +61,7 @@ function panelContents(suffix: string): string {
         </div>
       </section>
       <!-- What the figures cover, under them: the answer comes first. -->
-      <p class="scope-copy" data-value="scope" role="status"></p>
+      <p class="scope-copy" data-value="scope"></p>
       <!-- Before the list, not after it. The list scrolls inside its own
            box, so controls placed below it sat behind a nested scroller --
            238px below the fold on a desktop panel and 815px down a phone
