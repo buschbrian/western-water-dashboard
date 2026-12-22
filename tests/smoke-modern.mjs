@@ -3472,6 +3472,28 @@ for (const viewport of VIEWPORTS) {
 
 await checkPublicDataReference();
 
+/* The static pages have no script and no readiness field, and ADR-036 holds
+ * them to the same accessibility check. Their policy refuses every script,
+ * axe included, so these contexts bypass it. */
+for (const name of ["terms", "reporters", "landscape"]) {
+  for (const viewport of VIEWPORTS) {
+    const context = await browser.newContext({ viewport, bypassCSP: true });
+    const tab = await context.newPage();
+    const errors = [];
+    tab.on("pageerror", (err) => errors.push(`uncaught: ${err.message}`));
+    watchConsoleErrors(tab, errors);
+    const label = `Static page ${name}.html (${viewport.name} ${viewport.width}px)`;
+    console.log(`\n=== ${label}`);
+    try {
+      await tab.goto(`${URL}${name}.html`, { waitUntil: "load", timeout: 60000 });
+      await checkAccessibility(tab, check, label);
+    } catch (err) {
+      failures.push(`${label}: ${err.message}`);
+    }
+    for (const err of errors) failures.push(`${label}: ${err}`);
+    await context.close();
+  }
+}
 
 /*
  * The parity every view map is held to against the storage map.
