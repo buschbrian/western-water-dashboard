@@ -1,6 +1,6 @@
 ---
 description: Simplified Technical English vocabulary for anything a reader can see (ADR-006)
-globs: ["src/**/*.ts", "*.html", "src/styles/**", "docs/**"]
+paths: ["src/**/*.ts", "*.html", "src/styles/**", "docs/**"]
 ---
 
 **Visible text is Simplified Technical English** (ADR-006). This covers page

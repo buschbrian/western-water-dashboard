@@ -1,6 +1,6 @@
 ---
 description: Which data files are generated, which are reviewed by hand, and what may be edited
-globs: ["data/**", "*.json"]
+paths: ["data/**", "*.json"]
 ---
 
 Read [`data/AGENTS.md`](../../data/AGENTS.md). The machine-readable owner table
