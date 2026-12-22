@@ -34,7 +34,9 @@ const reservoir = (over: Partial<Reservoir>): Reservoir => ({
   current_storage_af: 123456,
   pct_of_capacity: 62.5,
   pct_of_record_max: 71.25,
+  change_30d_af: -4478,
   change_30d_pct: -3.5,
+  change_30d_reference_date: "2026-07-15",
   huc6: "160202",
   ...over
 } as unknown as Reservoir);
@@ -64,13 +66,13 @@ describe("the storage map card", () => {
   it("gives the volume, the direction and the reading date", () => {
     const lines = storageReservoirLines(reservoir({}));
     expect(lines).toContain("123,456 acre-feet stored");
-    expect(lines).toContain("-3.5% over 30 days");
+    expect(lines).toContain("3.5% less water than on Jul 15, 2026");
     expect(lines.at(-1)).toBe("Reading Aug 14, 2026");
   });
 
-  it("signs a rise, and leaves the line out when there is no change to report", () => {
-    expect(storageReservoirLines(reservoir({ change_30d_pct: 4 })))
-      .toContain("+4.0% over 30 days");
+  it("says more for a rise, and leaves the line out when there is no change to report", () => {
+    expect(storageReservoirLines(reservoir({ change_30d_pct: 4, change_30d_af: 4748 })))
+      .toContain("4.0% more water than on Jul 15, 2026");
     expect(storageReservoirLines(reservoir({ change_30d_pct: null })))
       .toEqual(["62.5% of capacity", "123,456 acre-feet stored", "Reading Aug 14, 2026"]);
   });
@@ -82,7 +84,7 @@ describe("the storage map card", () => {
     expect(storageReservoirLines(reservoir({ change_since_low_af: 0 })))
       .toContain("At its lowest in 4 months");
     const without = ["62.5% of capacity", "123,456 acre-feet stored",
-      "-3.5% over 30 days", "Reading Aug 14, 2026"];
+      "3.5% less water than on Jul 15, 2026", "Reading Aug 14, 2026"];
     expect(storageReservoirLines(reservoir({ change_since_low_af: null }))).toEqual(without);
     expect(storageReservoirLines(reservoir({}))).toEqual(without);
   });

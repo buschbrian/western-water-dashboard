@@ -3472,6 +3472,28 @@ for (const viewport of VIEWPORTS) {
 
 await checkPublicDataReference();
 
+/* The static pages have no script and no readiness field, and ADR-036 holds
+ * them to the same accessibility check. Their policy refuses every script,
+ * axe included, so these contexts bypass it. */
+for (const name of ["terms", "reporters", "landscape"]) {
+  for (const viewport of VIEWPORTS) {
+    const context = await browser.newContext({ viewport, bypassCSP: true });
+    const tab = await context.newPage();
+    const errors = [];
+    tab.on("pageerror", (err) => errors.push(`uncaught: ${err.message}`));
+    watchConsoleErrors(tab, errors);
+    const label = `Static page ${name}.html (${viewport.name} ${viewport.width}px)`;
+    console.log(`\n=== ${label}`);
+    try {
+      await tab.goto(`${URL}${name}.html`, { waitUntil: "load", timeout: 60000 });
+      await checkAccessibility(tab, check, label);
+    } catch (err) {
+      failures.push(`${label}: ${err.message}`);
+    }
+    for (const err of errors) failures.push(`${label}: ${err}`);
+    await context.close();
+  }
+}
 
 /*
  * The parity every view map is held to against the storage map.
@@ -4190,7 +4212,15 @@ for (const viewport of VIEWPORTS) {
     const precipMap = await tab.evaluate(() => ({
       map: window.__precipReady?.map,
       busy: document.querySelector("#precip-map-host")?.getAttribute("aria-busy"),
-      keyItems: document.querySelectorAll(".precip-map-key [role='listitem']").length
+      keyItems: document.querySelectorAll(".precip-map-key [role='listitem']").length,
+      rankedLayout: (() => {
+        const slot = document.querySelector(".precip-map-slot")?.getBoundingClientRect();
+        const results = document.querySelector(".precip-storm-results")?.getBoundingClientRect();
+        if (!slot || !results) return null;
+        return matchMedia("(min-width: 72rem)").matches
+          ? results.left >= slot.right - 1 && results.top < slot.bottom
+          : results.top >= slot.bottom - 1;
+      })()
     }));
     console.log("  precipitation map:", JSON.stringify(precipMap));
     check(precipMap.map?.state === "ready", `${label}: the precipitation map ended as ${precipMap.map?.state}`);
@@ -4201,6 +4231,8 @@ for (const viewport of VIEWPORTS) {
     check(precipMap.map?.basins > 0 && precipMap.map.basinsWithValue <= precipMap.map.basins,
       `${label}: the map drew ${precipMap.map?.basins} drainage areas`);
     check(precipMap.keyItems === 7, `${label}: the map key has ${precipMap.keyItems} entries, not 7`);
+    check(precipMap.rankedLayout === true,
+      `${label}: the most precipitation list is out of place beside or below the map`);
     /* Logic: the map's day buttons and the values table. */
     if (viewport.logic) {
       if (stormStatus?.endDate) {
@@ -4357,7 +4389,7 @@ for (const viewport of VIEWPORTS) {
       await tab.locator(".precip-soil-table summary").click();
     }
     await checkAccessibility(tab, check, `${label}, soil mode`);
-    await tab.locator(".precip-map-mode-head button", { hasText: "Rain" }).click();
+    await tab.locator(".precip-map-mode-head button", { hasText: /^Precipitation$/ }).click();
     await tab.waitForFunction(() => window.__precipReady?.map?.mode === "rain", null, { timeout: 10000 });
     const backToRain = await tab.evaluate(() => ({
       dayButtons: Boolean(document.querySelector("[aria-label='Days in the map and the station list']")?.getClientRects().length),
@@ -4393,7 +4425,7 @@ for (const viewport of VIEWPORTS) {
       check(yearsSearch.get("layer") === "years", `${label}: the past years link reads ${yearsSearch}`);
     }
     await checkAccessibility(tab, check, `${label}, past years mode`);
-    await tab.locator(".precip-map-mode-head button", { hasText: "Rain" }).click();
+    await tab.locator(".precip-map-mode-head button", { hasText: /^Precipitation$/ }).click();
     await tab.waitForFunction(() => window.__precipReady?.map?.mode === "rain", null, { timeout: 10000 });
     await checkAccessibility(tab, check, label);
     await tab.screenshot({ path: `screenshots/precipitation-${viewport.name}.png`, fullPage: false });
@@ -6518,7 +6550,8 @@ for (const failure of [
           rows: document.querySelectorAll("#reservoir-main .upstream-row").length,
           rowsWithBars: document.querySelectorAll("#reservoir-main .upstream-row .upstream-bar").length,
           chips: document.querySelectorAll("#reservoir-main .upstream-links a").length,
-          total: /Together they hold [\d,]+ acre-feet/.test(document.body.innerText)
+          total: /Together they hold [\d,]+ acre-feet/.test(document.body.innerText),
+          counted: Number(/(\d+) published reservoirs? and/.exec(document.body.innerText)?.[1] ?? NaN)
         }));
         console.log(`  upstream (${viewport.name}):`, JSON.stringify(upstream));
         if (upstream.traced) {
@@ -6526,6 +6559,10 @@ for (const failure of [
             && upstream.chips === 0 && upstream.total,
             `Reservoir page (${viewport.name}): Lake Powell's upstream set is not grouped `
             + `as stored water (${JSON.stringify(upstream)})`);
+          /* The sentence counts what is published today, the rows below it. */
+          check(upstream.counted === upstream.rows,
+            `Reservoir page (${viewport.name}): Lake Powell's upstream sentence counts `
+            + `${upstream.counted} published reservoirs over ${upstream.rows} rows`);
         }
       }
       if (label === "found") {
@@ -6846,7 +6883,7 @@ for (const failure of [
         + JSON.stringify(precip.lines));
     }
 
-    /* The snow page: the block follows the summary tiles and says what the
+    /* The snow page: the block follows the map and says what the
      * first tile says. Early in a season that tile has a depth and no
      * percent, or nothing at all; the block follows it each time. */
     await tab.goto(`${URL}snow.html?state=UT`, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -6855,13 +6892,12 @@ for (const failure of [
     const snow = await readBlock("#snow-content");
     const tiles = await tab.evaluate(() => {
       const block = document.querySelector('#snow-content [data-copy-figures="block"]');
-      const summary = document.querySelector("#snow-content .snow-summary");
+      const mapCard = document.querySelector("#snow-map-host")?.closest(".overview-card");
       return {
         now: document.querySelector('[data-snow-kpi="now"]')?.textContent ?? "",
         note: document.querySelector('[data-snow-kpi="now-note"]')?.textContent ?? "",
         place: document.querySelector("#snow-scope-summary")?.textContent ?? "",
-        afterSummary: Boolean(block && summary
-          && (summary.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING))
+        afterMap: Boolean(block && mapCard?.nextElementSibling === block)
       };
     });
     if (tiles.now === "\u2014") {
@@ -6871,9 +6907,9 @@ for (const failure of [
       const snowDate = /^(?:Snow water on )?(\w+ \d{1,2}, \d{4})/.exec(tiles.note)?.[1] ?? "";
       const snowText = snow.lines.join("\n");
       check(snow.present && snow.hidden === false && snow.heading === "Copy these figures"
-        && snow.labelled === "Copy these figures" && tiles.afterSummary,
-      `${label} (snow): the block is missing, hidden or not after the summary tiles `
-        + JSON.stringify({ present: snow.present, hidden: snow.hidden, after: tiles.afterSummary }));
+        && snow.labelled === "Copy these figures" && tiles.afterMap,
+      `${label} (snow): the block is missing, hidden or not after the map card `
+        + JSON.stringify({ present: snow.present, hidden: snow.hidden, after: tiles.afterMap }));
       check(snow.lines[0] === "These figures are for Utah."
         && tiles.place === "Showing snow measurements for Utah.",
       `${label} (snow): the first sentence "${snow.lines[0]}" does not name the place in `
@@ -6978,15 +7014,15 @@ for (const viewport of VIEWPORTS) {
 console.log(`\n=== Lakes page: ${VIEWPORTS.length} widths`);
 
 /*
- * The river-flow page (ADR-136, ADR-144), at every width.
- *
- * What the payload published is what the page drew, one chart per gauge,
- * each shaped gauge saying why it has no comparison with normal, each
- * natural gauge saying it is compared and then either its class or why not
- * today, and every gauge linking to the survey's own page. Nothing names a gauge as an inflow or adds gauges
- * together; nothing scrolls sideways; the provider's initials stay out of
- * visible text. No number is read: the payload's own count is the oracle.
+ * The river-flow page (ADR-136, ADR-144, ADR-145, ADR-178): one table row per
+ * published gauge, natural gauges compared with normal first, late flows in
+ * their own closed table; one card for the chosen gauge; and a map that draws
+ * the same gauges. A `#gauge-` link, a row and a mark all choose a gauge.
+ * Nothing names a gauge as an inflow or adds gauges together; nothing scrolls
+ * sideways; the provider's initials stay out of visible text. No number is
+ * read: the payload's own records are the oracle.
  */
+const riverRecords = JSON.parse(await readFile(path.join(REPO_ROOT, "rivers.json"), "utf8")).gauges;
 for (const viewport of VIEWPORTS) {
   const context = await newPageContext(browser,
     { width: viewport.width, height: viewport.height });
@@ -6997,34 +7033,28 @@ for (const viewport of VIEWPORTS) {
   await tab.goto(`${URL}rivers.html`, { waitUntil: "load", timeout: 90000 });
   await tab.waitForFunction(() => window.__riversReady !== undefined,
     null, { timeout: 90000 }).catch(() => {});
+  await tab.locator(".rivers-map-host").scrollIntoViewIfNeeded().catch(() => {});
+  await tab.waitForFunction(() => ["ready", "failed"].includes(window.__riversReady?.map),
+    null, { timeout: 120000 }).catch(() => {});
   const state = await tab.evaluate(() => ({
     ready: window.__riversReady ?? null,
     busy: document.querySelector("#rivers-main")?.getAttribute("aria-busy"),
+    mapBusy: document.querySelector(".rivers-map-host")?.getAttribute("aria-busy"),
+    mapNote: document.querySelector(".rivers-map-host .chart-empty")?.textContent ?? null,
     text: document.body.innerText,
     articles: document.querySelectorAll("#rivers-main article.river[data-station]").length,
     charts: document.querySelectorAll("#rivers-main svg.flow-chart").length,
-    tiers: [...document.querySelectorAll("#rivers-main article.river[data-station]")]
-      .map((article) => ({
-        tier: article.getAttribute("data-tier"),
-        shortRecord: article.getAttribute("data-short-record") === "true",
-        short: article.querySelector(".river-short")?.textContent ?? null,
-        shaped: article.querySelector(".river-shaped")?.textContent ?? null,
-        natural: article.querySelector(".river-natural")?.textContent ?? null,
-        verdict: article.querySelector(".river-class")?.textContent ?? null,
-        withheld: article.querySelector(".river-withheld")?.textContent ?? null
-      })),
-    pageLinks: [...document.querySelectorAll("#rivers-main a[href]")]
-      .filter((link) => link.href.startsWith("https://waterdata.usgs.gov/monitoring-location/"))
-      .length,
-    /* The summary table: one row per card, in the cards' order, each row
-     * linking to its card; natural gauges before shaped ones. */
-    summary: [...document.querySelectorAll(".rivers-summary-table tbody tr")].map((row) => ({
+    /* Every gauge once: its table, its link, its day and its comparison. */
+    rows: [...document.querySelectorAll(".rivers-table tbody tr[data-station]")].map((row) => ({
+      station: row.dataset.station,
+      tier: row.dataset.tier,
+      late: row.dataset.late === "true",
+      inLateTable: row.closest("details.rivers-late") !== null,
       target: row.querySelector("a")?.getAttribute("href") ?? "",
-      tier: row.getAttribute("data-tier"),
-      comparison: row.lastElementChild?.textContent ?? ""
+      day: row.querySelector(".rivers-day")?.textContent ?? "",
+      comparison: row.dataset.tier === "natural" ? row.lastElementChild?.textContent ?? "" : null
     })),
-    cardOrder: [...document.querySelectorAll("#rivers-main article.river[data-station]")]
-      .map((article) => `#${article.id}`),
+    lateOpen: document.querySelector("details.rivers-late")?.open ?? null,
     scroll: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth
   }));
@@ -7032,41 +7062,103 @@ for (const viewport of VIEWPORTS) {
     `Rivers page (${viewport.name}): readiness ${JSON.stringify(state.ready)} `
     + `with aria-busy="${state.busy}" -- every exit clears it`);
   check(state.ready?.failed === false && state.ready?.gauges > 0
-    && state.ready?.rendered === state.ready?.gauges && state.articles === state.ready?.gauges,
+    && state.ready?.rendered === state.ready?.gauges && state.rows.length === state.ready?.gauges
+    && new Set(state.rows.map((row) => row.station)).size === state.ready?.gauges,
   `Rivers page (${viewport.name}): published ${state.ready?.gauges} gauge(s), drew `
-    + `${state.ready?.rendered}, found ${state.articles} articles`);
+    + `${state.ready?.rendered}, found ${state.rows.length} rows`);
   check(state.ready?.placeMenus === 2,
     `Rivers page (${viewport.name}): ${state.ready?.placeMenus} place menus; Where and `
     + "Drainage area are both offered (ADR-168)");
-  check(state.charts === state.articles && state.ready?.charts === state.articles,
-    `Rivers page (${viewport.name}): ${state.charts} charts for ${state.articles} gauges`);
-  const shaped = state.tiers.filter((a) => a.tier === "shaped");
-  const natural = state.tiers.filter((a) => a.tier === "natural");
-  check(shaped.length + natural.length === state.articles,
-    `Rivers page (${viewport.name}): an article has no tier`);
-  check(shaped.every((a) => a.shaped?.includes("not compared with normal")
-    && a.natural === null && a.verdict === null && a.withheld === null),
-  `Rivers page (${viewport.name}): a shaped gauge is missing why it has no normal, or shows one`);
-  check(natural.every((a) => a.natural?.includes("compared with normal") && a.shaped === null
-    && ((a.verdict !== null && /\bnormal for [A-Z][a-z]+ \d{1,2}$/i.test(a.verdict)
-      && a.withheld === null)
-      || (a.verdict === null && a.withheld?.includes("not compared with normal")))),
-  `Rivers page (${viewport.name}): a natural gauge shows neither its class nor why it has none`);
-  check(state.tiers.every((a) => (a.shortRecord && a.tier === "natural" && a.verdict !== null
-    && /fewer than the usual 30\.$/.test(a.short ?? "")) || (!a.shortRecord && a.short === null)),
-  `Rivers page (${viewport.name}): a short record does not say so beside its comparison`);
-  check(natural.filter((a) => a.verdict !== null).length === state.ready?.compared,
-    `Rivers page (${viewport.name}): ${state.ready?.compared} compared in readiness, `
-    + `${natural.filter((a) => a.verdict !== null).length} classes drawn`);
-  check(state.summary.length === state.articles
-    && state.summary.map((row) => row.target).join() === state.cardOrder.join()
-    && state.summary.every((row) => row.tier === "natural"
-      || row.comparison === "Not compared: dams upstream")
-    && /^(natural,)*(shaped,)*$/.test(state.summary.map((row) => `${row.tier},`).join("")),
-  `Rivers page (${viewport.name}): the summary table does not match the grouped cards `
-    + JSON.stringify(state.summary.slice(0, 3)));
-  check(state.pageLinks === state.articles,
-    `Rivers page (${viewport.name}): ${state.pageLinks} survey page links for ${state.articles} gauges`);
+  check(state.articles === 1 && state.charts === 1 && state.ready?.charts === 1,
+    `Rivers page (${viewport.name}): ${state.articles} cards and ${state.charts} charts; one gauge is open at a time`);
+  check(["ready", "failed"].includes(state.ready?.map) && state.mapBusy === "false"
+    && (state.ready?.map === "ready" ? state.ready?.mapped === state.ready?.rendered : state.mapNote !== null),
+  `Rivers page (${viewport.name}): map ${state.ready?.map}, ${state.ready?.mapped} marks, busy ${state.mapBusy}, note ${state.mapNote}`);
+  check(state.rows.every((row) => row.target === `#gauge-${row.station}`)
+    && /^(natural,)*(shaped,)*$/.test(state.rows.map((row) => `${row.tier},`).join("")),
+  `Rivers page (${viewport.name}): a row does not link to its gauge, or natural gauges are not first`);
+  const shortDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US",
+    { month: "short", day: "numeric", timeZone: "UTC" });
+  const recordOf = (row) => riverRecords.find((entry) => entry.source_station_id === row.station);
+  /* Each row against its own published record, not against itself. */
+  const wrongDay = state.rows.find((row) => {
+    const gauge = recordOf(row);
+    return !gauge || row.late !== gauge.is_stale || row.day.replace(/\s/g, " ")
+      !== shortDay(gauge.as_of) + (gauge.is_stale ? ", late" : "");
+  });
+  check(!wrongDay, `Rivers page (${viewport.name}): a row does not give its reading's own day: ${JSON.stringify(wrongDay)}`);
+  const naturalDays = state.rows.filter((row) => row.tier === "natural").map((row) => recordOf(row))
+    .map((gauge) => `${gauge?.is_stale ? 0 : 1} ${gauge?.as_of}`);
+  check(naturalDays.join() === [...naturalDays].sort().reverse().join(),
+    `Rivers page (${viewport.name}): the compared gauges are not newest first: ${naturalDays}`);
+  check(state.rows.every((row) => row.inLateTable === (row.late && row.tier === "shaped"))
+    && state.rows.filter((row) => row.late).length === state.ready?.late
+    && state.lateOpen !== true,
+  `Rivers page (${viewport.name}): a late flow is not marked late in its own closed table`);
+  check(state.rows.every((row) => {
+    const gauge = riverRecords.find((entry) => entry.source_station_id === row.station);
+    if (!gauge || row.tier !== gauge.tier) return false;
+    if (gauge.tier !== "natural") return true;
+    if (!gauge.compared_with_normal) return row.comparison.startsWith("Not compared");
+    return / normal\b|^Normal\b/.test(row.comparison) && (!gauge.is_stale || row.comparison.replace(/\s/g, " ").includes(` on ${shortDay(gauge.as_of)}`))
+      && (!gauge.short_record || /years of record\)$/.test(row.comparison));
+  }), `Rivers page (${viewport.name}): a natural gauge's row does not say its class, its day or why it has none`);
+
+  /* One gauge of each kind, opened by its link. */
+  const kinds = {
+    shaped: (gauge) => gauge.tier === "shaped",
+    compared: (gauge) => gauge.compared_with_normal,
+    short: (gauge) => gauge.compared_with_normal && gauge.short_record,
+    withheld: (gauge) => gauge.tier === "natural" && !gauge.compared_with_normal,
+    late: (gauge) => gauge.is_stale
+  };
+  for (const [kind, test] of Object.entries(kinds)) {
+    const gauge = riverRecords.find(test);
+    if (!gauge) continue;
+    await tab.evaluate((id) => { window.location.hash = id; }, `#gauge-${gauge.source_station_id}`);
+    await tab.waitForFunction((id) => window.__riversReady?.selected === id
+      && document.querySelector(`article.river[data-station="${id}"]`) !== null,
+    gauge.source_station_id, { timeout: 15000 }).catch(() => {});
+    const card = await tab.evaluate(() => {
+      const article = document.querySelector("article.river[data-station]");
+      const text = (selector) => article?.querySelector(selector)?.textContent ?? null;
+      return {
+        id: article?.id ?? null, name: text("h3"), focused: document.activeElement === article?.querySelector("h3"),
+        shaped: text(".river-shaped"), natural: text(".river-natural"), verdict: text(".river-class"),
+        withheld: text(".river-withheld"), short: text(".river-short"), late: text(".detail-late"),
+        source: [...(article?.querySelectorAll("a[href]") ?? [])]
+          .filter((link) => link.href.startsWith("https://waterdata.usgs.gov/monitoring-location/")).length,
+        moreOpen: article?.querySelector("details.river-more")?.open ?? null,
+        current: document.querySelector('.rivers-table a[aria-current="true"]')?.getAttribute("href") ?? null
+      };
+    });
+    const label = `Rivers page (${viewport.name}), a ${kind} gauge: ${JSON.stringify(card)}`;
+    check(card.id === `gauge-${gauge.source_station_id}` && card.name === gauge.name && card.focused
+      && card.current === `#${card.id}` && card.source === 1 && card.moreOpen === false, label);
+    check(gauge.tier === "shaped"
+      ? card.shaped?.includes("not compared with normal") && card.natural === null
+        && card.verdict === null && card.withheld === null
+      : card.shaped === null && card.natural?.includes("compared with normal")
+        && (gauge.compared_with_normal
+          ? /\bnormal for [A-Z][a-z]+ \d{1,2}$/i.test(card.verdict ?? "") && card.withheld === null
+          : card.verdict === null && card.withheld?.includes("not compared with normal")),
+    `${label} -- the comparison, or why there is none, is wrong`);
+    check(gauge.short_record ? /fewer than the usual 30\.$/.test(card.short ?? "") : card.short === null,
+      `${label} -- a short record does not say so beside its comparison`);
+    check(gauge.is_stale ? card.late?.includes("late") : true, `${label} -- a late reading does not say so`);
+  }
+
+  /* The name filter narrows the tables and says how many it found. */
+  const named = riverRecords[0];
+  await tab.locator(".rivers-search input").fill(named.source_station_id);
+  const found = await tab.evaluate(() => ({
+    rows: [...document.querySelectorAll(".rivers-table tbody tr[data-station]")].map((row) => row.dataset.station),
+    said: document.querySelector(".rivers-matches")?.textContent ?? ""
+  }));
+  check(found.rows.join() === named.source_station_id && /matches this search/.test(found.said),
+    `Rivers page (${viewport.name}): the name filter found ${JSON.stringify(found)}`);
+  await tab.locator(".rivers-search input").fill("");
+
   check(state.text.includes("cubic feet per second"),
     `Rivers page (${viewport.name}): the flow unit is not written out`);
   check(!/\binflow\b|\btotal flow\b|combined flow/i.test(state.text),
@@ -7077,8 +7169,49 @@ for (const viewport of VIEWPORTS) {
   const retired = RETIRED_TERMS.exec(visible);
   check(retired === null,
     `Rivers page (${viewport.name}): visible text uses a retired term: "${retired?.[0]}"`);
+  /* A table scrolls in its own box, so the page's width cannot show one that
+   * does not fit. */
+  const tableWidths = await tab.evaluate(() => {
+    const late = document.querySelector("details.rivers-late");
+    if (late) late.open = true;
+    const widths = [...document.querySelectorAll(".rivers-table-scroll")]
+      .map((box) => [box.scrollWidth, box.clientWidth]);
+    if (late) late.open = false;
+    return widths;
+  });
+  check(tableWidths.every(([content, box]) => content <= box + 1),
+    `Rivers page (${viewport.name}): a table scrolls sideways ${JSON.stringify(tableWidths)}`);
   await checkAccessibility(tab, check, `Rivers page (${viewport.name})`);
   await tab.screenshot({ path: `screenshots/rivers-${viewport.name}.png`, fullPage: true });
+  /* A malformed fragment is not a gauge, and never takes the page down.
+   * Last, because it loads the page again. */
+  if (viewport.logic) {
+    await tab.evaluate(() => { window.location.hash = "#gauge-%"; });
+    await tab.reload({ waitUntil: "load" });
+    await tab.waitForFunction(() => window.__riversReady !== undefined,
+      null, { timeout: 90000 }).catch(() => {});
+    const odd = await tab.evaluate(() => ({ failed: window.__riversReady?.failed,
+      rows: document.querySelectorAll(".rivers-table tbody tr[data-station]").length }));
+    check(odd.failed === false && odd.rows === state.rows.length,
+      `Rivers page (${viewport.name}): a malformed gauge link left ${JSON.stringify(odd)}`);
+    /* A new place reaches the tables, the address and the links to the other pages. */
+    const place = await tab.evaluate((states) => {
+      const select = document.querySelector(".where-menu calcite-select");
+      const to = states.find((code) => code !== select.value);
+      select.value = to;
+      select.dispatchEvent(new CustomEvent("calciteSelectChange", { bubbles: true }));
+      return to;
+    }, [...new Set(riverRecords.map((gauge) => gauge.state))]);
+    const moved = await tab.evaluate(() => ({
+      address: new URLSearchParams(window.location.search).get("state"),
+      link: new URL(document.getElementById("menu-snow-link").getAttribute("href"),
+        window.location.href).searchParams.get("state"),
+      rows: document.querySelectorAll(".rivers-table tbody tr[data-station]").length
+    }));
+    check(moved.address === place && moved.link === place
+      && moved.rows === riverRecords.filter((gauge) => gauge.state === place).length,
+    `Rivers page (${viewport.name}): choosing ${place} left ${JSON.stringify(moved)}`);
+  }
   for (const message of errors) {
     failures.push(`Rivers page (${viewport.name}): ${message}`);
   }
@@ -8072,6 +8205,9 @@ await checkSnowHistory();
           const prefix = page.name === "Drought" ? "drought"
             : page.name === "Snowpack" ? "snow" : "overview";
           await tab.locator(`#${prefix}-filter-toggle`).click({ timeout: 5000 });
+          if (prefix === "snow") {
+            await tab.locator("#snow-site-options-toggle").click({ timeout: 5000 });
+          }
         }
         const state = await tab.evaluate(() => {
           const bar = document.querySelector(".dashboard-filterbar");
@@ -8097,17 +8233,12 @@ await checkSnowHistory();
               return Boolean(group && filters && Boolean(
                 filters.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING));
             })(),
-            siteGroup: Boolean(document.querySelector(".snow-site-controls")),
-            siteGroupInsideBar: (() => {
-              const group = document.querySelector(".snow-site-controls");
-              const bar = document.querySelector(".dashboard-filterbar");
-              return Boolean(group && bar && bar.contains(group));
-            })(),
-            siteGroupAfterFilters: (() => {
-              const group = document.querySelector(".snow-site-controls");
-              const filters = document.querySelector(".snow-place-controls");
-              return Boolean(group && filters && Boolean(
-                filters.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING));
+            siteGroupAboveTable: (() => {
+              const group = document.querySelector("#snow-site-options");
+              const table = document.querySelector("#snow-site-rows")?.closest(".table-scroll");
+              const status = document.querySelector("#snow-status");
+              return Boolean(group && status && table && group.nextElementSibling === status
+                && status.nextElementSibling === table);
             })(),
             siteSearchInGroup: Boolean(document.querySelector(
               ".snow-site-controls #snow-query")),
@@ -8132,6 +8263,7 @@ await checkSnowHistory();
                 return box ? { left: box.left, top: box.top, width: box.width } : null;
               }),
             snowPlaceBoxes: [".snow-state-menu", ".level-control", ".snow-drainage-menu"]
+              .concat(document.querySelector("#snow-season-row:not([hidden])") ? ["#snow-season-row"] : [])
               .map((selector) => {
                 const box = document.querySelector(selector)?.getBoundingClientRect();
                 return box ? { left: box.left, top: box.top, width: box.width } : null;
@@ -8179,9 +8311,8 @@ await checkSnowHistory();
           `${label} ${page.name}: the bar's Calcite selects mix scales `
           + `${JSON.stringify(state.scales)}`);
         if (page.name === "Snowpack") {
-          check(state.siteGroup && state.siteGroupInsideBar && state.siteGroupAfterFilters,
-            `${label} ${page.name}: Site options are not a final pane inside `
-            + "the filter card");
+          check(state.siteGroupAboveTable,
+            `${label} ${page.name}: Site options and status are not directly above the table`);
           check(state.siteSearchInGroup && state.elevationInGroup
               && state.reportingInGroup && !state.siteFiltersInPlaceGrid,
             `${label} ${page.name}: a table filter is outside Site options `
@@ -8190,17 +8321,16 @@ await checkSnowHistory();
             `${label} ${page.name}: Show every site is not in the Site options header`);
           const siteBoxes = state.siteFilterBoxes.filter(Boolean);
           const placeBoxes = state.snowPlaceBoxes.filter(Boolean);
-          check(siteBoxes.length === 3 && placeBoxes.length === 3,
+          check(siteBoxes.length === 3 && placeBoxes.length >= 3,
             `${label} ${page.name}: a place or Site options control is missing`);
-          if (siteBoxes.length === 3 && placeBoxes.length === 3) {
+          if (siteBoxes.length === 3 && placeBoxes.length >= 3) {
             if (viewport.width > 670) {
               check(Math.max(...siteBoxes.map((box) => box.top))
                   - Math.min(...siteBoxes.map((box) => box.top)) <= 2,
                 `${label} ${page.name}: Site options do not align in one row`);
               check(Math.max(...placeBoxes.map((box) => box.top))
                   - Math.min(...placeBoxes.map((box) => box.top)) <= 2
-                  && placeBoxes[0].left < placeBoxes[1].left
-                  && placeBoxes[1].left < placeBoxes[2].left,
+                  && placeBoxes.every((box, i) => i === 0 || placeBoxes[i - 1].left < box.left),
                 `${label} ${page.name}: place controls are not State, Area size, area`);
             } else {
               check(siteBoxes[0].top < siteBoxes[1].top
@@ -8208,8 +8338,7 @@ await checkSnowHistory();
                   && Math.max(...siteBoxes.map((box) => box.width))
                     - Math.min(...siteBoxes.map((box) => box.width)) <= 2,
                 `${label} ${page.name}: stacked Site options do not align`);
-              check(placeBoxes[0].top < placeBoxes[1].top
-                  && placeBoxes[1].top < placeBoxes[2].top,
+              check(placeBoxes.every((box, i) => i === 0 || placeBoxes[i - 1].top < box.top),
                 `${label} ${page.name}: stacked place controls are out of order`);
             }
           }
@@ -8399,6 +8528,9 @@ await checkSnowHistory();
   const readSummary = (selector) => ({
     ready: window.__dashboardReady,
     percent: document.querySelector(`${selector} [data-value="percent"]`)?.textContent ?? "",
+    scope: document.querySelector(`${selector} [data-value="scope"]`)?.textContent ?? "",
+    week: document.querySelector(`${selector} [data-value="week"]`)?.textContent ?? "",
+    weekHidden: document.querySelector(`${selector} [data-value="week"]`)?.hidden ?? null,
     storage: document.querySelector(`${selector} [data-value="storage"]`)?.textContent ?? "",
     normal: document.querySelector(`${selector} [data-value="normal"]`)?.textContent ?? "",
     note: document.querySelector(`${selector} [data-value="normal-note"]`)?.textContent ?? "",
@@ -8444,6 +8576,10 @@ await checkSnowHistory();
       `${label}: the Storage tile reads "${byState.storage}" for ${summaryState}`);
     check(byState.storage.includes("Lake Mead") === meadHere,
       `${label}: the Storage tile reads "${byState.storage}" for ${summaryState}`);
+    check(byState.scope.startsWith("The figures for ") && byState.scope.includes("combined full level"),
+      `${label}: the reading scope or denominator is missing from "${byState.scope}"`);
+    check(!byState.weekHidden && /seven-day change|Over seven days/.test(byState.week),
+      `${label}: the seven-day line is missing for current readings`);
     check(byState.chipDisplay === "none",
       `${label}: the phone summary control shows on a wide screen (${byState.chipDisplay})`);
 
@@ -8527,6 +8663,8 @@ await checkSnowHistory();
         `${label}: a past month kept a comparison with normal ("${pastMonth.normal}")`);
       check(pastMonth.ready.summaryNormalBaseline === null,
         `${label}: a past month reports a normal period (${pastMonth.ready.summaryNormalBaseline})`);
+      check(pastMonth.weekHidden && pastMonth.week === "",
+        `${label}: a past month shows a current seven-day line`);
       check(pastMonth.note.includes("newest reading"),
         `${label}: a past month's tile note reads "${pastMonth.note}"`);
       check(pastMonth.ready.subtotalShown === true && pastMonth.ready.subtotalNormal === null
@@ -8801,15 +8939,14 @@ async function checkRiverPlaces() {
         const shown = await tab.evaluate(() => ({
           ready: window.__riversReady,
           busy: document.querySelector("main")?.getAttribute("aria-busy"),
-          names: [...document.querySelectorAll(".rivers-group article.river")]
-            .filter((article) => !article.querySelector(".reservoir-withdrawn"))
-            .map((article) => article.querySelector("h3")?.textContent ?? ""),
-          emptyNote: [...document.querySelectorAll("p")].some((p) => /No published gauge is in this place/.test(p.textContent ?? "")),
+          names: [...document.querySelectorAll(".rivers-table tbody tr[data-station] a")]
+            .map((link) => link.textContent ?? ""),
+          emptyNote: [...document.querySelectorAll("p:not([hidden])")].some((p) => /No published gauge is in this place/.test(p.textContent ?? "")),
           search: window.location.search,
           scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
-          /* Each card keeps its figures and source behind one closed
-           * disclosure, so 142 gauges stay a readable page on a phone. */
-          collapsed: [...document.querySelectorAll(".rivers-group article.river[data-station]")]
+          /* The open card keeps its figures and source behind one closed
+           * disclosure (ADR-178). */
+          collapsed: [...document.querySelectorAll("article.river[data-station]")]
             .every((article) => {
               const more = article.querySelector("details.river-more");
               return more !== null && !more.open && more.querySelector(".river-status") !== null

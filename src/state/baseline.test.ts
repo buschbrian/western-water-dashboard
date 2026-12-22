@@ -164,7 +164,7 @@ describe("the words the panel shows", () => {
     });
     const text = describeBaseline(activeBaseline(both, "climate"), CHOICES);
     expect(text).toContain("1,400 acre-feet");
-    expect(text).toContain("64.3%");
+    expect(text).toContain("(now at 64.3% of normal)");
     expect(text).toContain("30 years of 1991 through 2020");
   });
 

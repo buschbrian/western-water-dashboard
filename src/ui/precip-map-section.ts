@@ -365,7 +365,7 @@ export function createPrecipMapSection(
     yearsTable.details);
 
 
-  /* The switch: two plain toggle buttons, the card's own idiom for one choice. */
+  /* The map modes use the same toggle buttons as the day chooser. */
   const switchHead = document.createElement("div");
   switchHead.className = "precip-storm-head precip-map-mode-head";
   const switchGroup = document.createElement("div");
@@ -373,7 +373,7 @@ export function createPrecipMapSection(
   switchGroup.setAttribute("role", "group");
   switchGroup.setAttribute("aria-label", "What the map shows");
   const modeButtons = new Map<PrecipMapMode, HTMLButtonElement>();
-  for (const [mode, label] of [["rain", "Rain"], ["soil", soilSwitchLabel(null)], ["years", "Season against past years"]] as const) {
+  for (const [mode, label] of [["rain", "Precipitation"], ["soil", soilSwitchLabel(null)], ["years", "Season against past years"]] as const) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;

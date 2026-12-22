@@ -494,5 +494,13 @@ interface Window {
     failed: boolean;
     /** How many place menus (Where, Drainage area) the page offers (ADR-168). */
     placeMenus: number;
+    /** Gauges in view whose newest reading is late (ADR-178). */
+    late: number;
+    /** The station number of the gauge whose card is open. */
+    selected: string | null;
+    /** The map loads only near the screen, after the tables. */
+    map: "waiting" | "loading" | "ready" | "failed";
+    /** Marks the map draws for the chosen place. */
+    mapped: number;
   };
 }

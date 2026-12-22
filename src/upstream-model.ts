@@ -37,16 +37,29 @@ export interface UpstreamSummary {
 /** Fewer rows than this are listed as they are; more are grouped by basin. */
 export const GROUP_AFTER = 8;
 
+/**
+ * The stations a trace names that today's roster publishes, in trace order.
+ * The trace is committed and the roster is not: a reservoir withdrawn since
+ * the trace was taken is still in the trace, and is not one of these. Every
+ * count of "published reservoirs upstream" comes from here, so a count and
+ * the rows under it cannot disagree.
+ */
+export function publishedUpstream(
+  stations: readonly string[], roster: readonly Reservoir[]
+): Reservoir[] {
+  const byStation = new Map(roster
+    .filter((reservoir) => reservoir.source_station_id)
+    .map((reservoir) => [reservoir.source_station_id as string, reservoir]));
+  return stations
+    .map((station) => byStation.get(station))
+    .filter((reservoir): reservoir is Reservoir => reservoir !== undefined);
+}
+
 export function upstreamSummary(
   stations: readonly string[], roster: readonly Reservoir[],
   label: (reservoir: Reservoir) => string
 ): UpstreamSummary {
-  const byStation = new Map(roster
-    .filter((reservoir) => reservoir.source_station_id)
-    .map((reservoir) => [reservoir.source_station_id as string, reservoir]));
-  const found = stations
-    .map((station) => byStation.get(station))
-    .filter((reservoir): reservoir is Reservoir => reservoir !== undefined);
+  const found = publishedUpstream(stations, roster);
   const bySize = (a: UpstreamRow, b: UpstreamRow): number =>
     sizeBasis(b.reservoir) - sizeBasis(a.reservoir) || a.label.localeCompare(b.label);
   const rows = found

@@ -181,7 +181,7 @@ export function describeBaseline(
   const { normal_af: normal, pct_of_normal: share, sample_years: years } = active.value;
   const amount = `${formatAcreFeet(normal)} acre-feet`;
   const at = share === null || !Number.isFinite(share)
-    ? "" : ` (now at ${formatPercent(share)})`;
+    ? "" : ` (now at ${formatPercent(share)} of normal)`;
   const span = years > 0
     ? `; ${years} ${years === 1 ? "year" : "years"} of ${periodLabel(choices, active.shown)}`
     : "";
