@@ -1641,13 +1641,14 @@ def test_the_reviewed_readings_are_committed_with_their_evidence():
         "RLC": [("2026-2-1 00:00", 58508)],
     }
     assert {station: len(records) for station, records in named.items()} == {
-        "ALM": 21, "BCL": 34, "BTV": 24, "CGS": 4, "CHV": 3, "CTG": 9,
+        "ALM": 22, "BCL": 34, "BTV": 24, "CGS": 4, "CHV": 3, "CTG": 9,
         "LVY": 16, "MHW": 2, "SLC": 3,
         # The ADR-158 batch of 2026-11-11, one reading each but Lower Bear's two.
         "ELC": 1, "HNT": 1, "HTH": 1, "LKF": 1, "LPY": 1, "LWB": 2, "LYS": 1,
         "NAT": 1, "PT6": 1, "PT7": 1,
     }
     assert ("2020-4-4 00:00", 8918440) in named["ALM"]
+    assert ("2026-12-21 00:00", 282271) in named["ALM"]
     assert ("2016-7-30 00:00", 955539) in named["BCL"]
     assert ("2017-12-26 00:00", 935746) in named["BTV"]
     assert ("2021-5-27 00:00", 364768) in named["CHV"]
@@ -1798,6 +1799,25 @@ def test_the_record_figures_are_computed_without_the_excluded_readings(monkeypat
                          source_key="cdec", source_station_id="ALM")
     assert record["record_max_af"] == 1102825
     assert record["record_min_af"] == 888881
+
+
+def test_an_excluded_newest_reading_leaves_the_day_before_as_the_newest(monkeypatch):
+    """The published value and its date are the last accepted reading's.
+
+    Lake Almanor's 282,271 on 21 December 2026 was the newest reading, so it
+    was the reservoir's current storage and its seven-day change.
+    """
+    monkeypatch.setattr(R.providers, "_get_cdec_json", lambda params: [
+        cdec_row("2026-12-13 00:00", 830194), cdec_row("2026-12-20 00:00", 827070),
+        cdec_row("2026-12-21 00:00", 282271)])
+    frame = R.fetch_cdec_series("ALM", "daily", "20261201", "20261223")
+    record = R.summarize("Lake Almanor", None, 40.2, -121.2, frame,
+                         pd.Timestamp("2026-12-22"),
+                         {"capacity_af": 1140000.0, "capacity_basis": "normal_storage"},
+                         source_key="cdec", source_station_id="ALM")
+    assert record["as_of"] == "2026-12-20"
+    assert record["current_storage_af"] == 827070
+    assert record["change_7d_af"] == -3124
 
 
 def test_without_the_exclusions_the_same_series_is_reported_for_review(monkeypatch, capsys):

@@ -472,6 +472,11 @@ carry their own `schema_version`, and the seasonal estimator carries its own
   and a reservoir with no published reservoir above it still says how many
   are not published today.
 
+- **Lake Almanor's 282,271 acre-feet on 21 December 2026 is excluded**
+  (ADR-116). The day before was 827,070, and the lake level did not fall.
+  The reading took about 545,000 acre-feet off the regional total for one day.
+  The provider question is in issue #103.
+
 - **Two false record lows are excluded** (ADR-116): Barrett's July 2024
   month-end of 1,607 acre-feet, between 32,598 and 29,306, and Box Canyon's
   60 acre-feet on 16 June 2020, between 41,880 and 43,220. Each names its
