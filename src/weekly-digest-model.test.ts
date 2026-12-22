@@ -3,7 +3,8 @@ import { readPayload, readSnowpackSeasonFixture } from "./data/payload-fixture";
 import { weeklyScopeText, weeklySummary, type WeeklySnow } from "./weekly-model";
 import { describeWeek } from "./viz/weekly-summary";
 import { appendDigest, correctSnow, digestEntry, snowFrameLine, validateDigestLedger, weekOf } from "./weekly-digest-model";
-import { weeklyFeeds, weeklyPage } from "./build/weekly-pages";
+import { existsSync } from "node:fs";
+import { WEEKLY_PAGE_LINKS, weeklyFeeds, weeklyIndex, weeklyPage } from "./build/weekly-pages";
 import { weeklyReadingNotes } from "./state/figures-text";
 import { formatDate } from "./viz/format";
 
@@ -90,6 +91,31 @@ describe("frozen weekly digests", () => {
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;/textarea&gt;");
     expect(html).toContain("weekly-2026-11-09.png");
+  });
+  it("carries the site's header, face and mark at both depths, with links that exist", () => {
+    const saved = entry();
+    const policy = "default-src 'self'";
+    for (const [root, html] of [["./", weeklyIndex({ schema_version: 1, entries: [saved] }, policy)],
+      ["../", weeklyPage(saved, policy)]] as const) {
+      expect(html).toContain(`<a class="brand" href="${root}?state=all">`);
+      for (const [page, text] of WEEKLY_PAGE_LINKS) {
+        expect(html).toContain(`<a href="${root}${page}?state=all">${text}</a>`);
+        expect(existsSync(page || "index.html"), page).toBe(true);
+      }
+      for (const asset of ["favicon.svg", "fonts/atkinson-hyperlegible-next/latin-wght-normal.woff2"]) {
+        expect(html).toContain(`"${root}${asset}"`);
+        expect(existsSync(`public/${asset}`), asset).toBe(true);
+      }
+      expect(html).not.toMatch(/Arial|<script/);
+    }
+  });
+  it("lists each saved week with the figure its picture shows", () => {
+    const saved = entry();
+    const html = weeklyIndex({ schema_version: 1, entries: [saved] }, "default-src 'self'");
+    expect(html).toContain(`share/weekly-${saved.week}.html`);
+    expect(html).toContain(`<p class="figure">${saved.frame.figure}</p>`);
+    expect(weeklyIndex({ schema_version: 1, entries: [] }, "default-src 'self'"))
+      .toContain("No weekly summary has been captured yet.");
   });
   it("bounds the feed to 52 weeks without changing the saved ledger", () => {
     const template = entry();

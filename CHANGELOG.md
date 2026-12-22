@@ -245,6 +245,10 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
+- **The saved weekly pages look like the rest of the site.** They carry its
+  name, page links, typeface and light and dark colours, and the list gives
+  each week's saved figure. No saved figure, address or feed changed.
+
 - **ArcGIS packages 5.2.13 and Calcite 5.2.2** (2026-12-15). Charts resolve
   Calcite `light-dark()` tokens, so the 1.1.1 pin is gone, and the Calcite
   slider names its handle from its `label`, so `src/ui/slider-label.ts` is gone.
