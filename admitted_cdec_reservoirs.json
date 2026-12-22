@@ -214,6 +214,15 @@
         "source_url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ALM&SensorNums=15&dur_code=D&Start=2025-02-07&End=2025-02-10",
         "reviewed_on": "2026-10-31",
         "issue_url": "https://github.com/buschbrian/western-water-dashboard/issues/103"
+      },
+      {
+        "sensor": 15,
+        "stamp": "2026-12-21 00:00",
+        "value": 282271,
+        "reason": "282,271 acre-feet, one day after 827,070 on 20 December 2026. The lake level did not fall: CDEC reports 4,481.67 feet on 20 December and 4,481.72 on 21 December. On 17 December the same level, 4,481.72 feet, went with 828,271 acre-feet.",
+        "source_url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ALM&SensorNums=15,6&dur_code=D&Start=2026-12-17&End=2026-12-21",
+        "reviewed_on": "2026-12-22",
+        "issue_url": "https://github.com/buschbrian/western-water-dashboard/issues/103"
       }
     ],
     "BCL": [

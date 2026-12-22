@@ -147,7 +147,10 @@ record's `issue_url` names that station's issue. On 2026-11-04 every excluded
 reading was still served unchanged; #105, #108, #109, #110 and #111 are closed
 under ADR-152 because every reading in them is a mechanical error (a zero, a
 power-of-ten shift, one digit dropped or added, or a same-day exchange with
-another station), and the exclusions stay. The refresh now prints a "Record figure for review" warning for a
+another station), and the exclusions stay. A twenty-second Lake Almanor reading was excluded on 2026-12-22: 282,271
+acre-feet on 21 December 2026, one day after 827,070, while CDEC's own lake
+level (sensor 6) stayed at 4,481.7 feet. It meets no ADR-152 test, so it stays
+with the provider in #103. The refresh now prints a "Record figure for review" warning for a
 record high above the full level or a record low far below its neighbours
 (`admission.record_figure_findings`). It removes nothing; a person decides.
 The refresh step's full log is the complete referral list. Review it even
