@@ -34,6 +34,7 @@ import "@arcgis/map-components/components/arcgis-scale-bar";
 import ArcGISMap from "@arcgis/core/Map";
 import Graphic from "@arcgis/core/Graphic";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
+import { installAnonymousAuthPolicy } from "../arcgis/basemaps";
 
 export interface ReservoirImageryElement extends HTMLElement {
   map?: ArcGISMap | null | undefined;
@@ -94,6 +95,8 @@ export async function mountReservoirImagery(
   /* One mark, and nothing about it opens: no popup template is set, so the
      facts stay in the rows above instead of repeating over a smaller
      picture. */
+  // A refused tile service must fail, not ask a visitor to sign in (ADR-004).
+  installAnonymousAuthPolicy();
   const markerLayer = new GraphicsLayer();
   /* Two marks for one point: a wide translucent halo so the site reads
      against imagery of any season, and the solid dot inside it. */
