@@ -631,7 +631,7 @@ function chartDetail(reservoir: Reservoir): ChartRecordDetail {
     detail.historyRank = rankWithYears(
       reservoir.seasonal_percentile, reservoir.seasonal_sample_years,
       reservoir.seasonal_rank ?? null, reservoir.seasonal_rank_of ?? null,
-      rankSpan(reservoir.first_obs, reservoir.as_of));
+      rankSpan(reservoir.first_obs, reservoir.as_of, reservoir.seasonal_rank_of ?? null));
   }
   if (reservoir.change_30d_af !== null) {
     detail.change30d = {

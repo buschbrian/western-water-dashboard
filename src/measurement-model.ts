@@ -96,7 +96,7 @@ export function extremeRows(measure: MeasurementSummary, unit: string,
       value: `${format(measure.record_low)} ${unit} on ${formatDate(measure.record_low_date)}` },
     { label: "History rank",
       value: rankSentence(measure.seasonal_rank, measure.seasonal_rank_of,
-        rankSpan(measure.first_obs, measure.as_of)) }
+        rankSpan(measure.first_obs, measure.as_of, measure.seasonal_rank_of)) }
   ];
 }
 

@@ -685,10 +685,14 @@ describe("what the panel says is upstream", () => {
 
 describe("what a rank and a change are measured against", () => {
   it("names the years a rank was taken from, and none for a single year", () => {
-    expect(rankSpan("2019-03-01", "2024-06-30")).toBe(" (between 2019 and 2024)");
-    expect(rankSpan("2024-01-01", "2024-06-30")).toBe("");
-    expect(rankWithYears(18.2, 11, 3, 12, rankSpan("2015-01-01", "2026-06-30")))
+    expect(rankSpan("2019-03-01", "2024-06-30", 6)).toBe(" (between 2019 and 2024)");
+    expect(rankSpan("2024-01-01", "2024-06-30", null)).toBe("");
+    expect(rankWithYears(18.2, 11, 3, 12, rankSpan("2015-01-01", "2026-06-30", 12)))
       .toBe("3rd-lowest of 12 years (between 2015 and 2026), 18.2%");
+  });
+
+  it("names no span that holds fewer years than the rank counts", () => {
+    expect(rankSpan("2015-01-01", "2026-12-28", 13)).toBe("");
   });
 
   it("keeps the amount and the date where there is no share to give", () => {

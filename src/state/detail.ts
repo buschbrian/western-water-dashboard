@@ -289,11 +289,16 @@ export const MINIMUM_YEARS_FOR_PERCENTILE = 10;
  * " (between 2015 and 2026)": the years a rank was taken from, from the first
  * reading held to the reading ranked. "Between", because a year with no
  * reading near the date is not one of them.
+ *
+ * Empty where the rank counts more years than that span holds: near the new
+ * year, an early-January reading votes with the year before it
+ * (`annual_seasonal_values`), so the first vote can precede the first reading.
  */
-export function rankSpan(firstObs: string, asOf: string): string {
-  const first = firstObs.slice(0, 4);
-  const last = asOf.slice(0, 4);
-  return first < last ? ` (between ${first} and ${last})` : "";
+export function rankSpan(firstObs: string, asOf: string, rankOf: number | null): string {
+  const first = Number(firstObs.slice(0, 4));
+  const last = Number(asOf.slice(0, 4));
+  return first < last && (rankOf === null || rankOf <= last - first + 1)
+    ? ` (between ${first} and ${last})` : "";
 }
 
 /**
@@ -524,7 +529,7 @@ export function describeReservoir(
         value: rankWithYears(
           reservoir.seasonal_percentile, reservoir.seasonal_sample_years,
           reservoir.seasonal_rank ?? null, reservoir.seasonal_rank_of ?? null,
-          rankSpan(reservoir.first_obs, reservoir.as_of))
+          rankSpan(reservoir.first_obs, reservoir.as_of, reservoir.seasonal_rank_of ?? null))
       },
       { label: "Reading date", value: formatDate(reservoir.as_of) },
       {
