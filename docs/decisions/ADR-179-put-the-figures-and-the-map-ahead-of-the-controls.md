@@ -1,10 +1,10 @@
 # ADR-179: Put the figures and the map ahead of the controls
 
-- Status: Proposed
+- Status: Accepted (Brian Busch, 2026-12-22)
 - Date: 2026-12-21
 - Extends: ADR-084, ADR-093 and ADR-094 (the place controls), ADR-153 and
   ADR-156 (the storage map's summary)
-- Would supersede: ADR-094, only for where the Site options pane sits
+- Supersedes: ADR-094, only for where the Site options pane sits
 
 ## Context
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted; where the Site options pane sits superseded by ADR-179
 
 ## Date
 
