@@ -77,9 +77,11 @@ key and sensor (`load_excluded_readings(path, None)`), applied in
 excluded against USGS 09091900: 263.24 acre-feet stamped 28, 29 and 30 October,
 278.55 on 31 October and 400.65 on 1 November 2026. RISE corrected its 24 to
 27 October results, then its 28 and 29 October results; the corrected raw
-values pass through. The November 2 release publishes the accepted 29 October
-reading marked late and infers no replacement storage. The provider
-discrepancy remains open in [issue #91](https://github.com/buschbrian/western-water-dashboard/issues/91).
+values pass through. By 21 December 2026 RISE had corrected the other three
+as well: the five days now read 1,472.22, 1,525.74, 1,579.79, 1,635.93 and
+1,697.45 acre-feet, and the elevations agree with USGS 09091900 on the same
+days. The five exclusions match nothing now and stay as the record of the
+review ([issue #91](https://github.com/buschbrian/western-water-dashboard/issues/91)).
 Each day's value is its own
 exclusion, so a further false day needs its own reviewed record; the series
 then ends at the last good reading and the ordinary stale and withdrawal rules

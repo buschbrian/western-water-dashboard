@@ -14,6 +14,7 @@ only to answer "why was this tried, and what did it measure?".
 | Journal | Slice it records |
 |---|---|
 | [modernization-2026.md](modernization-2026.md) | Phases 0–7: the zero-build pages becoming the typed ArcGIS 5.1 application, plus the dated review passes. Moved here from the repository root on 2026-08-21. |
+| [visitor-review-2026-12.md](visitor-review-2026-12.md) | A review of every page, record, open issue and late feed on 2026-12-21, with the decisions it left for the owner. |
 
 ## Journals that stayed in `docs/`
 

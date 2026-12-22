@@ -365,9 +365,9 @@ Current product work is narrower, in the order it should be worked:
 - settle the California and U.S. Geological Survey candidates still held
   for source disagreements, each named with its finding in its roster file;
 - keep automatically reported late and withdrawn feeds under review;
-- track the open Rifle Gap provider discrepancy (#91) and California source
-  issues (#44–47, #100, #103–111). Reviewed exclusions do not claim the provider
-  corrected a reading. Record-figure warnings are referrals for review, not
+- track the provider readings that no rule in ADR-152 explains (#45–47, #100,
+  #103, #104, #106, #107, #123, #124). Reviewed exclusions do not claim the
+  provider corrected a reading. Record-figure warnings are referrals for review, not
   permission for automatic exclusion (ADR-150);
 - re-check the vendor accessibility item and the content policy on the next
   SDK upgrade: the `aria-prohibited-attr` entry in `AXE_EXCEPTIONS` and the

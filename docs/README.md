@@ -98,8 +98,9 @@ should be worked:
    restriction impact and remaining source work are measured in
    [`OPERATING-RESTRICTION-REVIEW.md`](OPERATING-RESTRICTION-REVIEW.md).
 3. **Keep feed reports and provider discrepancies under review.** The late
-   and withdrawn reports, Rifle Gap issue #91 and the California source
-   issues remain open work. Read the refresh log's record-figure warnings as
+   and withdrawn reports and the provider readings that no rule in ADR-152
+   explains (#45–47, #100, #103, #104, #106, #107, #123, #124) remain open
+   work. Read the refresh log's record-figure warnings as
    referrals, not exclusions; the full log can contain more than GitHub's
    warning annotations show.
 4. **The vendor accessibility item and the content policy**, both due on the
