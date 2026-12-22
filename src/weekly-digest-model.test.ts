@@ -114,6 +114,10 @@ describe("frozen weekly digests", () => {
     const html = weeklyIndex({ schema_version: 1, entries: [saved] }, "default-src 'self'");
     expect(html).toContain(`share/weekly-${saved.week}.html`);
     expect(html).toContain(`<p class="figure">${saved.frame.figure}</p>`);
+    expect(html).not.toContain("corrected on");
+    /* A corrected figure says so wherever it is shown (ADR-176). */
+    expect(weeklyIndex({ schema_version: 1, entries: [{ ...saved, corrected: "2026-12-15T20:38:49.080Z" }] },
+      "default-src 'self'")).toContain("Snow figures corrected on Dec 15, 2026.");
     expect(weeklyIndex({ schema_version: 1, entries: [] }, "default-src 'self'"))
       .toContain("No weekly summary has been captured yet.");
   });

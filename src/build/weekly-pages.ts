@@ -68,7 +68,7 @@ main{max-width:48rem;margin:auto;padding:2rem 1.25rem}h1{font-size:2rem;line-hei
 nav{display:flex;gap:0 1.25rem;flex-wrap:wrap}nav a{padding-block:.75rem}
 .weeks{padding:0;list-style:none}.weeks li{padding-block:1rem;border-block-start:1px solid var(--border)}.weeks p{margin:0;color:var(--muted)}
 .weeks a{font-weight:700}.weeks .figure{color:var(--text);font-size:1.25rem;font-weight:700}
-textarea{box-sizing:border-box;width:100%;font:inherit;min-height:18rem;padding:.75rem;background:var(--raised);color:var(--text);border:1px solid var(--border)}time{color:var(--muted)}`;
+textarea{box-sizing:border-box;width:100%;font:inherit;min-height:18rem;padding:.75rem;background:var(--raised);color:var(--text);border:1px solid var(--muted)}time{color:var(--muted)}`;
 
 function document(title: string, body: string, path: string, policy: string, preview?: WeeklyDigestEntry): string {
   const root = path.startsWith("share/") ? "../" : "./";
@@ -110,11 +110,12 @@ ${entry.sections.map((section) => `<section><h2>${escape(section.heading)}</h2>$
 export function weeklyIndex(ledger: WeeklyDigestLedger, policy: string): string {
   const weeks = [...ledger.entries].reverse().map((entry) =>
     `<li><a href="share/${slug(entry)}.html">${escape(entry.frame.name)}</a><p class="figure">${escape(entry.frame.figure)}</p>${
-      [entry.frame.stored, ...entry.frame.lines].filter(Boolean).map((line) => `<p>${escape(line!)}</p>`).join("")}</li>`).join("");
+      [entry.frame.stored, ...entry.frame.lines].filter(Boolean).map((line) => `<p>${escape(line!)}</p>`).join("")}${
+      entry.corrected ? `<p>Snow figures corrected on ${formatDate(entry.corrected.slice(0, 10))}. The week's page gives the first figures.</p>` : ""}</li>`).join("");
   return document("Weekly summaries",
     `<nav aria-label="Weekly summary links"><a href="overview.html?state=all">Current storage charts</a><a href="feed.xml">Atom feed</a><a href="feed.json">JSON feed</a></nav>
 <h1>Weekly summaries</h1><p>Saved figures for the whole West, with their dates and reporting coverage. Nothing is posted automatically.</p>
-${weeks ? `<ol class="weeks">${weeks}</ol>` : "<p>No weekly summary has been captured yet.</p>"}`, "weekly.html", policy);
+${weeks ? `<ol class="weeks" role="list">${weeks}</ol>` : "<p>No weekly summary has been captured yet.</p>"}`, "weekly.html", policy);
 }
 
 export async function writeWeeklyPages(root: string, outDir: string, policy: string): Promise<{
