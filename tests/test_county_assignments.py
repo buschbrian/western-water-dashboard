@@ -35,10 +35,10 @@ def test_every_published_reservoir_has_a_county():
     Read from the committed roster rather than reservoirs.json, per the rule
     in CLAUDE.md: a quiet feed withdraws a record (ADR-056), and a test that
     reads the payload would let a withdrawal silently retire the assertion.
+    `ALL_RESERVOIR_IDS` is every provider's roster, and is what
+    tools/build_county_assignments.py walks.
     """
-    roster = set(json.loads(
-        (ROOT / "admitted_reservoirs.json").read_text(encoding="utf-8"))["reservoirs"])
-    roster |= set(refresh_reservoirs.RESERVOIRS)
+    roster = set(refresh_reservoirs.ALL_RESERVOIR_IDS)
     missing = sorted(roster - set(COUNTIES["counties"]))
     assert not missing, f"no county assignment for: {', '.join(missing)}"
 

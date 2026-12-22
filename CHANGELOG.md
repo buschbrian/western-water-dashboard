@@ -390,6 +390,13 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Three reservoirs had no county or state.** Grant Lake (Mono County,
+  California), Topaz Lake (Douglas County, Nevada) and Vail Lake (Riverside
+  County, California) joined the roster after the last full county build, so
+  every State and County filter left them out. From the next morning refresh,
+  the California state totals include Grant Lake and Vail Lake, and the
+  Nevada state totals include Topaz Lake. The test now reads every
+  provider's roster.
 - **Ross, Lake Chelan, Upper Baker and Lake Shannon read their monthly
   series.** Their daily series stopped on November 1, 2026, so all four were
   due to leave the site about December 31 (ADR-056). The same stations'
