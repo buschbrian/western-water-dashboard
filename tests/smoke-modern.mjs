@@ -8978,6 +8978,14 @@ async function checkRiverPlaces() {
           && new URLSearchParams(shown.search).get("area") === new URLSearchParams(scenario.search).get("area"),
           `${label}: the link ${scenario.search} became ${shown.search}`);
       }
+      /* A saved link to a subbasin, with no level, still reaches that subbasin. */
+      const subbasin = inArea[0].huc8;
+      await tab.goto(`${URL}rivers.html?state=${state}&area=${subbasin}`, { waitUntil: "load", timeout: 90000 });
+      await tab.waitForFunction(() => window.__riversReady !== undefined, null, { timeout: 60000 });
+      const drought = await tab.evaluate(() => document.getElementById("menu-drought-link").getAttribute("href"));
+      const carried = new URL(drought, URL).searchParams;
+      check(carried.get("area") === subbasin && carried.get("level") === "8",
+        `${label}: the subbasin ${subbasin} became ${drought} on the drought page`);
       await checkAccessibility(tab, check, `${label}, one drainage area`);
       await tab.route("**/rivers.json", (route) => route.abort());
       await tab.goto(`${URL}rivers.html?state=${state}`, { waitUntil: "load", timeout: 90000 });

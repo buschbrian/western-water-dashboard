@@ -583,6 +583,11 @@ async function run(): Promise<void> {
     ]);
     const start = openingSelectionFromSearch(window.location.search, 8);
     const level = levelFromSearch(window.location.search);
+    /* A saved link may name a subbasin and no level. */
+    if (start.area !== null && start.area.length > level) {
+      writePlace({ state: start.state, area: start.area }, level);
+      updatePageLinks(window.location.search);
+    }
     let view: RiversView | null = null;
     const controls = placeControls(payload, rosters, start, (place) => {
       writePlace(place, level);
