@@ -87,6 +87,13 @@ Every reading was asked for again from its provider on 2026-12-21.
    JavaScript" under the page name. The snow tile "Best against normal" gives a
    past day beside today's figure. ADR-105's lowest zoom hides some reservoirs
    on a phone.
+8. **Late readings in the weekly net change** (ADR-176 governs a correction).
+   The weekly summaries and the storage charts' weekly card add each
+   reservoir's last seven-day change, even where that reading is late. On
+   2026-12-21 the 58 late reservoirs carried −95,130 of the 224,279 acre-feet,
+   and 34,000 of that was Ross for the week that ended on 1 November. The new
+   line on the storage map leaves late readings out. Recommended: do the same
+   in `weeklyStorage` for the weeks to come, and leave the saved weeks alone.
 
 ## Accepted and not yet carried out
 
