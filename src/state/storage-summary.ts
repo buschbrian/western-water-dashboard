@@ -281,7 +281,7 @@ export function describeStorageScope(
   }
   const [inside, outside] = [largeReservoirNames(large, true), largeReservoirNames(large, false)];
   if (inside || outside) {
-    lines.push(`The total ${[inside && `includes ${inside}`, outside && `leaves out ${outside}`]
+    lines.push(`The total ${[inside && `includes ${inside}`, outside && `excludes ${outside}`]
       .filter(Boolean).join(" and ")}.`);
   }
   return lines.join(" ");

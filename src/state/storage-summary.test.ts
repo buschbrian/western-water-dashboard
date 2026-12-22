@@ -88,7 +88,7 @@ describe("the storage map headline in sentences", () => {
       reporting: 2, scopeCount: 4, percentCapacityReporting: 70
     }, [{ name: "Lake Mead", included: false }], null)).toBe(
       "The figures for Arizona cover the reservoirs that reported for this month: 2 of 4. "
-      + "They account for 70.0% of the combined full level. The total leaves out Lake Mead."
+      + "They account for 70.0% of the combined full level. The total excludes Lake Mead."
     );
   });
 
@@ -99,7 +99,7 @@ describe("the storage map headline in sentences", () => {
     expect(largeReservoirPhrase(both(false, true))).toBe("including Lake Mead, excluding Lake Powell");
     expect(largeReservoirPhrase([])).toBe("");
     expect(describeStorageScope("all states", 3, null, both(true, false), null))
-      .toMatch(/The total includes Lake Powell and leaves out Lake Mead\.$/);
+      .toMatch(/The total includes Lake Powell and excludes Lake Mead\.$/);
   });
 
   it("leaves out absent coverage and keeps the companion storage sentences", () => {
