@@ -390,6 +390,13 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **Ross, Lake Chelan, Upper Baker and Lake Shannon read their monthly
+  series.** Their daily series stopped on November 1, 2026, so all four were
+  due to leave the site about December 31 (ADR-056). The same stations'
+  month-end series is current to November 30, and is equal to the daily one on
+  all 136 month-ends they share since 2015. They now show one reading a month
+  and no seven-day change, as Mayfield does.
+
 - **Five places that said the wrong thing about missing or changing data.**
   A drought row for an area with no seasonal storage no longer says storage is
   "not available just now". The storage charts draw no 12-month history for
