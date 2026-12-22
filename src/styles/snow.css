@@ -5,7 +5,8 @@
 /* Cards one after another. Without a gap each card's border sat on the
  * next one's. */
 :is(#snow-content, #precip-content) > .overview-card + .overview-card { margin-block-start: var(--space-3); }
-/* The copy block is a card between the summary tiles and the map card. */
+#precip-content > .dashboard-filterbar { margin-block-end: var(--space-3); }
+/* The copy block follows the map card. */
 #snow-content > .copy-figures { margin-block: var(--space-3); }
 
 /* The season curves render with a viewBox measured from their host rather
@@ -108,6 +109,7 @@
 }
 @media (max-width: 42rem) {
   .snow-day-row { flex-wrap: wrap; }
+  .snow-day-reading { min-width: 0; white-space: normal; }
   .snow-day-row calcite-slider { flex-basis: 100%; order: 3; }
 }
 
@@ -150,26 +152,31 @@
       rgb(110 118 126 / .85) 0 1.5px, transparent 1.5px 4px);
 }
 
-/* The season choice (ADR-121). Its own row between the place summary and the
-   cards, because it is neither a place nor a table filter: it changes which
-   year every figure below describes. Outside the filter bar so it is not
-   folded away behind "Show filters" on a phone. */
-.snow-season-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem 1rem;
-  align-items: end;
-  margin: .6rem .15rem 0;
-}
-.snow-season-row[hidden] { display: none; }
-.snow-season-control { min-inline-size: 0; inline-size: min(100%, 16rem); }
-.snow-season-control calcite-select { inline-size: 100%; }
+/* Place and season share the wide row. The season stays visible when the
+   place controls fold on a phone. */
+#snow-filter-controls { display: contents; }
+.snow-season-row { min-width: 0; }
 .snow-season-note {
-  flex: 1 1 16rem;
-  min-inline-size: 0;
-  margin: 0 0 .55rem;
+  grid-column: 1 / -1;
+  margin: 0;
   color: var(--app-muted);
   font-size: .8rem;
+}
+.snow-site-controls {
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+.snow-site-controls + .filter-status { margin-block: 0 var(--space-2); }
+@media (max-width: 42rem) {
+  .snow-place-filterbar.mobile-filterbar:not(.mobile-filters-open) > .snow-place-controls {
+    display: grid;
+  }
+  .snow-place-filterbar:not(.mobile-filters-open) #snow-filter-controls,
+  .snow-site-controls:not(.mobile-filters-open) > .snow-site-filter-controls { display: none; }
+  .snow-place-filterbar.mobile-filterbar:not(.mobile-filters-open) > .snow-place-controls:has(> .snow-season-row[hidden]) {
+    display: none;
+  }
 }
 
 /* The early-season way to the last finished season's peak, under the day
@@ -416,8 +423,28 @@
 .precip-map-slot .view-map-host { block-size: clamp(20rem, 58vh, 36rem); }
 .precip-map-key, .precip-soil-key { margin-block-start: var(--space-2); }
 
-/* The precipitation map's "Rain | Soil moisture" switch (ADR-142). The day
+/* The precipitation map mode switch (ADR-142). The day
  * buttons and the rain list hide in soil mode; a flex row needs its own
  * rule for `hidden`. */
 .precip-storm-head[hidden], .precip-map-mode-rain[hidden], .precip-map-mode-soil[hidden] { display: none; }
 .precip-map-mode-head { margin-block-start: var(--space-2); }
+
+.precip-map-and-results > *,
+.precip-map-mode-head .precip-range { min-width: 0; }
+/* Three long names do not fit one row on a phone, and a name cannot break. */
+@media (max-width: 42rem) {
+  .precip-map-mode-head .precip-range { flex-wrap: wrap; gap: var(--space-1); }
+  .precip-map-mode-head .precip-range button {
+    border-radius: .35rem;
+    border-inline-start: 1px solid var(--app-border);
+  }
+  .precip-map-mode-head .precip-range button[aria-pressed="true"] { border-color: var(--app-accent); }
+}
+@media (min-width: 72rem) {
+  .precip-map-and-results:has(> .precip-storm-results:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    align-items: start;
+    gap: var(--space-4);
+  }
+}

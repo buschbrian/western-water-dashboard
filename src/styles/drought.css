@@ -291,3 +291,14 @@
   .drought-calendar-rows { gap: .3rem; }
   .drought-calendar-years span:not(.drought-calendar-now-label):nth-child(even) { display: none; }
 }
+
+/* The presentation controls remain the final pane in the filter card. */
+#drought-map-controls {
+  grid-column: 1 / -1;
+  gap: var(--space-1);
+  margin-block-start: 0;
+  padding-block-start: var(--space-2);
+}
+@media (min-width: 72rem) {
+  #drought-content .filterbar-head-actions { margin-inline-end: var(--space-2); }
+}

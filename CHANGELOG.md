@@ -13,6 +13,11 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Added
 
+- The storage map summary gives the seven-day storage change for its place
+  and counts the reservoirs that report every day (ADR-179). Where
+  the place also holds steady pools or flood-control basins, the change is of
+  its seasonal reservoirs, as the headline is. Late readings are left out.
+
 - **Soil moisture compared with past years** (ADR-169). The precipitation
   map's soil mode opens on each station's soil moisture against its own past
   years on the same date, in five classes from much drier to much wetter than
@@ -245,6 +250,14 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
+- Snowpack and Drought use shorter place controls so the figures and map
+  start higher on the page. Snowpack site options now sit above the
+  measurement-site table, and the copy controls follow the map.
+- On wide screens, the most precipitation list sits beside the map.
+  The map switch calls the recent rain and snow totals Precipitation.
+- The storage map summary opens on its figures. Under them it names the
+  place, number of reservoirs, reading dates and share of the combined full
+  level with on-time readings.
 - **The saved weekly pages look like the rest of the site.** They carry its
   name, page links, typeface and light and dark colours, and the list gives
   each week's saved figure. No saved figure, address or feed changed.
@@ -394,6 +407,8 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- Snowpack gives the highest reading so far for an unfinished season.
+  Site readings and the table omit the percent when normal snow is under one inch.
 - **Figures that now say what they are measured against.** The normal value
   says the share is "of normal". A change row says "1.3% more water than on"
   a date, not "(+1.3%)", on the reservoir and lake pages, the storage map and

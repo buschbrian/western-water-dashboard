@@ -17,7 +17,7 @@ import {
   tableGeoJson
 } from "./data/export";
 import {
-  monthKeys, monthLabel, monthPercent, monthlyRollup, type MonthlyRollup
+  monthKeys, monthLabel, monthPercent, monthlyRollup
 } from "./data/months";
 import {
   DEFAULT_OPENING_SELECTION,
@@ -36,7 +36,6 @@ import {
 import {
   asScoped, isLakeMead, isLakePowell, isLate, isSeasonalStorage, rollupOfScoped,
   type ScopedReservoirs,
-  type RollupCoverage
 } from "./data/rollup";
 import { offeredStates, stateName, type StateOption } from "./data/state-vocabulary";
 import {
@@ -77,8 +76,9 @@ import {
   baselineChoices, baselineCoverage, FALLBACK_CHOICES, percentOfNormalFor, periodLabel
 } from "./state/baseline";
 import {
-  describeAreaSplit, describeSubtotal, describeUsualStorage, filteredSubtotal, mapSummaryText,
-  PAST_MONTH_NORMAL, PAST_MONTH_SEASONAL
+  describeOtherStorage, describeStorageScope, describeStorageWeek, describeSubtotal,
+  describeUsualStorage, filteredSubtotal, largeReservoirPhrase, mapSummaryText,
+  PAST_MONTH_NORMAL, PAST_MONTH_SEASONAL, type LargeReservoirChoice
 } from "./state/storage-summary";
 import { levelFromSearch, writeLevel } from "./state/level";
 import { supportsDashboard } from "./state/shell";
@@ -121,7 +121,7 @@ import {
   setScopeControl,
   setScopeValue,
   setSubtotal,
-  setAreaSplit,
+  setSummaryNote,
   setSummary,
   setTableCaption,
   setTableRowOpen,
@@ -271,24 +271,6 @@ async function loadData(): Promise<readonly Reservoir[] | null> {
   }
 }
 
-/** When the readings behind the current total were taken. */
-function summaryCoverage(coverage: RollupCoverage): string {
-  const { earliestDate, latestDate } = coverage;
-  if (!earliestDate || !latestDate || earliestDate === latestDate) return "";
-  const onTime = coverage.percentCapacityCurrent;
-  const share = onTime === null ? ""
-    : `, ${formatPercent(onTime)} of it read on time`;
-  return `. Readings from ${formatDate(earliestDate)} to ${formatDate(latestDate)}${share}`;
-}
-
-/** How much of the scope actually reported the month on the slider. */
-function monthlyCoverage(rollup: MonthlyRollup): string {
-  const share = rollup.percentCapacityReporting;
-  if (share === null) return "";
-  return `. ${rollup.reporting} of ${rollup.scopeCount} reported this month, `
-    + `${formatPercent(share)} of the combined full level`;
-}
-
 /**
  * Which very large reservoirs are in the total, said for each one this place
  * can hold. Every dominant reservoir available here is named whatever its
@@ -297,21 +279,19 @@ function monthlyCoverage(rollup: MonthlyRollup): string {
  * place is omitted; asking a California reader about Lake Mead is not
  * context. The scope sentence and the Storage tile both read this.
  */
-function dominantPhrases(): string[] {
+function largeReservoirChoices(): LargeReservoirChoice[] {
   return [
     ...(largeReservoirAvailability.lakePowell
-      ? [`${scope.lakePowell === "include" ? "including" : "excluding"} Lake Powell`]
-      : []),
+      ? [{ name: "Lake Powell", included: scope.lakePowell === "include" }] : []),
     ...(largeReservoirAvailability.lakeMead
-      ? [`${scope.lakeMead === "include" ? "including" : "excluding"} Lake Mead`]
-      : [])
+      ? [{ name: "Lake Mead", included: scope.lakeMead === "include" }] : [])
   ];
 }
 
 /** The place the headline totals, in the words of the State control. */
 function placeName(): string {
   const state = openingScope.selection.state;
-  return state === "all" ? "All states" : stateName(state);
+  return state === "all" ? "all states" : stateName(state);
 }
 
 /* What the summary currently says, for the readiness signal. Written by
@@ -358,16 +338,19 @@ function updateSummary(): void {
       storageAf: monthly?.storageAf ?? 0,
       count: monthly?.reporting ?? 0
     };
-  const dominant = dominantPhrases();
+  const large = largeReservoirChoices();
   /* Compared with normal (ADR-153). The figure is the one the headline's own
    * rollup already made, measured against the reader's period; the note names
    * that period. On a past month there is no comparison, and the tile says so
    * rather than keeping the newest reading's figure under a month's total. */
   const normal = current?.percentOfNormal ?? null;
+  const place = placeName();
+  const seasonalOnly = inScope.some((reservoir) => !isSeasonalStorage(reservoir));
   setSummary({
     percent: formatPercent(rollup.percentFull),
+    "storage-label": seasonalOnly ? "Seasonal storage" : "Storage",
     storage: `${formatAcreFeet(rollup.storageAf)} acre-feet stored`
-      + (dominant.length ? `, ${dominant.join(", ")}` : ""),
+      + (large.length ? `, ${largeReservoirPhrase(large)}` : ""),
     count: String(rollup.count),
     updated: month === null
       ? `Published ${formatDate(publishedAt)}`
@@ -376,17 +359,8 @@ function updateSummary(): void {
     "normal-note": current
       ? describeUsualStorage(current, baselineOptions)
       : PAST_MONTH_NORMAL,
-    // Written from the controls rather than fixed in the markup: it read
-    // "excluding Lake Powell" whatever the reader had chosen.
-    scope: ["Every reservoir", ...dominant].join(", ") +
-      /* What the total was added up from, in time. A combined percentage
-       * looks like one moment's measurement and is not: the newest readings
-       * span weeks, because some providers publish daily and some monthly.
-       * In month mode the risk is the other one -- the population changes
-       * from month to month, so a rise in the figure can be a rise in who
-       * reported rather than in the water. */
-      (current ? summaryCoverage(current.coverage)
-        : monthly ? monthlyCoverage(monthly) : "")
+    scope: describeStorageScope(place, rollup.count, current?.coverage ?? monthly, large,
+      seasonalOnly ? current?.seasonalCount ?? rollup.count : null)
   });
   /* The headline stays the wider total under a county, area or class
    * filter (ADR-029, ADR-095). The filtered rows get their own labelled
@@ -398,14 +372,12 @@ function updateSummary(): void {
   });
   setSubtotal(subtotal === null ? null
     : describeSubtotal(subtotal, baselineOptions, month === null ? null : monthLabel(month)));
-  /* Seasonal storage apart from steady pools and flood-control basins
-   * (ADR-156). Shown only where the place holds such waters. */
-  const seasonalOnly = inScope.some((reservoir) => !isSeasonalStorage(reservoir));
-  const split = current ? describeAreaSplit(placeName(), current) : null;
-  setAreaSplit(split !== null ? split.join(" ")
-    : seasonalOnly ? PAST_MONTH_SEASONAL : null);
+  const otherStorage = current ? describeOtherStorage(current) : [];
+  setSummaryNote("area-split", otherStorage.length ? otherStorage.join(" ")
+    : month !== null && seasonalOnly ? PAST_MONTH_SEASONAL : null);
+  setSummaryNote("week", describeStorageWeek(inScope, month));
   setMapSummary(mapSummaryText({
-    place: placeName(),
+    place: openingScope.selection.state === "all" ? "All states" : place,
     count: rollup.count,
     percentFull: rollup.percentFull,
     percentOfNormal: normal,

@@ -9,12 +9,13 @@
  * (ADR-041).
  */
 import {
-  asScoped, isSeasonalStorage, rollupOfScoped, type ScopedReservoirs, type StatewideRollup
+  asScoped, isSeasonalStorage, rollupOfScoped, type RollupCoverage, type ScopedReservoirs, type StatewideRollup
 } from "../data/rollup";
-import { monthlyRollup, type MonthKey } from "../data/months";
+import { monthlyRollup, type MonthKey, type MonthlyRollup } from "../data/months";
 import { matchesFilter, type FilterState } from "./filters";
 import { periodLabel } from "./baseline";
-import { formatAcreFeet, formatPercent } from "../viz/format";
+import { weeklyStorage } from "../weekly-model";
+import { formatAcreFeet, formatDate, formatPercent } from "../viz/format";
 import type { BaselineChoice, BaselineId } from "../types";
 
 /**
@@ -60,11 +61,16 @@ export type AreaSplit = Pick<StatewideRollup, "percentFull" | "steadyPools" | "f
  * nothing is shown. The words are ADR-156's.
  */
 export function describeAreaSplit(place: string, split: AreaSplit): string[] | null {
-  const { steadyPools, floodSpace } = split;
-  if (steadyPools === null && floodSpace === null) return null;
-  const lines = [split.percentFull === null
+  const lines = describeOtherStorage(split);
+  if (lines.length === 0) return null;
+  return [split.percentFull === null
     ? `${place}: no seasonal storage.`
-    : `${place}: seasonal storage is ${formatPercent(split.percentFull)} full.`];
+    : `${place}: seasonal storage is ${formatPercent(split.percentFull)} full.`, ...lines];
+}
+
+/** The volumes beside the seasonal storage figure (ADR-156). */
+export function describeOtherStorage({ steadyPools, floodSpace }: AreaSplit): string[] {
+  const lines: string[] = [];
   if (steadyPools !== null) {
     lines.push(`${formatAcreFeet(steadyPools.storageAf)} acre-feet in pools held at `
       + "a steady level for barges and power.");
@@ -222,6 +228,80 @@ export interface MapSummaryInput {
 
 function reservoirCount(count: number): string {
   return `${count} ${count === 1 ? "reservoir" : "reservoirs"}`;
+}
+
+type SummaryCoverage = Pick<RollupCoverage, "earliestDate" | "latestDate" | "percentCapacityCurrent">
+  | Pick<MonthlyRollup, "reporting" | "scopeCount" | "percentCapacityReporting">;
+
+/** A very large reservoir the place can hold, and whether the total holds it. */
+export interface LargeReservoirChoice {
+  name: string;
+  included: boolean;
+}
+
+function largeReservoirNames(choices: readonly LargeReservoirChoice[], included: boolean): string {
+  return choices.filter((choice) => choice.included === included)
+    .map((choice) => choice.name).join(" and ");
+}
+
+/** "including Lake Powell and Lake Mead", for the Storage tile (ADR-062). */
+export function largeReservoirPhrase(choices: readonly LargeReservoirChoice[]): string {
+  const [inside, outside] = [largeReservoirNames(choices, true), largeReservoirNames(choices, false)];
+  return [inside && `including ${inside}`, outside && `excluding ${outside}`].filter(Boolean).join(", ");
+}
+
+/** What the figures cover. `seasonalCount` is null where every water here is
+ * seasonal storage, so the two counts would be the same one (ADR-156). */
+export function describeStorageScope(
+  place: string, count: number, coverage: SummaryCoverage | null,
+  large: readonly LargeReservoirChoice[], seasonalCount: number | null
+): string {
+  const seasonalOnly = seasonalCount !== null;
+  const byMonth = coverage !== null && "reporting" in coverage;
+  const lines = byMonth
+    ? [`The figures for ${place} cover the ${seasonalOnly ? "seasonal " : ""}reservoirs that reported `
+      + `for this month: ${coverage.reporting} of ${coverage.scopeCount}.`]
+    : [seasonalOnly
+      ? `The figures for ${place} cover ${seasonalCount} seasonal ${seasonalCount === 1 ? "reservoir" : "reservoirs"} `
+        + `of the ${count} here.`
+      : `The figures for ${place} cover ${reservoirCount(count)}.`];
+  const fullLevel = seasonalOnly ? "combined full level of seasonal reservoirs" : "combined full level";
+  if (coverage && "earliestDate" in coverage) {
+    const { earliestDate, latestDate, percentCapacityCurrent } = coverage;
+    if (earliestDate && latestDate) {
+      lines.push(earliestDate === latestDate
+        ? `The readings are from ${formatDate(latestDate)}.`
+        : `The readings are from ${formatDate(earliestDate)} to ${formatDate(latestDate)}.`);
+    }
+    if (percentCapacityCurrent !== null) {
+      lines.push(`On-time readings cover ${formatPercent(percentCapacityCurrent)} of the ${fullLevel}.`);
+    }
+  } else if (coverage && coverage.percentCapacityReporting !== null) {
+    lines.push(`They account for ${formatPercent(coverage.percentCapacityReporting)} of the ${fullLevel}.`);
+  }
+  const [inside, outside] = [largeReservoirNames(large, true), largeReservoirNames(large, false)];
+  if (inside || outside) {
+    lines.push(`The total ${[inside && `includes ${inside}`, outside && `excludes ${outside}`]
+      .filter(Boolean).join(" and ")}.`);
+  }
+  return lines.join(" ");
+}
+
+/** The seven-day change of the waters the headline totals. A steady pool's rise
+ * or fall is not in the seasonal figure above it, so it is not in this one. A
+ * late reading's change is for an earlier week, so it is left out as well, and
+ * so is a change measured over another number of days. */
+export function describeStorageWeek(rows: ScopedReservoirs, month: MonthKey | null): string | null {
+  if (month !== null) return null;
+  const seasonal = rows.filter(isSeasonalStorage);
+  const kind = seasonal.length < rows.length ? "seasonal " : "";
+  const { measured, netAf } = weeklyStorage(seasonal.filter(
+    (row) => !row.is_stale && (row.change_7d_elapsed_days ?? 7) === 7));
+  if (measured === 0) return `No ${kind}reservoir has an on-time seven-day change.`;
+  const reporters = `${measured} ${kind}${measured === 1 ? "reservoir that reports" : "reservoirs that report"} every day`;
+  const change = netAf === 0 ? "show no net change"
+    : `show a ${netAf > 0 ? "gain" : "loss"} of ${formatAcreFeet(Math.abs(netAf))} acre-feet`;
+  return `Over seven days, on-time readings from ${reporters} ${change}.`;
 }
 
 export function mapSummaryText(input: MapSummaryInput): MapSummaryText {

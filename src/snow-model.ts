@@ -650,6 +650,15 @@ export function normalIsComparable(normalInches: number): boolean {
   return normalInches >= MEANINGFUL_NORMAL_INCHES;
 }
 
+/** The comparison shown in a site's latest reading and table row. */
+export function comparableSitePercent(value: number | null, normal: number | null): number | null {
+  return normal !== null && normalIsComparable(normal) ? percentOfNormal(value, normal) : null;
+}
+
+export function snowHighPointLabel(finished: boolean): string {
+  return finished ? "Season high point" : "Most snow so far this season";
+}
+
 /**
  * Whether a day's percentage is worth promoting, denominator and all.
  *

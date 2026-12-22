@@ -16,7 +16,7 @@ module that owns the behaviour and read the entry point only for the sequence.
 |---|---|---|
 | Storage map | `src/main.ts` | `src/ui/map.ts`, `src/ui/layers.ts`, `src/ui/shell.ts`, `src/state/filters.ts`, `src/state/url.ts`, `src/state/detail.ts`, `src/data/rollup.ts` |
 | Storage charts | `src/overview.ts` | `src/overview-model.ts` (all filtering and grouping), `src/overview-charts.ts`, `src/state/overview-url.ts`, `src/weekly-model.ts` |
-| Precipitation | `src/precipitation.ts` | `src/ui/precipitation-card.ts`, `src/precip-model.ts`, `src/precip-storm-model.ts`, `src/viz/precip-*.ts`; the place from `src/snow-place.ts`, as the snow page and story views narrow it (ADR-130); the map is `src/ui/precip-map-section.ts` (lazy, no static SDK import), `src/ui/precip-map.ts` and `src/precip-map-model.ts` (ADR-131); its "Rain \| Soil moisture" switch is `src/ui/precip-map-mode-model.ts`, `src/soil-map-model.ts`, `src/viz/soil-classes.ts` and `src/data/soil-load.ts`, the soil file fetched on first use (ADR-142); soil mode lists the four largest changes wetter and the four largest drier apart (`soilMostChange`, "Largest increase" and "Largest decrease"); once the soil file is in, its switch button names the end date ("Soil moisture to Oct 26") and the date line gives the ADR-129 set-day share as the reason it can end before the rain totals; the third mode, "Season against past years" (ADR-170), waits on the card's history: until it is in, every area and site draws with no value (`clearStandingValues`), so no other mode's colours stand under its key; if it fails, the map returns to rain and says so, as soil mode does, and choosing the mode again fetches it again (`retryHistory`) |
+| Precipitation | `src/precipitation.ts` | `src/ui/precipitation-card.ts`, `src/precip-model.ts`, `src/precip-storm-model.ts`, `src/viz/precip-*.ts`; the place from `src/snow-place.ts`, as the snow page and story views narrow it (ADR-130); the map is `src/ui/precip-map-section.ts` (lazy, no static SDK import), `src/ui/precip-map.ts` and `src/precip-map-model.ts` (ADR-131); its "Precipitation \| Soil moisture" switch is `src/ui/precip-map-mode-model.ts`, `src/soil-map-model.ts`, `src/viz/soil-classes.ts` and `src/data/soil-load.ts`, the soil file fetched on first use (ADR-142); soil mode lists the four largest changes wetter and the four largest drier apart (`soilMostChange`, "Largest increase" and "Largest decrease"); once the soil file is in, its switch button names the end date ("Soil moisture to Oct 26") and the date line gives the ADR-129 set-day share as the reason it can end before the rain totals; the third mode, "Season against past years" (ADR-170), waits on the card's history: until it is in, every area and site draws with no value (`clearStandingValues`), so no other mode's colours stand under its key; if it fails, the map returns to rain and says so, as soil mode does, and choosing the mode again fetches it again (`retryHistory`) |
 | Snowpack | `src/snow.ts` | `src/snow-model.ts`, `src/ui/snow-map.ts`, `src/viz/snow-curve.ts`, `src/state/snow-url.ts`; the earlier-seasons card is `src/ui/snow-history-card.ts`, `src/snow-history-model.ts` and `src/data/snow-history.ts`, drawn with `src/viz/precip-curve.ts` (ADR-165) |
 | Drought | `src/drought.ts` | `src/drought-model.ts`, `src/ui/drought-map.ts`, `src/viz/drought-*.ts`, `src/state/drought-url.ts` |
 | One reservoir | `src/reservoir.ts` | `src/reservoir-model.ts` (link resolution, both baselines, provenance), `src/reservoir-elevation-model.ts` (the surface level, ADR-135), `src/viz/elevation-years.ts`, `src/ui/reservoir-template.ts`; the reading itself is `describeReservoir`, shared with the map's details panel so the two cannot drift |
@@ -77,8 +77,7 @@ be read) or `none`; the chart's host is `#reservoir-elevation-chart`.
 "Copy these figures" (`src/ui/copy-figures.ts`, sentences from
 `src/state/figures-text.ts`) follows the answer tiles on a found reservoir page,
 the "What moved this week" card on the storage charts page (the same filtered
-rows as the card), the precipitation card's headline figures and the snow
-page's summary tiles. On the snow page it gives the percent of normal with
+rows as the card), the precipitation card's headline figures and the Snowpack map card. On the snow page it gives the percent of normal with
 both amounts and the normal's years, or the depth alone while the normal is
 too small to divide by, and names the place as the summary line does. It is absent
 from the share view and from the withdrawn, held, unknown and landing states,
@@ -610,6 +609,17 @@ to the top or a map notice. Each list row and the table carry the chosen
 period's percent of normal (`percentOfNormalFor`), empty where a reservoir has
 none for that period.
 
+The storage map summary names the place and count, gives the reading dates,
+and reports the share of the combined full level with on-time readings.
+The scope sentence and Storage tile name Lake Powell and Lake Mead where
+applicable (ADR-153). The Storage tile names seasonal storage when the
+place also holds steady pools or flood-control basins. Their volumes appear
+below the tiles (ADR-156). The seven-day volume change uses `weeklyStorage`
+over the same waters as the headline: the same place and lake choices, and
+seasonal reservoirs only (ADR-179). It leaves out late readings, whose seven
+days ended in an earlier week. The line counts the reservoirs that report every
+day and disappears when the map shows a past month.
+
 **The storage charts' weekly card follows every filter** (ADR-149). Its
 storage figures are made from the rows the table shows: both dominant switches
 and the drainage area, narrowed by the state, county, search, reporting and
@@ -663,11 +673,15 @@ fetched when the card comes within 800 pixels of the screen, with
 `"waiting"`. A failed fetch writes its message in the chart's place, hides
 the figures and clears `aria-busy`.
 
-The Snowpack filter card separates place from table filters. State, Area size
-and the hydrologic area form the first pane. The **Site options** pane puts
-Show every site in the upper-right of its heading, then aligns Site name or
-county, Elevation and Reporting below it. Those three controls and their reset
-action narrow only the measurement-site table. The five Snowpack summary
+Snowpack puts State, Area size, the hydrologic area and Snow season in one
+wide row above the figures and map. On a phone, Snow season stays visible
+when the place controls fold. The **Site options** pane and its status line
+sit directly above the measurement-site table. The pane has its own phone
+disclosure. Show every site stays in the pane header above Site name or
+county, Elevation and Reporting. These controls affect only that table.
+The table and the site reading show a percent of normal only once normal
+snow reaches one inch. An unfinished season labels its highest reading
+"Most snow so far this season" (ADR-121). The five Snowpack summary
 cards reserve matching rows for their headings, values and short notes.
 The note row reserves four lines so the early-season explanation does not
 make one wrapped flex row taller than the next.
@@ -681,7 +695,8 @@ unchosen hosted filter cannot hold the weekly figures. A county deep link
 resolves before first paint because its intersection changes every row.
 
 The drought filter card separates place from presentation. State, County, Area
-size and the hydrologic area form the first pane. The **Map options** pane puts
+size and the hydrologic area share a compact row at wide widths. The
+**Map options** pane stays in the filter card as a compact second row. It puts
 its two outlined optional-layer actions in the upper-right of its heading,
 then puts Show areas with, Order by and Map shows in one aligned grid. On a
 phone the two layer actions share a row above the stacked selects. Condition
@@ -692,6 +707,11 @@ The four drought summary cards reserve matching rows for their headings and
 values. A long worst-condition value wraps inside its own card. The extreme or
 exceptional card uses the same short heading-and-note rhythm as the other
 three; the count and coverage method do not change.
+
+Precipitation puts the recent totals above the map controls and map. At 72rem
+and wider, the **Most precipitation** list sits beside the map. At narrower
+widths it follows the map. The Precipitation switch shows the gauges' rain
+and snow totals. Its internal mode key is still `rain`.
 
 **The two ten-year cards fetch their archive only when they come near the
 screen** (ADR-123). `src/ui/drought-decade.ts` observes both cards with a

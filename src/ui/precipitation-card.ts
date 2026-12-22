@@ -349,6 +349,9 @@ export function createPrecipitationCard(
   const stormNote = text("p", "precip-coverage", "");
   const mapSlot = withStorm && options.recentMap ? document.createElement("div") : null;
   const chooser = mapSlot ? document.createElement("div") : null;
+  const stormResults = document.createElement("div");
+  stormResults.className = "precip-storm-results";
+  stormResults.append(stormListHead, stormList, stormEmpty, stormNote);
   if (mapSlot && chooser) {
     /* The buttons choose what the map and the list both show, so they sit
      * above the map rather than beside the list's title under it. */
@@ -357,9 +360,12 @@ export function createPrecipitationCard(
     chooser.append(text("p", "chart-axis-title", "Map and list for the last"), stormWindows);
     stormWindows.setAttribute("aria-label", "Days in the map and the station list");
     stormListHead.replaceChildren(stormListTitle);
-    storm.append(stormTitle, stormKpiRow, stormEnd, chooser, mapSlot, stormListHead, stormList, stormEmpty, stormNote);
+    const mapAndResults = document.createElement("div");
+    mapAndResults.className = "precip-map-and-results";
+    mapAndResults.append(mapSlot, stormResults);
+    storm.append(stormTitle, stormKpiRow, stormEnd, chooser, mapAndResults);
   } else {
-    storm.append(stormTitle, stormKpiRow, stormEnd, stormListHead, stormList, stormEmpty, stormNote);
+    storm.append(stormTitle, stormKpiRow, stormEnd, stormResults);
   }
   const kpis = document.createElement("div");
   kpis.className = "overview-kpis precip-kpis";
@@ -466,12 +472,8 @@ export function createPrecipitationCard(
   let stormView: StormTotals | null = null;
   let recentListShown = true;
   const applyRecentListShown = (): void => {
-    if (recentListShown) return;
-    if (chooser) chooser.hidden = true;
-    stormListHead.hidden = true;
-    stormList.hidden = true;
-    stormEmpty.hidden = true;
-    stormNote.hidden = true;
+    if (chooser) chooser.hidden = !recentListShown;
+    stormResults.hidden = !recentListShown;
   };
 
   const drawStorm = (): void => {
@@ -514,9 +516,6 @@ export function createPrecipitationCard(
     stormNote.textContent = [stormLeftOut(shown),
       "0.1 in is the smallest step a gauge measures."].filter(Boolean).join(" ");
     storm.hidden = false;
-    if (chooser) chooser.hidden = false;
-    stormListHead.hidden = false;
-    stormNote.hidden = false;
     applyRecentListShown();
     Object.assign(status.storm, {
       available: shown.available,

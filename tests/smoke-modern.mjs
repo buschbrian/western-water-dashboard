@@ -4212,7 +4212,15 @@ for (const viewport of VIEWPORTS) {
     const precipMap = await tab.evaluate(() => ({
       map: window.__precipReady?.map,
       busy: document.querySelector("#precip-map-host")?.getAttribute("aria-busy"),
-      keyItems: document.querySelectorAll(".precip-map-key [role='listitem']").length
+      keyItems: document.querySelectorAll(".precip-map-key [role='listitem']").length,
+      rankedLayout: (() => {
+        const slot = document.querySelector(".precip-map-slot")?.getBoundingClientRect();
+        const results = document.querySelector(".precip-storm-results")?.getBoundingClientRect();
+        if (!slot || !results) return null;
+        return matchMedia("(min-width: 72rem)").matches
+          ? results.left >= slot.right - 1 && results.top < slot.bottom
+          : results.top >= slot.bottom - 1;
+      })()
     }));
     console.log("  precipitation map:", JSON.stringify(precipMap));
     check(precipMap.map?.state === "ready", `${label}: the precipitation map ended as ${precipMap.map?.state}`);
@@ -4223,6 +4231,8 @@ for (const viewport of VIEWPORTS) {
     check(precipMap.map?.basins > 0 && precipMap.map.basinsWithValue <= precipMap.map.basins,
       `${label}: the map drew ${precipMap.map?.basins} drainage areas`);
     check(precipMap.keyItems === 7, `${label}: the map key has ${precipMap.keyItems} entries, not 7`);
+    check(precipMap.rankedLayout === true,
+      `${label}: the most precipitation list is out of place beside or below the map`);
     /* Logic: the map's day buttons and the values table. */
     if (viewport.logic) {
       if (stormStatus?.endDate) {
@@ -4379,7 +4389,7 @@ for (const viewport of VIEWPORTS) {
       await tab.locator(".precip-soil-table summary").click();
     }
     await checkAccessibility(tab, check, `${label}, soil mode`);
-    await tab.locator(".precip-map-mode-head button", { hasText: "Rain" }).click();
+    await tab.locator(".precip-map-mode-head button", { hasText: /^Precipitation$/ }).click();
     await tab.waitForFunction(() => window.__precipReady?.map?.mode === "rain", null, { timeout: 10000 });
     const backToRain = await tab.evaluate(() => ({
       dayButtons: Boolean(document.querySelector("[aria-label='Days in the map and the station list']")?.getClientRects().length),
@@ -4415,7 +4425,7 @@ for (const viewport of VIEWPORTS) {
       check(yearsSearch.get("layer") === "years", `${label}: the past years link reads ${yearsSearch}`);
     }
     await checkAccessibility(tab, check, `${label}, past years mode`);
-    await tab.locator(".precip-map-mode-head button", { hasText: "Rain" }).click();
+    await tab.locator(".precip-map-mode-head button", { hasText: /^Precipitation$/ }).click();
     await tab.waitForFunction(() => window.__precipReady?.map?.mode === "rain", null, { timeout: 10000 });
     await checkAccessibility(tab, check, label);
     await tab.screenshot({ path: `screenshots/precipitation-${viewport.name}.png`, fullPage: false });
@@ -6873,7 +6883,7 @@ for (const failure of [
         + JSON.stringify(precip.lines));
     }
 
-    /* The snow page: the block follows the summary tiles and says what the
+    /* The snow page: the block follows the map and says what the
      * first tile says. Early in a season that tile has a depth and no
      * percent, or nothing at all; the block follows it each time. */
     await tab.goto(`${URL}snow.html?state=UT`, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -6882,13 +6892,12 @@ for (const failure of [
     const snow = await readBlock("#snow-content");
     const tiles = await tab.evaluate(() => {
       const block = document.querySelector('#snow-content [data-copy-figures="block"]');
-      const summary = document.querySelector("#snow-content .snow-summary");
+      const mapCard = document.querySelector("#snow-map-host")?.closest(".overview-card");
       return {
         now: document.querySelector('[data-snow-kpi="now"]')?.textContent ?? "",
         note: document.querySelector('[data-snow-kpi="now-note"]')?.textContent ?? "",
         place: document.querySelector("#snow-scope-summary")?.textContent ?? "",
-        afterSummary: Boolean(block && summary
-          && (summary.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING))
+        afterMap: Boolean(block && mapCard?.nextElementSibling === block)
       };
     });
     if (tiles.now === "\u2014") {
@@ -6898,9 +6907,9 @@ for (const failure of [
       const snowDate = /^(?:Snow water on )?(\w+ \d{1,2}, \d{4})/.exec(tiles.note)?.[1] ?? "";
       const snowText = snow.lines.join("\n");
       check(snow.present && snow.hidden === false && snow.heading === "Copy these figures"
-        && snow.labelled === "Copy these figures" && tiles.afterSummary,
-      `${label} (snow): the block is missing, hidden or not after the summary tiles `
-        + JSON.stringify({ present: snow.present, hidden: snow.hidden, after: tiles.afterSummary }));
+        && snow.labelled === "Copy these figures" && tiles.afterMap,
+      `${label} (snow): the block is missing, hidden or not after the map card `
+        + JSON.stringify({ present: snow.present, hidden: snow.hidden, after: tiles.afterMap }));
       check(snow.lines[0] === "These figures are for Utah."
         && tiles.place === "Showing snow measurements for Utah.",
       `${label} (snow): the first sentence "${snow.lines[0]}" does not name the place in `
@@ -8099,6 +8108,9 @@ await checkSnowHistory();
           const prefix = page.name === "Drought" ? "drought"
             : page.name === "Snowpack" ? "snow" : "overview";
           await tab.locator(`#${prefix}-filter-toggle`).click({ timeout: 5000 });
+          if (prefix === "snow") {
+            await tab.locator("#snow-site-options-toggle").click({ timeout: 5000 });
+          }
         }
         const state = await tab.evaluate(() => {
           const bar = document.querySelector(".dashboard-filterbar");
@@ -8124,17 +8136,12 @@ await checkSnowHistory();
               return Boolean(group && filters && Boolean(
                 filters.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING));
             })(),
-            siteGroup: Boolean(document.querySelector(".snow-site-controls")),
-            siteGroupInsideBar: (() => {
-              const group = document.querySelector(".snow-site-controls");
-              const bar = document.querySelector(".dashboard-filterbar");
-              return Boolean(group && bar && bar.contains(group));
-            })(),
-            siteGroupAfterFilters: (() => {
-              const group = document.querySelector(".snow-site-controls");
-              const filters = document.querySelector(".snow-place-controls");
-              return Boolean(group && filters && Boolean(
-                filters.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING));
+            siteGroupAboveTable: (() => {
+              const group = document.querySelector("#snow-site-options");
+              const table = document.querySelector("#snow-site-rows")?.closest(".table-scroll");
+              const status = document.querySelector("#snow-status");
+              return Boolean(group && status && table && group.nextElementSibling === status
+                && status.nextElementSibling === table);
             })(),
             siteSearchInGroup: Boolean(document.querySelector(
               ".snow-site-controls #snow-query")),
@@ -8159,6 +8166,7 @@ await checkSnowHistory();
                 return box ? { left: box.left, top: box.top, width: box.width } : null;
               }),
             snowPlaceBoxes: [".snow-state-menu", ".level-control", ".snow-drainage-menu"]
+              .concat(document.querySelector("#snow-season-row:not([hidden])") ? ["#snow-season-row"] : [])
               .map((selector) => {
                 const box = document.querySelector(selector)?.getBoundingClientRect();
                 return box ? { left: box.left, top: box.top, width: box.width } : null;
@@ -8206,9 +8214,8 @@ await checkSnowHistory();
           `${label} ${page.name}: the bar's Calcite selects mix scales `
           + `${JSON.stringify(state.scales)}`);
         if (page.name === "Snowpack") {
-          check(state.siteGroup && state.siteGroupInsideBar && state.siteGroupAfterFilters,
-            `${label} ${page.name}: Site options are not a final pane inside `
-            + "the filter card");
+          check(state.siteGroupAboveTable,
+            `${label} ${page.name}: Site options and status are not directly above the table`);
           check(state.siteSearchInGroup && state.elevationInGroup
               && state.reportingInGroup && !state.siteFiltersInPlaceGrid,
             `${label} ${page.name}: a table filter is outside Site options `
@@ -8217,17 +8224,16 @@ await checkSnowHistory();
             `${label} ${page.name}: Show every site is not in the Site options header`);
           const siteBoxes = state.siteFilterBoxes.filter(Boolean);
           const placeBoxes = state.snowPlaceBoxes.filter(Boolean);
-          check(siteBoxes.length === 3 && placeBoxes.length === 3,
+          check(siteBoxes.length === 3 && placeBoxes.length >= 3,
             `${label} ${page.name}: a place or Site options control is missing`);
-          if (siteBoxes.length === 3 && placeBoxes.length === 3) {
+          if (siteBoxes.length === 3 && placeBoxes.length >= 3) {
             if (viewport.width > 670) {
               check(Math.max(...siteBoxes.map((box) => box.top))
                   - Math.min(...siteBoxes.map((box) => box.top)) <= 2,
                 `${label} ${page.name}: Site options do not align in one row`);
               check(Math.max(...placeBoxes.map((box) => box.top))
                   - Math.min(...placeBoxes.map((box) => box.top)) <= 2
-                  && placeBoxes[0].left < placeBoxes[1].left
-                  && placeBoxes[1].left < placeBoxes[2].left,
+                  && placeBoxes.every((box, i) => i === 0 || placeBoxes[i - 1].left < box.left),
                 `${label} ${page.name}: place controls are not State, Area size, area`);
             } else {
               check(siteBoxes[0].top < siteBoxes[1].top
@@ -8235,8 +8241,7 @@ await checkSnowHistory();
                   && Math.max(...siteBoxes.map((box) => box.width))
                     - Math.min(...siteBoxes.map((box) => box.width)) <= 2,
                 `${label} ${page.name}: stacked Site options do not align`);
-              check(placeBoxes[0].top < placeBoxes[1].top
-                  && placeBoxes[1].top < placeBoxes[2].top,
+              check(placeBoxes.every((box, i) => i === 0 || placeBoxes[i - 1].top < box.top),
                 `${label} ${page.name}: stacked place controls are out of order`);
             }
           }
@@ -8426,6 +8431,9 @@ await checkSnowHistory();
   const readSummary = (selector) => ({
     ready: window.__dashboardReady,
     percent: document.querySelector(`${selector} [data-value="percent"]`)?.textContent ?? "",
+    scope: document.querySelector(`${selector} [data-value="scope"]`)?.textContent ?? "",
+    week: document.querySelector(`${selector} [data-value="week"]`)?.textContent ?? "",
+    weekHidden: document.querySelector(`${selector} [data-value="week"]`)?.hidden ?? null,
     storage: document.querySelector(`${selector} [data-value="storage"]`)?.textContent ?? "",
     normal: document.querySelector(`${selector} [data-value="normal"]`)?.textContent ?? "",
     note: document.querySelector(`${selector} [data-value="normal-note"]`)?.textContent ?? "",
@@ -8471,6 +8479,10 @@ await checkSnowHistory();
       `${label}: the Storage tile reads "${byState.storage}" for ${summaryState}`);
     check(byState.storage.includes("Lake Mead") === meadHere,
       `${label}: the Storage tile reads "${byState.storage}" for ${summaryState}`);
+    check(byState.scope.startsWith("The figures for ") && byState.scope.includes("combined full level"),
+      `${label}: the reading scope or denominator is missing from "${byState.scope}"`);
+    check(!byState.weekHidden && /seven-day change|Over seven days/.test(byState.week),
+      `${label}: the seven-day line is missing for current readings`);
     check(byState.chipDisplay === "none",
       `${label}: the phone summary control shows on a wide screen (${byState.chipDisplay})`);
 
@@ -8554,6 +8566,8 @@ await checkSnowHistory();
         `${label}: a past month kept a comparison with normal ("${pastMonth.normal}")`);
       check(pastMonth.ready.summaryNormalBaseline === null,
         `${label}: a past month reports a normal period (${pastMonth.ready.summaryNormalBaseline})`);
+      check(pastMonth.weekHidden && pastMonth.week === "",
+        `${label}: a past month shows a current seven-day line`);
       check(pastMonth.note.includes("newest reading"),
         `${label}: a past month's tile note reads "${pastMonth.note}"`);
       check(pastMonth.ready.subtotalShown === true && pastMonth.ready.subtotalNormal === null
