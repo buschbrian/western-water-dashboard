@@ -27,6 +27,7 @@ import {
   riversCsvFilename, tableGroups, tableRow, withdrawnSentence
 } from "./rivers-model";
 import type { RiverPlace, RiverRow } from "./rivers-model";
+import { levelFromSearch, writeLevel } from "./state/level";
 import { createDrainageMenu, createWhereMenu } from "./ui/where-control";
 import type { RiverFlowClass, RiverGauge, RiverPayload } from "./types";
 import { setupPlaceChooser } from "./ui/opening-splash";
@@ -316,7 +317,6 @@ function buildView(payload: RiverPayload, placeMenus: number,
   mapHeading.id = "rivers-map-heading";
   const mapHost = document.createElement("div");
   mapHost.className = "view-map-host rivers-map-host";
-  mapHost.setAttribute("aria-busy", "true");
   mapSection.append(mapHeading, mapHost, mapKey());
 
   const card = document.createElement("section");
@@ -432,6 +432,7 @@ function buildView(payload: RiverPayload, placeMenus: number,
 
   const startMap = async (): Promise<void> => {
     finish({ map: "loading" });
+    mapHost.setAttribute("aria-busy", "true");
     try {
       const [{ installAnonymousAuthPolicy }, { createRiversMap }] = await Promise.race([
         Promise.all([import("./arcgis/basemaps"), import("./ui/rivers-map")]),
@@ -530,9 +531,11 @@ function buildView(payload: RiverPayload, placeMenus: number,
 
 /** Write the place into the address bar the way the other pages do, so a
  * copied link opens the same gauges. `state=all` says "everywhere" out
- * loud rather than leaving the first-visit question unanswered. */
-function writePlace(place: RiverPlace): void {
+ * loud rather than leaving the first-visit question unanswered. The other
+ * pages read an area at their drawn level, so a finer one raises it. */
+function writePlace(place: RiverPlace, openingLevel: number): void {
   const params = new URLSearchParams(window.location.search);
+  writeLevel(params, Math.max(openingLevel, place.area?.length ?? 0));
   params.set("state", place.state);
   if (place.area === null) params.delete("area");
   else params.set("area", place.area);
@@ -579,9 +582,10 @@ async function run(): Promise<void> {
       })
     ]);
     const start = openingSelectionFromSearch(window.location.search, 8);
+    const level = levelFromSearch(window.location.search);
     let view: RiversView | null = null;
     const controls = placeControls(payload, rosters, start, (place) => {
-      writePlace(place);
+      writePlace(place, level);
       updatePageLinks(window.location.search);
       view?.setPlace(place);
     });

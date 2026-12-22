@@ -121,13 +121,17 @@ export async function createRiversMap(
     /* A tap selects the gauge, and its card says all of this and more. */
     tapAnsweredElsewhere: true
   });
-  element.addEventListener("arcgisViewClick", (event) => {
+  /* The immediate event: the plain click waits to rule out a double click, and
+   * a choice made in that wait would then be replaced by the older one. */
+  element.addEventListener("arcgisViewImmediateClick", (event) => {
     const point = eventPoint(event);
     if (!point) return;
     const asked = ++request;
     void element.hitTest(point, { include: [layer] }).then(({ results }) => {
       const found = gaugeOf(results);
       if (found && asked === request) onSelect(found.gauge.source_station_id);
+    }).catch((error: unknown) => {
+      console.warn("The river map could not answer a click:", error);
     });
   });
 

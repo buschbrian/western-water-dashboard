@@ -7211,6 +7211,19 @@ for (const viewport of VIEWPORTS) {
     check(moved.address === place && moved.link === place
       && moved.rows === riverRecords.filter((gauge) => gauge.state === place).length,
     `Rivers page (${viewport.name}): choosing ${place} left ${JSON.stringify(moved)}`);
+    /* A subbasin is finer than the other pages' own level, so its link says so. */
+    const finer = await tab.evaluate(() => {
+      const select = document.querySelector(".drainage-menu calcite-select");
+      const area = [...select.querySelectorAll("calcite-option")].map((option) => option.value)
+        .find((value) => /^\d{8}$/.test(value));
+      select.value = area;
+      select.dispatchEvent(new CustomEvent("calciteSelectChange", { bubbles: true }));
+      const link = new URL(document.getElementById("menu-drought-link").getAttribute("href"),
+        window.location.href).searchParams;
+      return { area, linkArea: link.get("area"), level: link.get("level") };
+    });
+    check(finer.area && finer.linkArea === finer.area && finer.level === "8",
+      `Rivers page (${viewport.name}): a subbasin's page links carry ${JSON.stringify(finer)}`);
   }
   for (const message of errors) {
     failures.push(`Rivers page (${viewport.name}): ${message}`);
@@ -8939,6 +8952,7 @@ async function checkRiverPlaces() {
         const shown = await tab.evaluate(() => ({
           ready: window.__riversReady,
           busy: document.querySelector("main")?.getAttribute("aria-busy"),
+          mapBusy: document.querySelector(".rivers-map-host")?.getAttribute("aria-busy") ?? null,
           names: [...document.querySelectorAll(".rivers-table tbody tr[data-station] a")]
             .map((link) => link.textContent ?? ""),
           emptyNote: [...document.querySelectorAll("p:not([hidden])")].some((p) => /No published gauge is in this place/.test(p.textContent ?? "")),
@@ -8957,6 +8971,7 @@ async function checkRiverPlaces() {
         console.log(`  ${scenario.search}: ${shown.ready?.rendered} of ${shown.ready?.gauges}, ${shown.ready?.placeMenus} menus`);
         check(shown.ready?.failed === false && shown.busy === "false" && shown.ready?.rendered === expected.length
           && JSON.stringify([...shown.names].sort()) === JSON.stringify(expected)
+          && (expected.length > 0 || shown.mapBusy !== "true")
           && shown.emptyNote === (expected.length === 0) && shown.scroll && shown.collapsed,
           `${label}: ${scenario.search} shows ${JSON.stringify({ ...shown, names: shown.names.length })}, expected ${expected.length}`);
         check(new URLSearchParams(shown.search).get("state") === new URLSearchParams(scenario.search).get("state")
