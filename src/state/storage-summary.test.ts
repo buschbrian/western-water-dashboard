@@ -158,6 +158,15 @@ describe("the storage map's seven-day change", () => {
     );
   });
 
+  it("leaves out a change measured over eight days", () => {
+    expect(describeStorageWeek(asScoped([
+      { ...row, change_7d_af: 500, change_7d_elapsed_days: 7 },
+      { ...row, change_7d_af: -9000, change_7d_elapsed_days: 8 }
+    ]), null)).toBe(
+      "Over seven days, on-time readings from 1 reservoir that reports every day show a gain of 500 acre-feet."
+    );
+  });
+
   it("hides the weekly line for past months", () => {
     expect(describeStorageWeek(asScoped([{ ...row, change_7d_af: 10 }]), "2025-04")).toBeNull();
   });
