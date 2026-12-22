@@ -1,6 +1,6 @@
 ---
 description: ArcGIS/Calcite application rules — SDK boundaries, colour, layers, layout, readiness
-globs: ["src/**/*.ts", "src/**/*.css", "*.html", "public/**"]
+paths: ["src/**/*.ts", "src/**/*.css", "*.html", "public/**"]
 ---
 
 Read [`src/AGENTS.md`](../../src/AGENTS.md) — it is the scoped checklist — and
