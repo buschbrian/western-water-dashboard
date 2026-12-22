@@ -32,7 +32,7 @@ describe("the terminal-lake page's words", () => {
     const levelChange = view.level.rows.find((row) => row.label.startsWith("Change in 1 year"));
     const volumeChange = view.volume.rows.find((row) => row.label.startsWith("Change in 1 year"));
     expect(levelChange?.value).toBe("+1.20 feet since Sep 5, 2025");
-    expect(volumeChange?.value).toBe("+24,000 acre-feet (+2.1%) since Sep 5, 2025");
+    expect(volumeChange?.value).toBe("+24,000 acre-feet, 2.1% more water than on Sep 5, 2025");
     /* The statement says why there is no full level; nothing else may name one. */
     const rows = [...view.level.rows, ...view.volume.rows, ...view.source]
       .map((row) => `${row.label} ${row.value}`).join(" ")
@@ -44,7 +44,7 @@ describe("the terminal-lake page's words", () => {
     const [view] = describeLake(walker, "#000000").gauges;
     for (const card of [view!.level, view!.volume!]) {
       expect(card.rows.find((row) => row.label === "History rank")?.value)
-        .toBe("3rd-lowest of 12 years");
+        .toMatch(/^3rd-lowest of 12 years \(between \d{4} and \d{4}\)$/);
     }
   });
 

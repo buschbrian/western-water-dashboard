@@ -16,7 +16,7 @@ import {
 } from "./data/rollup";
 import { stateName, usStatesOnly } from "./data/state-vocabulary";
 import {
-  capacityBasisName, changeLabel, formatChange, providerName, rankWithYears
+  capacityBasisName, changeLabel, formatChange, providerName, rankSpan, rankWithYears
 } from "./state/detail";
 import { reservoirLabel } from "./state/selection";
 import { formatAcreFeet } from "./viz/format";
@@ -630,13 +630,14 @@ function chartDetail(reservoir: Reservoir): ChartRecordDetail {
   if (reservoir.seasonal_percentile !== null) {
     detail.historyRank = rankWithYears(
       reservoir.seasonal_percentile, reservoir.seasonal_sample_years,
-      reservoir.seasonal_rank ?? null, reservoir.seasonal_rank_of ?? null);
+      reservoir.seasonal_rank ?? null, reservoir.seasonal_rank_of ?? null,
+      rankSpan(reservoir.first_obs, reservoir.as_of));
   }
   if (reservoir.change_30d_af !== null) {
     detail.change30d = {
       label: changeLabel("Change in 30 days", reservoir.change_30d_elapsed_days),
       value: formatChange(reservoir.change_30d_af, reservoir.change_30d_pct,
-        reservoir.change_30d_reference_date)
+        reservoir.change_30d_reference_date, reservoir.current_storage_af)
     };
   }
   if (reservoir.county_name && reservoir.state) {

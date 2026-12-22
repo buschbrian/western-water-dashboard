@@ -5,7 +5,7 @@ import { headlinePercent } from "../viz/symbols";
 import {
   CAPACITY_BASIS_KEYS, capacityBasisName, capacityBasisShortName, changeLabel, describeReservoir,
   describeSinceLow, lateMessage, monthlyDetail, operatingCharacterSentence, percentFullBasis,
-  providerName, rankPosition, rankWithYears, upstreamRows
+  formatChange, providerName, rankPosition, rankSpan, rankWithYears, upstreamRows
 } from "./detail";
 import { createSelectionStore, findReservoir, normalizeSelectionValue } from "./selection";
 import { loadLegacyApi } from "../data/legacy-harness";
@@ -598,7 +598,7 @@ describe("how a change states its own interval", () => {
       // Either it names the date, or the payload predates the field entirely.
       const reservoir = reservoirs.find((entry) => entry.name === view.name);
       if (reservoir?.change_365d_reference_date) {
-        expect(row.value, view.name).toMatch(/since /);
+        expect(row.value, view.name).toMatch(/(since |than on |as on )/);
       }
     }
   });
@@ -680,5 +680,20 @@ describe("what the panel says is upstream", () => {
     expect(upstreamRows(trace, reservoirs)).toEqual([
       { label: "Upstream of it", value: "2 published reservoirs, 1 snow-measuring site" }
     ]);
+  });
+});
+
+describe("what a rank and a change are measured against", () => {
+  it("names the years a rank was taken from, and none for a single year", () => {
+    expect(rankSpan("2019-03-01", "2024-06-30")).toBe(" (between 2019 and 2024)");
+    expect(rankSpan("2024-01-01", "2024-06-30")).toBe("");
+    expect(rankWithYears(18.2, 11, 3, 12, rankSpan("2015-01-01", "2026-06-30")))
+      .toBe("3rd-lowest of 12 years (between 2015 and 2026), 18.2%");
+  });
+
+  it("keeps the amount and the date where there is no share to give", () => {
+    expect(formatChange(-500, -100, null, 0)).toBe("-500 acre-feet");
+    expect(formatChange(500, null, "2026-11-19", 900))
+      .toBe("+500 acre-feet, since Nov 19, 2026");
   });
 });
