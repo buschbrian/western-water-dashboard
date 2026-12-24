@@ -31,16 +31,16 @@ jobs:
     if: ${{ !inputs.backfill_usgs_storage }}
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.14"
       - run: pip install -r requirements-pipeline.txt
       - name: Probe
         env:
           PYTHONUNBUFFERED: "1"
+          NAME: ${{ inputs.name }}
         run: |
-          NAME="${{ inputs.name }}"
           python tools/probe_rise.py --name "${NAME:-Lake Powell}"
 
   backfill-usgs-storage:
@@ -50,10 +50,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.14"
       - name: Install pipeline dependencies
@@ -65,7 +65,7 @@ jobs:
         run: python tools/build_storage_history.py --source usgs --workers 2 --output storage-history-backfill
       - name: Keep the data for local verification
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: usgs-storage-history
           path: storage-history-backfill/
