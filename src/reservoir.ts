@@ -16,6 +16,7 @@
  *
  * ADR-006 applies to every word of the template and of the model's rows.
  */
+import "@esri/calcite-components/components/calcite-button";
 import "@esri/calcite-components/main.css";
 import { setAssetPath as setCalciteAssetPath } from "@esri/calcite-components";
 

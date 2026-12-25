@@ -288,6 +288,14 @@ arcgis-scale-bar {
   font-weight: 700;
   letter-spacing: .02em;
 }
+.panel-note summary {
+  color: var(--app-muted);
+  font-size: var(--app-control-label);
+  cursor: pointer;
+}
+.panel-note summary:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 2px; }
+.panel-note p { margin-block-start: .375rem; }
+.filters .panel-note { margin-block-start: .5rem; }
 /* `balance` so the scope does not wrap to a single orphaned word -- it is
  * two lines in the desktop panel at every width the panel has. */
 .scope-copy {
@@ -517,13 +525,6 @@ arcgis-scale-bar {
 .basemap-note[hidden] { display: none; }
 
 .reservoir-list h3 { margin: 0; font-size: var(--app-section-heading); }
-.list-hint {
-  margin: .25rem 0 .5rem;
-  color: var(--app-muted);
-  font-size: .8125rem;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
 /* Capped and scrolled rather than growing the panel: the list is 27 items
  * long and the analysis controls below it must stay reachable. */
 .list-host {
@@ -898,12 +899,6 @@ arcgis-scale-bar {
   font-size: var(--app-group-heading);
   font-weight: 700;
 }
-.filters .large-reservoirs p {
-  margin: 0;
-  color: var(--app-muted);
-  font-size: .8125rem;
-  line-height: 1.4;
-}
 .filters .large-reservoirs calcite-label { margin-block-start: 0; }
 .filters .large-reservoirs[hidden],
 .filters [data-large-reservoir][hidden] { display: none; }
@@ -1031,7 +1026,7 @@ arcgis-scale-bar {
   gap: .0625rem;
   min-width: 0;
 }
-/* The page's own name, which is the heading. It is the largest of the three
+/* The page's own name, which is the heading. It is the larger of the two
    lines because it is the one that changes as a reader moves around. */
 #brand-title {
   margin: 0;
@@ -1049,50 +1044,36 @@ arcgis-scale-bar {
   line-height: 1.2;
 }
 #brand-title,
-#site-name,
-#sdk-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#site-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand-title-narrow,
 .brand-subject-short { display: none; }
-#sdk-name {
-  color: var(--app-muted);
-  font-size: .75rem;
-  line-height: 1.2;
-}
-/* Three lines do not fit the 64px bar. The SDK name is the one that goes:
-   ADR-016 requires it in the navigation, and it is still there on every
-   width wide enough to hold it, which is where a reader looking for it
-   would look. Below that width the page name wins the row, because a reader
-   who cannot tell which page they are on is worse off than one who cannot
-   see which SDK drew it. */
-@media (max-width: 75rem) {
-  #sdk-name { display: none; }
-}
-
-/* The links are buttons on a wide bar and one menu on a narrow one. Below
- * 64rem the link buttons plus three actions plus the brand did not fit,
- * and this bar amputates what does not fit rather than wrapping it. The
- * class, not an id list: the id list missed the snowpack link the day it
- * was added, and the bar clipped three controls before a test caught it. */
+/* The links are text on a wide bar and one menu on a narrow one. This bar
+ * clips what does not fit rather than wrapping it, and the storage map's has
+ * the most to fit: eight links, three panel actions, search, chooser and
+ * theme. Below 72rem that row does not fit in words, so the menu takes over
+ * and no width shows a row of unlabelled icons (ADR-180). */
 #page-menu { display: none; }
-/* Between 64rem and 72rem the storage map's bar (six page links, three
- * panel actions, search, chooser and theme) measured 1,108px at 1,024px and
- * clipped the panel actions, so every link shows its icon alone there. The
- * river flow link (ADR-148) keeps its icon alone up to 75rem, where the
- * seventh label first fits. A button's `label` is what a screen reader
- * hears either way. */
-@media (max-width: 74.99rem) {
-  .page-link-compact .page-link-text { display: none; }
+.page-links { display: flex; align-items: stretch; }
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: .5rem;
+  border-block: 2px solid transparent;
+  color: var(--app-text);
+  font-size: .8125rem;
+  text-decoration: none;
+  white-space: nowrap;
 }
+.page-link:hover { border-block-end-color: var(--app-border); }
+/* A line, not a heavier weight: bold would widen the link and move the rest. */
+.page-link[aria-current="page"] { border-block-end-color: currentcolor; }
+.page-link:focus-visible { outline: 2px solid var(--app-accent); outline-offset: -2px; }
 @media (max-width: 71.99rem) {
-  .page-link .page-link-text { display: none; }
-}
-@media (max-width: 63.99rem) {
   #page-menu { display: block; }
-  .page-link,
+  .page-links,
   .place-chooser-trigger { display: none; }
 }
 @media (max-width: 47.99rem) {
-  #sdk-name { display: none; }
   #brand { padding-inline-start: .75rem; }
   /* Calcite navigation clips instead of scrolling. The full product name,
    * page menu and theme action measured 384px in the 360px overview bar, so

@@ -11,7 +11,6 @@
  * including in an HTML comment, ends it and turns the rest into code.
  */
 import "@esri/calcite-components/components/calcite-action";
-import "@esri/calcite-components/components/calcite-button";
 import "@esri/calcite-components/components/calcite-dropdown";
 import "@esri/calcite-components/components/calcite-dropdown-group";
 import "@esri/calcite-components/components/calcite-dropdown-item";
@@ -26,15 +25,10 @@ interface PageLink {
   id: PageId;
   href: string;
   icon: string;
-  /** What the button says. Hidden below 64rem, where the menu takes over. */
+  /** What the bar says. Below 72rem the menu takes over. */
   text: string;
-  /** What the menu item says, which has room for more than the button does. */
+  /** What the menu item says, which has room for more than the bar does. */
   menuText: string;
-  /** What a screen reader announces for the icon-only button. */
-  label: string;
-  /** The button shows its icon alone until the bar is wide enough for its
-   * text as well; the menu always says it in full. */
-  compact?: boolean;
 }
 
 /**
@@ -96,53 +90,44 @@ const PAGE_SHORT_SUBJECTS: Record<PageId, string> = {
  *
  * The menu and the buttons are generated from it, so the two cannot offer
  * different sets -- a link added to one and forgotten in the other is a page
- * that exists only above or only below 64rem.
+ * that exists only above or only below 72rem.
  */
 const PAGES: readonly PageLink[] = [
   {
     id: "map", href: "./", icon: "map",
-    text: "Storage map", menuText: "Storage map", label: "Open the storage map"
+    text: "Storage map", menuText: "Storage map"
   },
   {
     id: "overview", href: "./overview.html", icon: "table",
-    text: "Storage charts", menuText: "Storage charts",
-    label: "Open the storage charts and table"
+    text: "Storage charts", menuText: "Storage charts"
   },
   {
     id: "precipitation", href: "./precipitation.html", icon: "rain",
-    text: "Precipitation", menuText: "Precipitation",
-    label: "Open the precipitation view"
+    text: "Precipitation", menuText: "Precipitation"
   },
   {
     id: "snow", href: "./snow.html", icon: "snow",
-    text: "Snowpack", menuText: "Snowpack",
-    label: "Open the mountain snowpack view"
+    text: "Snowpack", menuText: "Snowpack"
   },
   {
     id: "drought", href: "./drought.html", icon: "gauge",
-    text: "Drought", menuText: "Drought",
-    label: "Open the weekly drought conditions"
+    text: "Drought", menuText: "Drought"
   },
   {
     /* ADR-148: in the bar and the page menu, not in the first-visit
-     * chooser, which asks about a place rather than a page. Between 64rem
-     * and 75rem the bar has room for its icon and not its text. */
+     * chooser, which asks about a place rather than a page. */
     id: "rivers", href: "./rivers.html", icon: "graph-time-series",
-    text: "River flow", menuText: "River flow",
-    label: "Open the daily river flow", compact: true
+    text: "River flow", menuText: "River flow"
   },
   {
     /* ADR-166: in the bar and the page menu once a second lake was
-     * published. Like river flow, its icon alone until the bar is wide
-     * enough for its text. */
+     * published. */
     id: "lakes", href: "./lakes.html", icon: "absolute-elevation",
-    text: "Lakes", menuText: "Terminal lakes",
-    label: "Open the terminal lakes page", compact: true
+    text: "Lakes", menuText: "Terminal lakes"
   },
   {
     id: "methods", href: "./methods.html", icon: "question",
-    text: "Methods", menuText: "Methods and sources",
-    label: "Open methods and sources"
+    text: "Methods", menuText: "Methods and sources"
   }
 ] as const;
 
@@ -154,8 +139,6 @@ const PAGES: readonly PageLink[] = [
  * 11px gap under the heading and put the subtitle on the bottom edge. The
  * arrangement that replaced it moved the SDK name into its own horizontal
  * slot, where it cost about 180px of a bar that clips whatever does not fit.
- *
- * ADR-016 requires the official SDK name in the navigation, and this is it.
  */
 /**
  * The site's name.
@@ -203,8 +186,6 @@ export function pageTitle(current: PageId): string {
  * The mark is the Dust & Starlight river mark, the same file as the tab
  * icon, so the bar, the tab and a saved home-screen icon all show one
  * drawing. It is decorative: the site name beside it says the same thing.
- *
- * ADR-016 requires the official SDK name in the navigation, and this is it.
  */
 export function brandMarkup(headingLevel: 1 | 2, current: PageId): string {
   const tag = `h${headingLevel}`;
@@ -218,32 +199,27 @@ export function brandMarkup(headingLevel: 1 | 2, current: PageId): string {
           <span class="brand-title-narrow" aria-hidden="true">${SITE_NAME_SHORT}</span>
         </span>
         <${tag} id="brand-title"><span class="brand-subject-full">${subject}</span><span class="brand-subject-short" aria-hidden="true">${PAGE_SHORT_SUBJECTS[current]}</span></${tag}>
-        <span id="sdk-name">ArcGIS Maps SDK for JavaScript</span>
       </span>
     </div>`;
 }
 
 /**
- * The links to the other pages: a menu below 64rem, buttons above it.
+ * The links to every page: a menu below 72rem, text links above it.
  *
- * The current page is in the menu and out of the buttons. It stays in the
- * menu because a menu that changes length as you move around it is harder to
- * use than one that does not, and it carries aria-current there so the
- * reader is told which one they are on rather than left to notice a gap.
+ * Both lists hold every page, the current one included, and mark it with
+ * aria-current. A list that leaves the current page out moves every other
+ * link each time the reader changes page (ADR-180).
  */
 export function pageLinksMarkup(current: PageId, search: string = ""): string {
   /* Every page carries the whole place since ADR-103; nothing is cut to a
    * coarser width for the page it is going to. */
   const carried = portableSearch(search);
-  const others = PAGES.filter((page) => page.id !== current);
   const items = PAGES.map((page) => `
         <calcite-dropdown-item id="menu-${page.id}-link" href="${linkHref(page.href, carried)}"
           icon-start="${page.icon}"${page.id === current ? ' selected aria-current="page"' : ""}
           >${page.menuText}</calcite-dropdown-item>`).join("");
-  const buttons = others.map((page) => `
-    <calcite-button id="${page.id}-link" class="page-link${page.compact ? " page-link-compact" : ""}" slot="content-end" href="${linkHref(page.href, carried)}"
-      appearance="transparent" kind="neutral" icon-start="${page.icon}"
-      label="${page.label}"><span class="page-link-text">${page.text}</span></calcite-button>`).join("");
+  const links = PAGES.map((page) => `
+      <a id="${page.id}-link" class="page-link" href="${linkHref(page.href, carried)}"${page.id === current ? ' aria-current="page"' : ""}>${page.text}</a>`).join("");
 
   /* The search action is on the bar at every width, first in its group:
    * finding a place is site navigation, like the page links beside it. Its
@@ -265,7 +241,9 @@ export function pageLinksMarkup(current: PageId, search: string = ""): string {
     </calcite-dropdown>
     <calcite-action id="place-chooser-trigger" class="place-chooser-trigger"
       slot="content-end" icon="home" text="Choose another place"
-      label="Open the place chooser" hidden></calcite-action>${buttons}`;
+      label="Open the place chooser" hidden></calcite-action>
+    <div class="page-links" slot="content-end">${links}
+    </div>`;
 }
 
 /**

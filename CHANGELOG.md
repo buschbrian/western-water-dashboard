@@ -250,6 +250,12 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Changed
 
+- The header lists every page in words and marks the current one, and no longer
+  names the SDK (ADR-180, proposed). Below 1,152 pixels the page menu holds the
+  links. The storage map summary keeps the share of on-time readings in view and
+  folds the rest of its coverage note. The analysis controls are now called
+  filters.
+
 - **The river-flow page opens on a map** (ADR-178). A map of the
   gauges, one card for the gauge the reader chooses, and tables with each
   reading's own day replace a card for every gauge. The page was about 95,000

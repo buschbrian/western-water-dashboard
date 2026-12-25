@@ -78,7 +78,7 @@ import {
 import {
   describeOtherStorage, describeStorageScope, describeStorageWeek, describeSubtotal,
   describeUsualStorage, filteredSubtotal, largeReservoirPhrase, mapSummaryText,
-  PAST_MONTH_NORMAL, PAST_MONTH_SEASONAL, type LargeReservoirChoice
+  PAST_MONTH_NORMAL, PAST_MONTH_SEASONAL, storageScopeLabel, type LargeReservoirChoice
 } from "./state/storage-summary";
 import { levelFromSearch, writeLevel } from "./state/level";
 import { supportsDashboard } from "./state/shell";
@@ -359,6 +359,7 @@ function updateSummary(): void {
     "normal-note": current
       ? describeUsualStorage(current, baselineOptions)
       : PAST_MONTH_NORMAL,
+    "scope-label": storageScopeLabel(current?.coverage ?? monthly),
     scope: describeStorageScope(place, rollup.count, current?.coverage ?? monthly, large,
       seasonalOnly ? current?.seasonalCount ?? rollup.count : null)
   });
@@ -799,7 +800,7 @@ async function renderRankingChart(): Promise<void> {
     await renderArcgisBarChart(
       host,
       records,
-      "Percent full for each reservoir the analysis controls match, lowest first",
+      "Percent full for each reservoir the filters match, lowest first",
       () => revision === rankingRevision,
       {
         measure: "percent",

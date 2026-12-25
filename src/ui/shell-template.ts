@@ -60,14 +60,19 @@ function panelContents(suffix: string): string {
           <p data-value="subtotal"></p>
         </div>
       </section>
-      <!-- What the figures cover, under them: the answer comes first. -->
-      <p class="scope-copy" data-value="scope"></p>
+      <!-- What the figures cover, under them and closed: the answer comes
+           first (ADR-179), and the detail is one press away. The label gives
+           the on-time share, which stays in view (ADR-180). -->
+      <details class="panel-note">
+        <summary data-value="scope-label">What these figures cover</summary>
+        <p class="scope-copy" data-value="scope"></p>
+      </details>
       <!-- Before the list, not after it. The list scrolls inside its own
            box, so controls placed below it sat behind a nested scroller --
            238px below the fold on a desktop panel and 815px down a phone
            sheet. Controls come before the thing they control. -->
       <section class="filters" aria-labelledby="analysis-${suffix}">
-        <h3 id="analysis-${suffix}">Analysis controls</h3>
+        <h3 id="analysis-${suffix}">Filters</h3>
         <!-- Storage follows the shared place sequence (ADR-095): State,
              County after a state is chosen, Area size, then exactly the
              hydrologic tier Area size names. These slots arrive after first
@@ -93,7 +98,6 @@ function panelContents(suffix: string): string {
              change every regional total retain explicit choices. -->
         <fieldset class="large-reservoirs" data-large-reservoirs>
           <legend>Very large reservoirs</legend>
-          <p>These reservoirs can dominate a regional total.</p>
           <calcite-label data-large-reservoir="powell" layout="inline-space-between">
             Include Lake Powell
             <calcite-switch data-scope="powell" checked
@@ -123,7 +127,10 @@ function panelContents(suffix: string): string {
           <calcite-select data-baseline="period"
             label="Which years to compare each reservoir against"></calcite-select>
         </calcite-label>
-        <p class="baseline-note" data-baseline="note"></p>
+        <details class="panel-note">
+          <summary>About these years</summary>
+          <p class="baseline-note" data-baseline="note"></p>
+        </details>
         <p class="filter-summary" data-filter="summary" role="status" aria-live="polite"></p>
         <calcite-button data-filter="reset" appearance="outline" icon-start="erase"
           width="full" hidden>
@@ -150,7 +157,6 @@ function panelContents(suffix: string): string {
       </section>
       <section class="reservoir-list" aria-labelledby="list-${suffix}">
         <h3 id="list-${suffix}">Reservoirs</h3>
-        <p class="list-hint">Choose a reservoir to see its details, on the map or in this list.</p>
         <div class="list-host" data-list="reservoirs" role="group"
           aria-labelledby="list-${suffix}"></div>
       </section>
