@@ -1585,10 +1585,11 @@ for (const viewport of VIEWPORTS) {
      * way out. The menu carries every link either way, so it is the one that
      * has to hold the full set. */
     const pageLinks = await tab.evaluate(() => {
-      const shown = (selector) => {
-        const element = document.querySelector(selector);
-        return Boolean(element) && getComputedStyle(element).display !== "none";
-      };
+      /* Asked of the page as drawn, not of the element's own style: the bar
+       * hides the group the links sit in, and a link inside a hidden group
+       * still computes `inline-flex`. */
+      const shown = (selector) =>
+        document.querySelector(selector)?.checkVisibility({ visibilityProperty: true }) ?? false;
       return {
         menu: shown("#page-menu"),
         buttons: ["#map-link", "#overview-link", "#precipitation-link", "#snow-link", "#drought-link", "#rivers-link", "#lakes-link", "#methods-link"].filter(shown),
@@ -1611,6 +1612,41 @@ for (const viewport of VIEWPORTS) {
     /* Every page holds the same list, and the current one is marked (ADR-180). */
     check(pageLinks.current.join(",") === "map-link",
       `${label}: the bar marks ${pageLinks.current.join(", ") || "no page"} as current`);
+    if (!wideBar) {
+      /* Below 72rem the menu is the only way to another page, so its links
+       * have to open and take a tap, not only be in the document. */
+      const menuLinks = await tab.evaluate(async () => {
+        const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+        const menu = document.querySelector("#page-menu");
+        document.querySelector("#page-menu-trigger").click();
+        await pause(500);
+        const opened = menu.open === true;
+        const links = [];
+        for (const item of menu.querySelectorAll("calcite-dropdown-item[href]")) {
+          item.scrollIntoView({ block: "nearest" });
+          await pause(50);
+          const box = item.getBoundingClientRect();
+          const hit = document.elementFromPoint(
+            box.left + box.width / 2, box.top + box.height / 2);
+          links.push({
+            id: item.id, name: item.textContent.trim(), height: Math.round(box.height),
+            onScreen: box.left >= 0 && box.right <= innerWidth &&
+              box.top >= 0 && box.bottom <= innerHeight,
+            tappable: hit !== null && item.contains(hit)
+          });
+        }
+        menu.open = false;
+        await pause(500);
+        return { opened, links };
+      });
+      check(menuLinks.opened, `${label}: the page menu does not open`);
+      check(menuLinks.links.length === 8,
+        `${label}: the open page menu has ${menuLinks.links.length} page links`);
+      for (const link of menuLinks.links) {
+        check(link.name !== "" && link.height >= 24 && link.onScreen && link.tappable,
+          `${label}: the open page menu's ${link.id} cannot be used (${JSON.stringify(link)})`);
+      }
+    }
     check(await tab.locator(".map-stage > .map-alternative").count() === 0,
       `${label}: the old table and charts overlay still covers the map`);
 
@@ -2189,13 +2225,10 @@ for (const viewport of VIEWPORTS) {
     const navControls = await tab.evaluate(() => {
       /* Whatever is actually on the bar at this width. The link buttons
        * swap for the menu below 72rem, so naming a fixed set here would
-       * measure a control that is display:none and pass on a zero box. */
-      const ids = ["brand", "place-search-trigger", "page-menu", "map-link", "overview-link", "snow-link", "drought-link", "rivers-link", "methods-link",
+       * measure a control that is not drawn and report its zero box. */
+      const ids = ["brand", "place-search-trigger", "page-menu", "map-link", "overview-link", "precipitation-link", "snow-link", "drought-link", "rivers-link", "lakes-link", "methods-link",
         "controls-toggle", "detail-toggle", "table-toggle", "theme-toggle"]
-        .filter((id) => {
-          const element = document.getElementById(id);
-          return element && getComputedStyle(element).display !== "none";
-        });
+        .filter((id) => document.getElementById(id)?.checkVisibility());
       return ids.map((id) => {
         const box = document.getElementById(id)?.getBoundingClientRect();
         return {
