@@ -159,7 +159,7 @@ export function describeSubtotal(
   subtotal: Subtotal, choices: readonly BaselineChoice[], monthName: string | null
 ): string {
   const { count } = subtotal;
-  if (count === 0) return "No reservoir matches the analysis controls.";
+  if (count === 0) return "No reservoir matches the filters.";
   const one = count === 1;
   const these = one ? "This reservoir" : `These ${count} reservoirs`;
   /* Where some of the rows are steady pools or flood-control basins, the
@@ -248,6 +248,20 @@ function largeReservoirNames(choices: readonly LargeReservoirChoice[], included:
 export function largeReservoirPhrase(choices: readonly LargeReservoirChoice[]): string {
   const [inside, outside] = [largeReservoirNames(choices, true), largeReservoirNames(choices, false)];
   return [inside && `including ${inside}`, outside && `excluding ${outside}`].filter(Boolean).join(", ");
+}
+
+/** The label of the closed coverage note. It carries the share that reported,
+ * because a headline made mostly of late readings must not look like a current
+ * one (ADR-180). The note inside gives the full sentence. */
+export function storageScopeLabel(coverage: SummaryCoverage | null): string {
+  if (coverage && "reporting" in coverage) {
+    if (coverage.percentCapacityReporting !== null) {
+      return `Reported that month: ${formatPercent(coverage.percentCapacityReporting)} of the full level`;
+    }
+  } else if (coverage && coverage.percentCapacityCurrent !== null) {
+    return `On-time readings: ${formatPercent(coverage.percentCapacityCurrent)} of the full level`;
+  }
+  return "What these figures cover";
 }
 
 /** What the figures cover. `seasonalCount` is null where every water here is

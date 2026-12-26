@@ -124,6 +124,7 @@ The four different scopes, the hydrologic level, and what a link carries.
   [ADR-093](ADR-093-align-drought-layer-actions-and-summary-cards.md),
   [ADR-094](ADR-094-order-snowpack-place-controls-and-separate-site-options.md),
   [ADR-179](ADR-179-put-the-figures-and-the-map-ahead-of-the-controls.md),
+  [ADR-180](ADR-180-name-every-page-in-the-header-and-fold-the-panels-notes.md),
   [ADR-095](ADR-095-order-storage-map-place-filters-from-state-to-area.md),
   [ADR-096](ADR-096-publish-point-location-without-publishing-new-geography.md),
   [ADR-097](ADR-097-filter-snow-by-the-committed-upstream-set.md),
@@ -418,6 +419,7 @@ ADR-008, then ADR-032 and ADR-061.**
 | [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md) | Count California's own snow sensors beside the federal sites | Accepted (2026-12-15); extends ADR-021, ADR-024 and ADR-117: 60 reviewed state sensors from the same federal service join the snow sites, each site says what it measures, the estimator stays and finished files are not rebuilt |
 | [ADR-178](ADR-178-map-the-river-gauges-and-open-one-card-at-a-time.md) | Map the river gauges and open one card at a time | Accepted (2026-12-22); extends ADR-136, ADR-144, ADR-145 and ADR-168: a map, one card and three tables replace a card per gauge; late readings are kept apart and dated, and take no class colour |
 | [ADR-179](ADR-179-put-the-figures-and-the-map-ahead-of-the-controls.md) | Put the figures and the map ahead of the controls | Accepted (2026-12-22); extends ADR-093, ADR-094, ADR-153 and ADR-156: one compact place row, then the figures and the map; Site options moves to the table it narrows; the storage summary gives a seven-day change of the same waters as its headline |
+| [ADR-180](ADR-180-name-every-page-in-the-header-and-fold-the-panels-notes.md) | Name every page in the header, and fold the panel's notes | Proposed (2026-12-25); extends ADR-148, ADR-166 and ADR-179: the header lists every page in words and marks the current one, no longer names the SDK, and the storage summary's two notes become closed disclosures |
 
 ## Relationship to the historical journal
 

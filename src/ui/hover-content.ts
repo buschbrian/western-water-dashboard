@@ -145,7 +145,7 @@ export function drainageAreaLines(
   return [
     `${formatPercent(storage.percent)} full across ${storage.reservoirCount} ` +
       `${storage.reservoirCount === 1 ? "reservoir" : "reservoirs"}`,
-    "Choose this area in the analysis controls to narrow the map"
+    "Choose this area in the filters to narrow the map"
   ];
 }
 

@@ -834,7 +834,7 @@ export function revealDetail(): void {
 
 export function setSummary(
   values: Record<
-    "percent" | "storage" | "storage-label" | "count" | "updated" | "scope" | "normal" | "normal-note", string>
+    "percent" | "storage" | "storage-label" | "count" | "updated" | "scope" | "scope-label" | "normal" | "normal-note", string>
 ): void {
   for (const [name, value] of Object.entries(values)) {
     document.querySelectorAll<HTMLElement>(`[data-value="${name}"]`)

@@ -167,7 +167,7 @@ export function renderTable(
   if (rows.length === 0) {
     const empty = document.createElement("p");
     empty.className = "table-empty";
-    empty.textContent = "No reservoir matches the current analysis controls.";
+    empty.textContent = "No reservoir matches the filters.";
     host.replaceChildren(empty);
     return;
   }

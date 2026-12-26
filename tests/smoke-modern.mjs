@@ -1579,7 +1579,7 @@ for (const viewport of VIEWPORTS) {
     const credentialUi = await tab.evaluate(FIND_CREDENTIAL_UI);
     check(credentialUi.length === 0,
       `${label}: a credential prompt exists (${credentialUi.join(", ")})`);
-    /* The page links are buttons on a wide bar and one menu on a narrow one,
+    /* The page links are text on a wide bar and one menu on a narrow one,
      * because this bar clips rather than wraps. Exactly one of the two has
      * to be showing: both is a duplicated control, neither is a page with no
      * way out. The menu carries every link either way, so it is the one that
@@ -1591,22 +1591,26 @@ for (const viewport of VIEWPORTS) {
       };
       return {
         menu: shown("#page-menu"),
-        buttons: ["#overview-link", "#precipitation-link", "#snow-link", "#drought-link", "#rivers-link", "#lakes-link", "#methods-link"].filter(shown),
+        buttons: ["#map-link", "#overview-link", "#precipitation-link", "#snow-link", "#drought-link", "#rivers-link", "#lakes-link", "#methods-link"].filter(shown),
         menuItems: [...document.querySelectorAll("#page-menu calcite-dropdown-item[href]")]
           .map((item) => item.getAttribute("href")),
-        buttonHrefs: ["#overview-link", "#precipitation-link", "#snow-link", "#drought-link", "#rivers-link", "#lakes-link", "#methods-link"]
-          .map((selector) => document.querySelector(selector)?.getAttribute("href"))
+        buttonHrefs: ["#map-link", "#overview-link", "#precipitation-link", "#snow-link", "#drought-link", "#rivers-link", "#lakes-link", "#methods-link"]
+          .map((selector) => document.querySelector(selector)?.getAttribute("href")),
+        current: [...document.querySelectorAll('.page-link[aria-current="page"]')].map((link) => link.id)
       };
     });
-    const wideBar = viewport.width >= 1024;
+    const wideBar = viewport.width >= 1152;
     check(pageLinks.menu === !wideBar,
       `${label}: the page menu is ${pageLinks.menu ? "showing" : "hidden"} at ${viewport.width}px`);
-    check(pageLinks.buttons.length === (wideBar ? 7 : 0),
+    check(pageLinks.buttons.length === (wideBar ? 8 : 0),
       `${label}: ${pageLinks.buttons.length} page link buttons are showing at ${viewport.width}px`);
     check(pageLinks.menuItems.join(",") === "./,./overview.html,./precipitation.html,./snow.html,./drought.html,./rivers.html,./lakes.html,./methods.html",
       `${label}: the page menu offers ${pageLinks.menuItems.join(", ")}`);
-    check(pageLinks.buttonHrefs.join(",") === "./overview.html,./precipitation.html,./snow.html,./drought.html,./rivers.html,./lakes.html,./methods.html",
+    check(pageLinks.buttonHrefs.join(",") === "./,./overview.html,./precipitation.html,./snow.html,./drought.html,./rivers.html,./lakes.html,./methods.html",
       `${label}: the page link buttons point at ${pageLinks.buttonHrefs.join(", ")}`);
+    /* Every page holds the same list, and the current one is marked (ADR-180). */
+    check(pageLinks.current.join(",") === "map-link",
+      `${label}: the bar marks ${pageLinks.current.join(", ") || "no page"} as current`);
     check(await tab.locator(".map-stage > .map-alternative").count() === 0,
       `${label}: the old table and charts overlay still covers the map`);
 
@@ -2184,9 +2188,9 @@ for (const viewport of VIEWPORTS) {
      * reveal them. Every control in the bar is measured against the viewport. */
     const navControls = await tab.evaluate(() => {
       /* Whatever is actually on the bar at this width. The link buttons
-       * swap for the menu below 64rem, so naming a fixed set here would
+       * swap for the menu below 72rem, so naming a fixed set here would
        * measure a control that is display:none and pass on a zero box. */
-      const ids = ["brand", "place-search-trigger", "page-menu", "overview-link", "snow-link", "drought-link", "rivers-link", "methods-link",
+      const ids = ["brand", "place-search-trigger", "page-menu", "map-link", "overview-link", "snow-link", "drought-link", "rivers-link", "methods-link",
         "controls-toggle", "detail-toggle", "table-toggle", "theme-toggle"]
         .filter((id) => {
           const element = document.getElementById(id);
@@ -3225,9 +3229,9 @@ for (const viewport of [VIEWPORTS[0], VIEWPORTS[2]]) {
     const navLinks = {
       "theme-toggle": null,
       "place-search-trigger": null,
-      // The header's own links swap for the menu below 64rem, so only
+      // The header's own links swap for the menu below 72rem, so only
       // whichever is actually showing at this width is measured.
-      ...(viewport.width >= 1024
+      ...(viewport.width >= 1152
         ? {
           "map-link": "./", "precipitation-link": "./precipitation.html", "snow-link": "./snow.html",
           "drought-link": "./drought.html", "rivers-link": "./rivers.html", "methods-link": "./methods.html"
@@ -8542,6 +8546,7 @@ await checkSnowHistory();
     ready: window.__dashboardReady,
     percent: document.querySelector(`${selector} [data-value="percent"]`)?.textContent ?? "",
     scope: document.querySelector(`${selector} [data-value="scope"]`)?.textContent ?? "",
+    scopeLabel: document.querySelector(`${selector} [data-value="scope-label"]`)?.textContent ?? "",
     week: document.querySelector(`${selector} [data-value="week"]`)?.textContent ?? "",
     weekHidden: document.querySelector(`${selector} [data-value="week"]`)?.hidden ?? null,
     storage: document.querySelector(`${selector} [data-value="storage"]`)?.textContent ?? "",
@@ -8591,6 +8596,8 @@ await checkSnowHistory();
       `${label}: the Storage tile reads "${byState.storage}" for ${summaryState}`);
     check(byState.scope.startsWith("The figures for ") && byState.scope.includes("combined full level"),
       `${label}: the reading scope or denominator is missing from "${byState.scope}"`);
+    check(/^On-time readings: [\d.]+% of the full level$/.test(byState.scopeLabel),
+      `${label}: the closed coverage note does not give the on-time share ("${byState.scopeLabel}")`);
     check(!byState.weekHidden && /seven-day change|Over seven days/.test(byState.week),
       `${label}: the seven-day line is missing for current readings`);
     check(byState.chipDisplay === "none",
@@ -8888,7 +8895,7 @@ async function checkGreatSaltLake() {
       const menu = tab.locator("#menu-lakes-link");
       check(await menu.getAttribute("href") === "./lakes.html", `${label}: the menu lost its lakes link`);
       const button = tab.locator("#lakes-link");
-      const barShown = await button.waitFor({ state: viewport.width >= 1024 ? "visible" : "hidden", timeout: 10000 })
+      const barShown = await button.waitFor({ state: viewport.width >= 1152 ? "visible" : "hidden", timeout: 10000 })
         .then(() => true, () => false);
       check(barShown, `${label}: the bar link has the wrong visibility`);
       for (const control of await tab.locator('calcite-navigation #brand, calcite-navigation [slot="content-end"]').all()) {
@@ -8901,7 +8908,8 @@ async function checkGreatSaltLake() {
       await tab.waitForFunction(() => window.__lakesReady !== undefined, null, { timeout: 90000 });
       check(await tab.locator("#menu-lakes-link").getAttribute("aria-current") === "page",
         `${label}: the menu does not identify the current page`);
-      check(await tab.locator("#lakes-link").count() === 0, `${label}: the bar links to its current page`);
+      check(await tab.locator("#lakes-link").getAttribute("aria-current") === "page",
+        `${label}: the bar does not identify the current page`);
       check(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `${label}: the page scrolls sideways`);
       await checkAccessibility(tab, check, label);

@@ -238,7 +238,7 @@ export function describeTable(shown: number, total: number, month: MonthKey | nu
   monthName: string): string {
   const scope = shown === total
     ? `All ${total} reservoirs.`
-    : `${shown} of ${total} reservoirs, from the analysis controls.`;
+    : `${shown} of ${total} reservoirs, from the filters.`;
   const values = month === null
     ? "Values are the newest reading from each reservoir."
     : `Values are the average through ${monthName}.`;

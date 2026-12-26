@@ -53,7 +53,7 @@ export function rankingRecords(rows: readonly TableRow[]): OverviewChartRecord[]
  */
 export function describeRanking(ranked: number, shown: number): string {
   const scope = ranked === shown
-    ? `All ${shown} reservoirs the analysis controls match, lowest first.`
+    ? `All ${shown} reservoirs the filters match, lowest first.`
     : `${ranked} of ${shown} reservoirs, lowest first. ` +
       "A reservoir with no readable percentage is not ranked.";
   return `${scope} The bar colors are the storage levels in the map key.`;

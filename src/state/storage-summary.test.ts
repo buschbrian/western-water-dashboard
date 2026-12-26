@@ -17,6 +17,7 @@ import {
   describeAreaSplit,
   describeOtherStorage,
   describeStorageScope,
+  storageScopeLabel,
   describeStorageWeek,
   describeSubtotal,
   type AreaSplit,
@@ -64,6 +65,14 @@ describe("the comparison with normal, in words", () => {
 });
 
 describe("the storage map headline in sentences", () => {
+  it("keeps the share that reported in the coverage note's label", () => {
+    expect(storageScopeLabel({ earliestDate: "2026-11-30", latestDate: "2026-12-24", percentCapacityCurrent: 10.1 }))
+      .toBe("On-time readings: 10.1% of the full level");
+    expect(storageScopeLabel({ reporting: 7, scopeCount: 10, percentCapacityReporting: 70 }))
+      .toBe("Reported that month: 70.0% of the full level");
+    expect(storageScopeLabel(null)).toBe("What these figures cover");
+  });
+
   it("names the place, count, reading dates and capacity denominator", () => {
     expect(describeStorageScope("Utah", 12, {
       earliestDate: "2025-04-01", latestDate: "2025-04-14", percentCapacityCurrent: 85
@@ -277,7 +286,7 @@ describe("the subtotal in words", () => {
   it("says when the filter matches nothing", () => {
     expect(describeSubtotal(
       { count: 0, percentFull: null, normal: rollup({ count: 0 }), month: null, reporting: 0 },
-      CHOICES, null)).toBe("No reservoir matches the analysis controls.");
+      CHOICES, null)).toBe("No reservoir matches the filters.");
   });
 
   /* ADR-006: every sentence a reader sees is 25 words or fewer. */

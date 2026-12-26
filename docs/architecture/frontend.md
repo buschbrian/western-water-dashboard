@@ -221,7 +221,7 @@ twelve months of volume through the shared trend chart in one neutral colour.
 Readiness is `window.__lakesReady`: `lakes` is what the payload published,
 `rendered` what the page drew, `withdrawn` the notices, `failed` a fetch that
 did not answer. The page is linked from the methods glossary and the data page, and from
-the page menu and wide navigation bar through a compact Lakes link (ADR-166).
+the page menu and wide navigation bar through a Lakes link (ADR-166).
 
 ### The river-flow page
 
@@ -523,10 +523,9 @@ Each was found by a failing test or a screenshot. Do not regress them.
 - **`calcite-navigation` clips, it does not scroll.** An overflowing header
   never widens the page, so a `scrollWidth` check cannot see it — it amputates
   the controls on the end of the bar. The smoke test measures each control's
-  box against the viewport. With seven page links (ADR-148) the storage map's
-  bar measured 1,108 px at 1,024 px, so every page-link button shows its icon
-  alone from 64rem to 72rem, and the river flow button (`.page-link-compact`)
-  to 75rem.
+  box against the viewport. The bar lists every page in words, the current one
+  included and marked with `aria-current`. Below 72rem the page menu takes
+  over, so no width shows icons without words (ADR-180).
 - **The place chooser is site navigation.** Every shared header exposes
   **Choose another place** directly at wide widths and inside the existing
   page menu on phones. The storage analysis panel has no duplicate control.
@@ -611,7 +610,7 @@ this date; its note comes from `describeUsualStorage` in
 names the period the figure used (`normalBaseline`). Compare against rewrites
 the summary, the list, the table and the details panel. On a past month the
 tile has no figure and says why. The headline stays the wider total; when the
-analysis controls leave fewer rows than the scope holds, a labelled subtotal
+filters leave fewer rows than the scope holds, a labelled subtotal
 (`filteredSubtotal`, `describeSubtotal`) is made from exactly the rows the
 table lists. Below 48rem one button over the map, `#map-summary`, carries the
 place, count and both percentages and opens the summary sheet; it sits top
@@ -621,7 +620,10 @@ period's percent of normal (`percentOfNormalFor`), empty where a reservoir has
 none for that period.
 
 The storage map summary names the place and count, gives the reading dates,
-and reports the share of the combined full level with on-time readings.
+and reports the share of the combined full level with on-time readings. That
+text is in a closed disclosure under the figures. Its label
+(`storageScopeLabel`) keeps the on-time share in view,
+and the comparison years' note is in another, "About these years" (ADR-180).
 The scope sentence and Storage tile name Lake Powell and Lake Mead where
 applicable (ADR-153). The Storage tile names seasonal storage when the
 place also holds steady pools or flood-control basins. Their volumes appear

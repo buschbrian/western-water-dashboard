@@ -119,7 +119,7 @@ describe("the storage map's drainage-area card", () => {
   it("gives the area's combined storage and how many reservoirs it is over", () => {
     expect(drainageAreaLines({ percent: 61.25, reservoirCount: 8 })).toEqual([
       "61.3% full across 8 reservoirs",
-      "Choose this area in the analysis controls to narrow the map"
+      "Choose this area in the filters to narrow the map"
     ]);
   });
 
