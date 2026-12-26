@@ -1053,6 +1053,16 @@ arcgis-scale-bar {
  * theme. Below 72rem that row does not fit in words, so the menu takes over
  * and no width shows a row of unlabelled icons (ADR-180). */
 #page-menu { display: none; }
+/* Calcite pads the menu row around its link, so the top and bottom 8px of a
+ * 32px row closed the menu and opened nothing. This stretches the link over
+ * that padding: .5rem above and below, .75rem at the end, and .75rem plus the
+ * check mark and its gap at the start (Esri register E21). */
+.menu-link-text::after {
+  content: "";
+  position: absolute;
+  inset-block: -.5rem;
+  inset-inline: -2.5rem -.75rem;
+}
 .page-links { display: flex; align-items: stretch; }
 .page-link {
   display: inline-flex;

@@ -418,6 +418,8 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Fixed
 
+- **The whole row of a page-menu link opens its page.** Only the middle half of
+  each row did. A tap above or below it closed the menu and opened nothing.
 - Snowpack gives the highest reading so far for an unfinished season.
   Site readings and the table omit the percent when normal snow is under one inch.
 - **Figures that now say what they are measured against.** The normal value

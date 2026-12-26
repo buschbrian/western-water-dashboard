@@ -1626,13 +1626,19 @@ for (const viewport of VIEWPORTS) {
           item.scrollIntoView({ block: "nearest" });
           await pause(50);
           const box = item.getBoundingClientRect();
-          const hit = document.elementFromPoint(
-            box.left + box.width / 2, box.top + box.height / 2);
+          /* The middle and all four corners: the row's own padding takes a
+           * tap, closes the menu and opens nothing unless the link covers it. */
+          const link = item.shadowRoot.querySelector("a");
+          const points = [[box.left + box.width / 2, box.top + box.height / 2]];
+          for (const x of [box.left + 3, box.right - 3]) {
+            for (const y of [box.top + 3, box.bottom - 3]) points.push([x, y]);
+          }
           links.push({
             id: item.id, name: item.textContent.trim(), height: Math.round(box.height),
             onScreen: box.left >= 0 && box.right <= innerWidth &&
               box.top >= 0 && box.bottom <= innerHeight,
-            tappable: hit !== null && item.contains(hit)
+            tappable: points.every(([x, y]) =>
+              document.elementFromPoint(x, y)?.assignedSlot?.closest("a") === link)
           });
         }
         menu.open = false;
@@ -2225,10 +2231,12 @@ for (const viewport of VIEWPORTS) {
     const navControls = await tab.evaluate(() => {
       /* Whatever is actually on the bar at this width. The link buttons
        * swap for the menu below 72rem, so naming a fixed set here would
-       * measure a control that is not drawn and report its zero box. */
-      const ids = ["brand", "place-search-trigger", "page-menu", "map-link", "overview-link", "precipitation-link", "snow-link", "drought-link", "rivers-link", "lakes-link", "methods-link",
-        "controls-toggle", "detail-toggle", "table-toggle", "theme-toggle"]
+       * measure a control that is not drawn and report its zero box. Every
+       * other control is on the bar at every width, so it is never skipped. */
+      const swapped = ["page-menu", "map-link", "overview-link", "precipitation-link", "snow-link", "drought-link", "rivers-link", "lakes-link", "methods-link"]
         .filter((id) => document.getElementById(id)?.checkVisibility());
+      const ids = ["brand", "place-search-trigger", ...swapped,
+        "controls-toggle", "detail-toggle", "table-toggle", "theme-toggle"];
       return ids.map((id) => {
         const box = document.getElementById(id)?.getBoundingClientRect();
         return {
