@@ -1633,12 +1633,16 @@ for (const viewport of VIEWPORTS) {
           for (const x of [box.left + 3, box.right - 3]) {
             for (const y of [box.top + 3, box.bottom - 3]) points.push([x, y]);
           }
+          const onLink = ([x, y]) => {
+            let hit = document.elementFromPoint(x, y);
+            if (hit === item) hit = item.shadowRoot.elementFromPoint(x, y);
+            return link !== null && (hit?.assignedSlot ?? hit)?.closest("a") === link;
+          };
           links.push({
             id: item.id, name: item.textContent.trim(), height: Math.round(box.height),
             onScreen: box.left >= 0 && box.right <= innerWidth &&
               box.top >= 0 && box.bottom <= innerHeight,
-            tappable: points.every(([x, y]) =>
-              document.elementFromPoint(x, y)?.assignedSlot?.closest("a") === link)
+            tappable: points.every(onLink)
           });
         }
         menu.open = false;
