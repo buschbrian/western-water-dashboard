@@ -37,6 +37,7 @@ Observed on: @arcgis/core, map-components, charts-components, common-components 
 | E18 | Headless Chromium + ArcGIS canvas | Blank canvas | Real browser for visual checks | docs/architecture/frontend.md:729; docs/operations/verification.md:131-134 | unclear |
 | E19 | charts-components peer range | `^5.1.1` admits Calcite 5.2 which it cannot draw under | **Resolved in 5.2.13** (peer `^5.2.2`, all 5 Esri peers locked on 5.2) | package.json, src/architecture.test.ts | resolved |
 | E20 | map-components 5.1.27 scale bar | Label contrast depends on tiles through a transparent background | Opaque `--app-surface-raised` background | src/styles/app.css (`arcgis-scale-bar`) | yes |
+| E21 | Calcite dropdown item 5.2.2 | With `href`, the link covers only the middle of its row; the padding closes the menu and opens nothing | Link stretched over the row | src/styles/app.css (`.menu-link-text`) | yes |
 
 Not defects (do not file): see the last section.
 
@@ -213,6 +214,17 @@ Not defects (do not file): see the last section.
 - Repro: any `arcgis-map` on a light basemap with `calcite-mode-dark` on the root and an `arcgis-scale-bar` slotted; sample the pixels under `.label`.
 - Ask: an opaque or tokenised label backdrop, or a text halo in the line style as the ruler style already has.
 - Remove when: the component gives its labels a backdrop of their own.
+
+## E21. A dropdown item's link is smaller than its row
+
+- Product: @esri/calcite-components 5.2.2 `calcite-dropdown-item` with `href`, `scale="m"`.
+- Symptom: `.container` carries the row's padding and the `<a>` sits inside it, so the link is 16px of a 32px row. The padding shows a pointer and takes the click. The menu closes and the page does not change. Measured 2026-12-26 at 390px with a real pointer click 4px below the top of a row. The keyboard is not affected: the component clicks the link itself.
+- Workaround: the item's text is in `<span class="menu-link-text">`, whose `::after` stretches the link over the padding (src/ui/page-header.ts, src/styles/app.css). The smoke suite tests the middle and four corners of each row.
+- Cost: low. The offsets repeat the component's `scale="m"` padding and must change with it.
+- Whose bug: Esri's. The keyboard path follows the link and the pointer path does not.
+- Repro: a `calcite-dropdown` with one `calcite-dropdown-item href="./other.html"`; open it and click just inside the item's top edge.
+- Ask: put the padding on the link, or follow `href` for a click anywhere on the item.
+- Remove when: the link fills the row.
 
 ## Not defects (project choices, do not file)
 
