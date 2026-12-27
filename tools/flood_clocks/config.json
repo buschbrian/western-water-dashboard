@@ -1,0 +1,11 @@
+{
+  "gauges": {
+    "09381800": "Paria River near Kanab, Utah",
+    "09382000": "Paria River at Lees Ferry, Arizona"
+  },
+  "first_year": 2007,
+  "tiles_paria": ["n37w112", "n37w113", "n38w112", "n38w113"],
+  "tiles_rest": ["n37w110", "n37w111", "n37w114", "n38w110", "n38w111", "n38w114", "n39w110", "n39w111", "n39w112", "n39w113", "n39w114"],
+  "report_states": ["UTAH", "ARIZONA"],
+  "min_free_gb": 15
+}
