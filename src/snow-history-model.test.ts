@@ -108,7 +108,18 @@ describe("snow seasons over one fixed set", () => {
       expect(holed.current.at(-1)?.filled).toBeUndefined();
     });
 
-    it("leaves a gap when fewer than half the sites have a value", () => {
+    it("fills one site in ten and no more", () => {
+      const names = Array.from({ length: 10 }, (_, index) => `S${index}`);
+      const wide: PrecipitationHistory = {
+        ...history, sites: new Map(names.map((name) => [name, [[0, 1, 0], [0, 3, 0]]]))
+      };
+      const silent = (count: number) => snowHistoryView(
+        names.map((name, index) => daily(name, [1, index < count ? null : 2, 3])), wide, 2024);
+      expect(silent(1).current.map((day) => day.inches)).toEqual([1, 2, 3]);
+      expect(silent(2).current.map((day) => day.inches)).toEqual([1, null, 3]);
+    });
+
+    it("leaves a gap when two sites of three have no value", () => {
       const view = snowHistoryView([daily("A", [1, null, 3]), daily("B", [1, null, 3]),
         daily("C", [1, 2, 3])], three, 2024);
       expect(view.current.map((day) => day.inches)).toEqual([1, null, 3]);

@@ -519,8 +519,9 @@ full history and no late data, narrowed to the ones with a value on the
 newest day nine in ten of them report (`SET_SHARE`). Every number on the
 card -- the line, the bands, the median, the rank -- is a mean over that
 set. A site with no value on a day is read on a straight line between its own
-values before and after (ADR-181). A day is not drawn when fewer than half the
-set has a real value, or before a site's first value. The newest day always has
+values before and after (ADR-181). At most one site in ten is filled on a day
+(`SET_SHARE`), or one site in a set of fewer than ten. Past that, or before a
+site's first value, the day is not drawn. No rank or percent uses the estimate. The newest day always has
 a value at every site, so no headline figure is ever filled.
 
 **Earlier seasons stop before the one shown.** The bands run from 1991 to

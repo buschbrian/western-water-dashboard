@@ -4,7 +4,7 @@
  * history's rules (ADR-125). Every number is a mean over that one set, so
  * a band is a statement about snow and never about which sites reported.
  */
-import { newestSetDay, quantile, stepDate, valueOnDate, type BandStep, type DayValue } from "./precip-model";
+import { newestSetDay, quantile, SET_SHARE, stepDate, valueOnDate, type BandStep, type DayValue } from "./precip-model";
 import { headlineFloor, normalIsComparable } from "./snow-model";
 import type { PrecipitationHistory, SnowSite } from "./types";
 
@@ -90,8 +90,9 @@ export function snowHistoryView(
   /* A site with no value on a day is read on a straight line between its own
    * values before and after, as every earlier season is read between its
    * weekly steps. The set stays fixed, and one silent site no longer breaks
-   * the line for the whole place. Half the set must have a real value, and
-   * the set day is always complete, so no headline figure is ever filled
+   * the line for the whole place. At most one site in ten is filled on a
+   * day, or a single site where the set is smaller, and never the only one.
+   * The set day is always complete, so no headline figure is ever filled
    * (ADR-181). */
   const seasonDays = dates.filter((day) => day <= setDay!);
   const own = new Map(stations.map((station) => {
@@ -99,7 +100,8 @@ export function snowHistoryView(
     const days = seasonDays.filter((day) => values.has(day));
     return [station, { days, snow: days.map((day) => values.get(day)!.snow) }] as const;
   }));
-  const reportingFloor = headlineFloor(stations.length, 1);
+  const reportingFloor = Math.max(1,
+    Math.min(stations.length - 1, Math.ceil(stations.length * SET_SHARE)));
   view.current = seasonDays.map((date) => {
     const filled = stations.filter((station) => !readings.get(station)!.has(date)).length;
     if (stations.length - filled < reportingFloor) return { date, inches: null };
