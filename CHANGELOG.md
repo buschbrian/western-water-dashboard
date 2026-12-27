@@ -11,6 +11,13 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ## [Unreleased]
 
+### Fixed
+
+- **The season line on the snow history chart no longer breaks when one site
+  sends no value** (ADR-181). That site is read on a straight line between its
+  own values before and after, and the card counts the days. No headline figure
+  moves.
+
 ### Added
 
 - The storage map summary gives the seven-day storage change for its place

@@ -7391,6 +7391,10 @@ async function checkSnowHistory() {
           regions: card.querySelectorAll("svg.precip-curve .precip-region").length,
           key: card.querySelectorAll(".precip-history-key .precip-legend-item").length,
           line: card.querySelectorAll("svg.precip-curve .precip-line").length,
+          lineEnd: [...card.querySelectorAll("svg.precip-curve .precip-line")].at(-1)
+            ?.getAttribute("points").split(" ").at(-1) ?? "",
+          dot: ["cx", "cy"].map((name) => card.querySelector("svg.precip-curve .precip-latest")
+            ?.getAttribute(name)).join(","),
           rows: card.querySelectorAll("tbody tr").length,
           sites: card.querySelector(".snow-history-sites summary")?.textContent ?? "",
           text: card.innerText,
@@ -7416,6 +7420,10 @@ async function checkSnowHistory() {
         `${label}: ${history.bandDays} band days, ${history.curveDays} days of this season`);
       check(state.kpis === 4 && state.regions === 5 && state.key === 5 && state.line > 0,
         `${label}: ${state.kpis} figures, ${state.regions} regions, ${state.key} key items, ${state.line} lines`);
+      /* ADR-181: a silent site is filled, so with no day left out the season is
+       * one line and it ends at the newest reading's dot. */
+      check(history.gapDays > 0 || (state.line === 1 && state.lineEnd === state.dot),
+        `${label}: ${state.line} lines end at ${state.lineEnd}, the newest reading is at ${state.dot}`);
       check(state.rows === history.tableRows && state.rows === 13,
         `${label}: the month table has ${state.rows} rows`);
       check(/not snowfall/.test(state.text) && /snow water equivalent/i.test(state.text),
