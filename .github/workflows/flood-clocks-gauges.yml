@@ -31,11 +31,21 @@ jobs:
           FLOOD_CLOCKS: ${{ runner.temp }}/flood
           USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
         run: python tools/flood_clocks/fetch.py gauges
+      - name: Run the Paria travel-time test
+        env:
+          FLOOD_CLOCKS: ${{ runner.temp }}/flood
+        run: |
+          pip install -q "numpy>=2.3,<3"
+          python tools/flood_clocks/lag.py
+          echo "== floods"
+          cat "$FLOOD_CLOCKS/work/floods.csv"
       - name: Keep the data
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: paria-gauges
-          path: ${{ runner.temp }}/flood/source/gauge/
+          path: |
+            ${{ runner.temp }}/flood/source/gauge/
+            ${{ runner.temp }}/flood/work/
           if-no-files-found: error
           retention-days: 7
