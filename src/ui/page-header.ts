@@ -217,7 +217,7 @@ export function pageLinksMarkup(current: PageId, search: string = ""): string {
   const items = PAGES.map((page) => `
         <calcite-dropdown-item id="menu-${page.id}-link" href="${linkHref(page.href, carried)}"
           icon-start="${page.icon}"${page.id === current ? ' selected aria-current="page"' : ""}
-          >${page.menuText}</calcite-dropdown-item>`).join("");
+          ><span class="menu-link-text">${page.menuText}</span></calcite-dropdown-item>`).join("");
   const links = PAGES.map((page) => `
       <a id="${page.id}-link" class="page-link" href="${linkHref(page.href, carried)}"${page.id === current ? ' aria-current="page"' : ""}>${page.text}</a>`).join("");
 
