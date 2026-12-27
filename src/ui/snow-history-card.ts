@@ -29,6 +29,10 @@ export interface SnowHistoryStatus {
   lastWaterYear: number | null;
   bandDays: number;
   curveDays: number;
+  /** Days drawn with a site read between its own values, and days not drawn
+   * before the newest reading (ADR-181). */
+  filledDays: number;
+  gapDays: number;
   date: string | null;
   range: PrecipitationRange;
   tableRows: number;
@@ -115,6 +119,10 @@ function coverageSentence(view: SnowHistoryView): string {
   }
   if (view.late > 0) {
     parts.push(`${plural(view.late, "site")} ${view.late === 1 ? "is" : "are"} not used because of late data.`);
+  }
+  if (view.filledDays > 0) {
+    parts.push(`On ${plural(view.filledDays, "day")}, at least one of these sites sent no value. ` +
+      "The chart reads that site on a straight line between its values before and after.");
   }
   return parts.join(" ");
 }
@@ -203,7 +211,7 @@ export function createSnowHistoryCard(
 
   const status: SnowHistoryStatus = {
     state: "waiting", stations: 0, placeSites: 0, years: 0, firstWaterYear: null, lastWaterYear: null,
-    bandDays: 0, curveDays: 0, date: null, range: "season", tableRows: 0
+    bandDays: 0, curveDays: 0, filledDays: 0, gapDays: 0, date: null, range: "season", tableRows: 0
   };
   let history: PrecipitationHistory | null = null;
   let wanted: { sites: readonly SnowSite[]; waterYear: number; current: boolean } | null = null;
@@ -235,7 +243,7 @@ export function createSnowHistoryCard(
         ? `No site in this place has a full snow water record from ${seasonName(view.firstWaterYear)}. ` +
           "Choose a larger place to compare this season with earlier seasons."
         : "No site in this place has a snow water value to compare yet."));
-      Object.assign(status, { curveDays: 0, date: null, tableRows: 0 });
+      Object.assign(status, { curveDays: 0, filledDays: 0, gapDays: 0, date: null, tableRows: 0 });
     } else {
       const h = view.headline;
       const first = seasonName(view.firstWaterYear);
@@ -253,7 +261,8 @@ export function createSnowHistoryCard(
         "Each colour shows where earlier seasons were on the same date. The edges are not the path of any one season, and they are not a forecast.";
       const words: CurveWords = {
         shown, median: "Median season", middle: "Middle half of seasons",
-        extremes: "Least to most snow", after: "Earlier seasons after this date"
+        extremes: "Least to most snow", after: "Earlier seasons after this date",
+        filled: "Sites with no value that day"
       };
       renderPrecipitationCurve(host, view.bands, view.current, status.range,
         `Mean snow water equivalent at ${plural(view.stations.length, "site")}, ` +
@@ -269,7 +278,8 @@ export function createSnowHistoryCard(
       const rows = monthRows(view);
       tbody.replaceChildren(...rows);
       Object.assign(status, {
-        curveDays: view.current.filter((day) => day.inches !== null).length, date: h.date, tableRows: rows.length
+        curveDays: view.current.filter((day) => day.inches !== null).length,
+        filledDays: view.filledDays, gapDays: view.gapDays, date: h.date, tableRows: rows.length
       });
     }
     host.setAttribute("aria-busy", "false");

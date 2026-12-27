@@ -38,6 +38,10 @@ export interface SnowHistoryView {
   years: number;
   bands: BandStep[];
   current: DayValue[];
+  /** Days drawn with at least one site read between its own values (ADR-181). */
+  filledDays: number;
+  /** Days before the newest reading that are not drawn. */
+  gapDays: number;
   headline: SnowHistoryHeadline | null;
 }
 
@@ -68,7 +72,7 @@ export function snowHistoryView(
   const view: SnowHistoryView = {
     stations, placeSites: sites.length, withoutHistory: sites.length - withHistory.length,
     late: withHistory.length - stations.length, firstWaterYear: history.first_water_year,
-    lastWaterYear, years, bands: [], current: [], headline: null
+    lastWaterYear, years, bands: [], current: [], filledDays: 0, gapDays: 0, headline: null
   };
   if (!stations.length || !years) return view;
 
@@ -83,10 +87,29 @@ export function snowHistoryView(
     view.bands.push({ date, lowest: sorted[0]!, low10: quantile(sorted, 0.1), low25: quantile(sorted, 0.25),
       median: quantile(sorted, 0.5), high75: quantile(sorted, 0.75), high90: quantile(sorted, 0.9), highest: sorted.at(-1)! });
   }
-  view.current = dates.filter((day) => day <= setDay!).map((date) => {
-    const values = stations.map((station) => readings.get(station)!.get(date)?.snow);
-    return { date, inches: values.every((value) => value !== undefined) ? roundTenth(average(values as number[])) : null };
+  /* A site with no value on a day is read on a straight line between its own
+   * values before and after, as every earlier season is read between its
+   * weekly steps. The set stays fixed, and one silent site no longer breaks
+   * the line for the whole place. Half the set must have a real value, and
+   * the set day is always complete, so no headline figure is ever filled
+   * (ADR-181). */
+  const seasonDays = dates.filter((day) => day <= setDay!);
+  const own = new Map(stations.map((station) => {
+    const values = readings.get(station)!;
+    const days = seasonDays.filter((day) => values.has(day));
+    return [station, { days, snow: days.map((day) => values.get(day)!.snow) }] as const;
+  }));
+  const reportingFloor = headlineFloor(stations.length, 1);
+  view.current = seasonDays.map((date) => {
+    const filled = stations.filter((station) => !readings.get(station)!.has(date)).length;
+    if (stations.length - filled < reportingFloor) return { date, inches: null };
+    const values = stations.map((station) => readings.get(station)!.get(date)?.snow
+      ?? valueOnDate(own.get(station)!.snow, own.get(station)!.days, date));
+    if (!values.every((value) => value !== null)) return { date, inches: null };
+    return { date, inches: roundTenth(average(values)), ...(filled > 0 ? { filled } : {}) };
   });
+  view.filledDays = view.current.filter((day) => day.filled !== undefined).length;
+  view.gapDays = view.current.filter((day) => day.inches === null).length;
 
   const newest = [...view.current].reverse().find((day) => day.inches !== null);
   if (!newest) return view;

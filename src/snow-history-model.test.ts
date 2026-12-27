@@ -85,6 +85,44 @@ describe("snow seasons over one fixed set", () => {
     expect(view.years).toBe(1);
   });
 
+  describe("a day some sites sent no value", () => {
+    const daily = (station: string, values: readonly (number | null)[]): SnowSite => ({
+      station, late: false,
+      series: values.map((value, index) => [`2023-12-${String(index + 1).padStart(2, "0")}`, value, 1])
+    } as SnowSite);
+    const three: PrecipitationHistory = { ...history, sites: new Map([...history.sites, ["C", [[0, 4, 0], [0, 6, 0]]]]) };
+
+    it("reads the silent site between its own values and keeps every site in the mean", () => {
+      const view = snowHistoryView([daily("A", [1, 2, 3, 4]), daily("B", [3, null, null, 9]),
+        daily("C", [2, 2, 2, 2])], three, 2024);
+      expect(view.current.map((day) => day.inches)).toEqual([2, 3, 4, 5]);
+      expect(view.current.map((day) => day.filled)).toEqual([undefined, 1, 1, undefined]);
+      expect(view.filledDays).toBe(2);
+      expect(view.gapDays).toBe(0);
+    });
+
+    it("moves no headline figure: the newest day has a value at every site", () => {
+      const whole = snowHistoryView([daily("A", [1, 2, 3, 4]), daily("B", [3, 5, 7, 9])], history, 2024);
+      const holed = snowHistoryView([daily("A", [1, 2, 3, 4]), daily("B", [3, null, 7, 9])], history, 2024);
+      expect(holed.headline).toEqual(whole.headline);
+      expect(holed.current.at(-1)?.filled).toBeUndefined();
+    });
+
+    it("leaves a gap when fewer than half the sites have a value", () => {
+      const view = snowHistoryView([daily("A", [1, null, 3]), daily("B", [1, null, 3]),
+        daily("C", [1, 2, 3])], three, 2024);
+      expect(view.current.map((day) => day.inches)).toEqual([1, null, 3]);
+      expect(view.gapDays).toBe(1);
+      expect(view.filledDays).toBe(0);
+    });
+
+    it("never reads a site before its first value", () => {
+      const view = snowHistoryView([daily("A", [1, 2, 3]), daily("B", [null, 2, 3]),
+        daily("C", [1, 2, 3])], three, 2024);
+      expect(view.current.map((day) => day.inches)).toEqual([null, 2, 3]);
+    });
+  });
+
   it("draws nothing for a place with no full record", () => {
     const view = snowHistoryView([site("Z", 2, 2)], history, 2024);
     expect(view.stations).toEqual([]);

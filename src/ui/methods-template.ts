@@ -205,6 +205,8 @@ export function methodsMarkup(search: string): string {
           rules. Only sites with a full snow water record for every one of those seasons are
           used, so every season is measured at the same sites. The history is kept once a
           week, and each season is read on a straight line between its weekly values.
+          In this season, a site that sends no value on a day is read the same way, between
+          its own values before and after. The page counts those days.
           <br /><strong>Snow water is not snowfall.</strong> It is the water in the snow on
           the ground on a date. Snow that melts or blows away between two dates is not in it.
           <br />Its percent of normal uses the same rules as the page's other snow figures:

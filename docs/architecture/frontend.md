@@ -683,7 +683,8 @@ naming the set and its left-out sites, a collapsed list of the set's site
 names, a first-of-month table and a reading note. `snow_history.json` is
 fetched when the card comes within 800 pixels of the screen, with
 `SNOW_TIMEOUT_MS`; until then `__snowReady.snowHistory.state` is
-`"waiting"`. A failed fetch writes its message in the chart's place, hides
+`"waiting"`. Its `filledDays` counts the days drawn with a silent site read
+between its own values (ADR-181), and `gapDays` the days not drawn. A failed fetch writes its message in the chart's place, hides
 the figures and clears `aria-busy`.
 
 Snowpack puts State, Area size, the hydrologic area and Snow season in one

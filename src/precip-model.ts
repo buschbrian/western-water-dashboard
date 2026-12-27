@@ -27,6 +27,9 @@ export interface BandStep {
 export interface DayValue {
   date: string;
   inches: number | null;
+  /** Sites read between their own values that day; absent when there are none.
+   * Only the snow history fills a day (ADR-181). */
+  filled?: number;
 }
 
 export interface PrecipitationHeadline {

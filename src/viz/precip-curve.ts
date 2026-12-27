@@ -52,6 +52,8 @@ export interface CurveWords {
   middle: string;
   extremes: string;
   after: string;
+  /** Names the count of sites with no value on a day (`DayValue.filled`). */
+  filled?: string;
 }
 
 export const PRECIPITATION_WORDS: CurveWords = {
@@ -291,6 +293,7 @@ export function renderPrecipitationCurve(
     tip.className = "precip-tooltip";
     tip.hidden = true;
     const precipByDate = new Map(shown.map((day) => [day.date, day.inches]));
+    const filledByDate = new Map(shown.map((day) => [day.date, day.filled ?? 0]));
     let focusDay = dayNumber(newest.date);
     const show = (day: number): void => {
       focusDay = Math.min(last, Math.max(first, Math.round(day)));
@@ -309,6 +312,8 @@ export function renderPrecipitationCurve(
         rows.push([words.middle, `${dayBand.low25.toFixed(1)}–${dayBand.high75.toFixed(1)} in`]);
         rows.push([words.extremes, `${dayBand.lowest.toFixed(1)}–${dayBand.highest.toFixed(1)} in`]);
       }
+      const filled = filledByDate.get(date) ?? 0;
+      if (words.filled && filled > 0) rows.push([words.filled, String(filled)]);
       const title = document.createElement("strong");
       title.textContent = formatDate(date);
       tip.replaceChildren(title, ...rows.map(([name, value]) => {

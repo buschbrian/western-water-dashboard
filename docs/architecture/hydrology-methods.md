@@ -518,7 +518,10 @@ step change is ordinary melt.
 full history and no late data, narrowed to the ones with a value on the
 newest day nine in ten of them report (`SET_SHARE`). Every number on the
 card -- the line, the bands, the median, the rank -- is a mean over that
-set. A day of this season draws only when every site in the set has a value.
+set. A site with no value on a day is read on a straight line between its own
+values before and after (ADR-181). A day is not drawn when fewer than half the
+set has a real value, or before a site's first value. The newest day always has
+a value at every site, so no headline figure is ever filled.
 
 **Earlier seasons stop before the one shown.** The bands run from 1991 to
 the season before the shown one, or the file's last year if that is

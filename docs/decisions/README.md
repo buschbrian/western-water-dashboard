@@ -168,7 +168,8 @@ ADR-041.**
   [ADR-165](ADR-165-compare-snow-water-with-earlier-seasons-at-a-fixed-set-of-sites.md),
   [ADR-170](ADR-170-compare-each-stations-precipitation-with-its-own-past-years-on-the-map.md),
   [ADR-176](ADR-176-correct-the-weekly-snow-percent-and-announce-it.md),
-  [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md)
+  [ADR-177](ADR-177-count-californias-own-snow-sensors-beside-the-federal-sites.md),
+  [ADR-181](ADR-181-read-a-silent-snow-site-between-its-own-values.md)
 - Current architecture: [`docs/architecture/hydrology-methods.md`](../architecture/hydrology-methods.md)
 
 - Soil input validity: [ADR-167](ADR-167-enforce-the-soil-percent-bound-before-averaging.md)
@@ -420,6 +421,7 @@ ADR-008, then ADR-032 and ADR-061.**
 | [ADR-178](ADR-178-map-the-river-gauges-and-open-one-card-at-a-time.md) | Map the river gauges and open one card at a time | Accepted (2026-12-22); extends ADR-136, ADR-144, ADR-145 and ADR-168: a map, one card and three tables replace a card per gauge; late readings are kept apart and dated, and take no class colour |
 | [ADR-179](ADR-179-put-the-figures-and-the-map-ahead-of-the-controls.md) | Put the figures and the map ahead of the controls | Accepted (2026-12-22); extends ADR-093, ADR-094, ADR-153 and ADR-156: one compact place row, then the figures and the map; Site options moves to the table it narrows; the storage summary gives a seven-day change of the same waters as its headline |
 | [ADR-180](ADR-180-name-every-page-in-the-header-and-fold-the-panels-notes.md) | Name every page in the header, and fold the panel's notes | Proposed (2026-12-25); extends ADR-148, ADR-166 and ADR-179: the header lists every page in words and marks the current one, no longer names the SDK, and the storage summary's two notes become closed disclosures |
+| [ADR-181](ADR-181-read-a-silent-snow-site-between-its-own-values.md) | Read a silent snow site between its own values | Proposed (2026-12-26); extends ADR-165: a site with no value on a day is read on a straight line between its own values, so the season line stays whole; at least half the set must report; no headline figure moves |
 
 ## Relationship to the historical journal
 
