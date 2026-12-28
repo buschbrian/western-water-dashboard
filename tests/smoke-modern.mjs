@@ -8674,6 +8674,42 @@ await checkSnowHistory();
         `${label}: choosing ${other} left the note at "${switched.note}"`);
     }
 
+    /* (a2) In winter the page opens on mountain snow, as the build's file
+     * gives it, and the snow page gives the same percent (ADR-182). */
+    const snowFile = JSON.parse(await readFile(path.join(ROOT, "data/snow-summary.json"), "utf8"));
+    const snowPlace = snowFile.places[summaryState];
+    const winter = Boolean(snowPlace) && ["12", "01", "02", "03", "04"].includes(snowPlace.date.slice(5, 7));
+    await tab.waitForFunction(() => window.__dashboardReady?.snowSummaryState !== "loading", null, { timeout: 30000 });
+    const snowShown = await tab.evaluate(() => {
+      const section = document.querySelector("#start-panel .snow-now");
+      return {
+        hidden: section?.hidden ?? null,
+        first: Boolean(section && section.compareDocumentPosition(
+          document.querySelector('#start-panel .summary[aria-label="Current storage summary"]'))
+          & Node.DOCUMENT_POSITION_FOLLOWING),
+        percent: section?.querySelector('[data-snow="percent"]')?.textContent ?? "",
+        href: section?.querySelector("a")?.getAttribute("href") ?? "",
+        state: window.__dashboardReady.snowSummaryState,
+        reported: window.__dashboardReady.snowSummaryPercent
+      };
+    });
+    check(snowShown.state === "ready", `${label}: the snow summary is ${snowShown.state}`);
+    check(snowShown.hidden === !winter && (snowShown.reported !== null) === winter,
+      `${label}: the snow summary is ${snowShown.hidden ? "hidden" : "shown"} with a figure for ${snowPlace?.date}`);
+    if (winter) {
+      check(snowShown.first && snowShown.percent === `${snowPlace.percent.toFixed(1)}%`,
+        `${label}: the snow summary reads "${snowShown.percent}" for ${snowPlace.percent}`);
+      check(snowShown.href.startsWith("./snow.html?") && snowShown.href.includes(`state=${summaryState}`),
+        `${label}: the snow summary links to ${snowShown.href}`);
+      await tab.goto(`${URL}snow.html?state=${summaryState}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await tab.waitForFunction(() => window.__snowReady !== undefined, null, { timeout: 60000 });
+      const snowPage = await tab.locator('[data-snow-kpi="now"]').textContent();
+      check(snowPage === snowShown.percent,
+        `${label}: the front page gives snow as ${snowShown.percent} and the snow page ${snowPage}`);
+      await tab.goto(`${URL}?state=${summaryState}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await tab.waitForFunction(() => window.__dashboardReady !== undefined, null, { timeout: 60000 });
+    }
+
     // (b) Lake Powell off changes both the headline and the comparison.
     if (powellHere) {
       await tab.goto(`${URL}?state=${summaryState}`, { waitUntil: "domcontentloaded", timeout: 60000 });

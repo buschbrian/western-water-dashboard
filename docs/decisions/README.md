@@ -125,6 +125,7 @@ The four different scopes, the hydrologic level, and what a link carries.
   [ADR-094](ADR-094-order-snowpack-place-controls-and-separate-site-options.md),
   [ADR-179](ADR-179-put-the-figures-and-the-map-ahead-of-the-controls.md),
   [ADR-180](ADR-180-name-every-page-in-the-header-and-fold-the-panels-notes.md),
+  [ADR-182](ADR-182-open-the-front-page-on-mountain-snow-in-winter.md),
   [ADR-095](ADR-095-order-storage-map-place-filters-from-state-to-area.md),
   [ADR-096](ADR-096-publish-point-location-without-publishing-new-geography.md),
   [ADR-097](ADR-097-filter-snow-by-the-committed-upstream-set.md),
@@ -422,6 +423,7 @@ ADR-008, then ADR-032 and ADR-061.**
 | [ADR-179](ADR-179-put-the-figures-and-the-map-ahead-of-the-controls.md) | Put the figures and the map ahead of the controls | Accepted (2026-12-22); extends ADR-093, ADR-094, ADR-153 and ADR-156: one compact place row, then the figures and the map; Site options moves to the table it narrows; the storage summary gives a seven-day change of the same waters as its headline |
 | [ADR-180](ADR-180-name-every-page-in-the-header-and-fold-the-panels-notes.md) | Name every page in the header, and fold the panel's notes | Proposed (2026-12-25); extends ADR-148, ADR-166 and ADR-179: the header lists every page in words and marks the current one, no longer names the SDK, and the storage summary's two notes become closed disclosures |
 | [ADR-181](ADR-181-read-a-silent-snow-site-between-its-own-values.md) | Read a silent snow site between its own values | Proposed (2026-12-26); extends ADR-165: a site with no value on a day is read on a straight line between its own values, so the season line stays whole; at most one site in ten is filled on a day; no headline figure moves; qualifies ADR-116 for this line only |
+| [ADR-182](ADR-182-open-the-front-page-on-mountain-snow-in-winter.md) | Open the front page on mountain snow in winter | Proposed (2026-12-27); extends ADR-153 and ADR-179: from December through April the storage summary opens on the snow page's percent of normal, seven-day change and history rank, from a small file the build writes |
 
 ## Relationship to the historical journal
 

@@ -31,6 +31,24 @@ function panelContents(suffix: string): string {
            They used to be written here as well, which left the state
            machine's own loading copy unreachable and free to drift. -->
       <div class="data-state" data-suffix="${suffix}" role="status" aria-live="polite"></div>
+      <!-- Mountain snow, ahead of storage in winter (ADR-182). Hidden until
+           the small file the build writes is in, on a past month, and from
+           May through November. -->
+      <section class="snow-now" aria-labelledby="snow-summary-${suffix}" hidden>
+        <h3 id="snow-summary-${suffix}" data-snow="heading">Mountain snow</h3>
+        <div class="summary">
+          <div class="summary-stat">
+            <span>Compared with normal</span><strong data-snow="percent">—</strong>
+            <small data-snow="percentNote">—</small>
+          </div>
+          <div class="summary-stat">
+            <span>Change in seven days</span><strong data-snow="week">—</strong>
+            <small data-snow="weekNote">—</small>
+          </div>
+          <p class="summary-week" data-snow="rank" hidden></p>
+        </div>
+        <a data-page-link="snow" href="./snow.html">Open the snowpack page</a>
+      </section>
       <section class="summary" aria-label="Current storage summary" hidden>
         <div class="summary-stat">
           <span data-value="storage-label">Storage</span><strong data-value="percent">—</strong>

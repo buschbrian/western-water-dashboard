@@ -125,6 +125,11 @@ interface DashboardReady {
    * opposed to the empty fallback a failed fetch leaves `stateFilter`
    * narrowing to run against with no boxes or place names behind it. */
   openingScopeResolved?: boolean;
+  /** The build's snow summary (ADR-182): whether its file is in. */
+  snowSummaryState?: "loading" | "ready" | "failed";
+  /** The percent of normal on screen, or null while the snow summary is
+   * hidden: out of winter, on a past month, or with no figure here. */
+  snowSummaryPercent?: number | null;
   /** The headline's percent full: the wider total, of today or of the
    * month on the slider. Unmoved by the analysis controls (ADR-095). */
   summaryPercent?: number | null;

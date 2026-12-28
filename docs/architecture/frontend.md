@@ -633,6 +633,17 @@ seasonal reservoirs only (ADR-179). It leaves out late readings, whose seven
 days ended in an earlier week. The line counts the reservoirs that report every
 day and disappears when the map shows a past month.
 
+**In winter the summary opens on mountain snow** (ADR-182). From December
+through April, `.snow-now` stands above the storage tiles with the state's snow
+as a percent of normal, its change over seven days, its history rank and a link
+to the snow page. `#map-summary` gains a line with the percent. The figures come
+from `data/snow-summary.json`, which `src/build/snow-summary.ts` writes into
+`dist/` with the snow page's own functions; the development server answers the
+same address. `src/state/snow-summary.ts` holds the months and the words. The
+file is fetched beside the reservoir data and never waited for. A past month, a
+state with no figure and a failed fetch all hide the section, and
+`__dashboardReady.snowSummaryState` tells the last apart.
+
 **The storage charts' weekly card follows every filter** (ADR-149). Its
 storage figures are made from the rows the table shows: both dominant switches
 and the drainage area, narrowed by the state, county, search, reporting and

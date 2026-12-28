@@ -45,6 +45,7 @@ const userTextFiles = [
   // The storage summary's comparison with normal, its filtered subtotal and
   // the phone's figures over the map, shared by the map and the charts.
   "src/state/storage-summary.ts",
+  "src/state/snow-summary.ts",
   "src/ui/shell.ts",
   "src/ui/shell-template.ts",
   // The map key and the twelve-month history: both were written against the

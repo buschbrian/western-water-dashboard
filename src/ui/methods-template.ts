@@ -212,7 +212,11 @@ export function methodsMarkup(search: string): string {
           <br />Its percent of normal uses the same rules as the page's other snow figures:
           the sites' snow water added up, over their normal added up. It is given only when
           the normal is one inch or more and the set holds at least half the sites in the
-          place.</dd>
+          place.
+          <br />From December through April, the storage map opens on these figures for the
+          chosen place. Its change in seven days is the mean of each site's change. It uses
+          only the sites with a value on both days. It is given only when at least half the
+          sites in the place have both.</dd>
         <dt>Soil moisture change</dt>
         <dd>The change in soil moisture over 7 days, in percentage points, at the same
           mountain sites. The Natural Resources Conservation Service measures the water in

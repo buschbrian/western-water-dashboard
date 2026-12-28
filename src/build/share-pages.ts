@@ -22,7 +22,7 @@ import { validateDroughtCoverage } from "../data/drought-validate";
 import { validateRiverPayload } from "../data/rivers-validate";
 
 const BASE = `https://${SITE_ADDRESS}`;
-const STATES = ["AZ", "CA", "CO", "ID", "MT", "NV", "NM", "OR", "UT", "WA", "WY"];
+export const STATES = ["AZ", "CA", "CO", "ID", "MT", "NV", "NM", "OR", "UT", "WA", "WY"];
 
 export interface SharePage {
   slug: string;

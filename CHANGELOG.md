@@ -20,6 +20,11 @@ carry their own `schema_version`, and the seasonal estimator carries its own
 
 ### Added
 
+- **Mountain snow on the front page in winter** (ADR-182). From December
+  through April the storage summary opens on snow as a percent of normal, its
+  change over seven days and its rank against earlier seasons, for the West or
+  the chosen state. The percent and the rank are the snow page's own.
+
 - The storage map summary gives the seven-day storage change for its place
   and counts the reservoirs that report every day (ADR-179). Where
   the place also holds steady pools or flood-control basins, the change is of

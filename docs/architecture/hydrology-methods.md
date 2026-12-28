@@ -506,6 +506,12 @@ An area is the mean of its full-record stations, at least
 
 ## Snow water against its own history
 
+**The front page's seven-day change** (ADR-182). `snowWeekChange` means each
+site's snow water on the headline's day minus its value seven days earlier,
+over the sites with both, rounded to a tenth of an inch. It needs
+`headlineFloor(placeSites, 2)` of them. A loss stays in the mean: snow water
+falls when snow melts, where a storm total leaves a falling station out.
+
 **Precipitation's rules, over snow water** (ADR-165).
 `tools/build_snow_history.py` runs the precipitation builder with `WTEQ`:
 the same 53 calendar steps, the same three-day substitution inside the water

@@ -24,7 +24,7 @@
     "share/targets.json", "share/ledger.json", "share/west.html", "share/west.png",
     "feed.xml", "feed.json", "weekly.html",
     "data/drought/usdm-current.geojson", "data/drought/usdm-huc6.json",
-    "data/snow/snowpack-wy2026.json",
+    "data/snow/snowpack-wy2026.json", "data/snow-summary.json",
     "data/storage-history/index.json", "data/storage-history/current.json",
     "data/assistant/places.json", "data/assistant/towns.json",
     "data/assistant/reservoirs.json", "data/assistant/snow.json",
