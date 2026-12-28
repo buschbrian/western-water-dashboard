@@ -472,6 +472,72 @@
         ],
         "source": "Source: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard)."
       }
+    },
+    {
+      "week": "2026-12-28",
+      "published": "2026-12-28T15:09:54.762Z",
+      "through": "2026-12-28",
+      "scope": "Storage covers 423 reservoirs, Lake Powell included, Lake Mead included.",
+      "notes": [
+        "These are changes over the last seven days.",
+        "Readings are from Nov 29, 2026 to Dec 28, 2026.",
+        "70 reservoirs have late readings.",
+        "Reservoir data file: Dec 28, 2026. Latest reservoir reading: Dec 28, 2026.",
+        "Snow measurements to Dec 28, 2026.",
+        "Drought map for Dec 22, 2026."
+      ],
+      "sourceDates": {
+        "storage": "2026-12-28T12:28:55+00:00",
+        "snow": "2026-12-28",
+        "drought": "2026-12-22"
+      },
+      "sections": [
+        {
+          "heading": "Reservoir storage — 423 reservoirs",
+          "lines": [
+            "The measured reservoirs gained 835,902 acre-feet between them.",
+            "Their seasonal storage moved from 45.3% full to 45.8%, up 0.6 points.",
+            "105 fell, 187 rose and 13 did not move.",
+            "This covers the 305 reservoirs that report every day. The other 118 report once a month and cannot show a weekly change."
+          ]
+        },
+        {
+          "heading": "The week's movers, same reservoirs",
+          "lines": [
+            "Largest fall by volume: Hungry Horse Lake fell 22,573 acre-feet, which is 0.7% of its own full level.",
+            "Largest rise by volume: Franklin D. Roosevelt Lake rose 351,160 acre-feet, which is 3.7% of its own full level.",
+            "Largest move for its own size: San Vicente rose 174,142 acre-feet, which is 71.1% of its own full level. That is 217.4% of what it held a week earlier."
+          ]
+        },
+        {
+          "heading": "Mountain snow, whole region — 536 reporting sites",
+          "lines": [
+            "Snow gained ground against normal: 85.7% of normal on Dec 20, 2026, 91.1% on Dec 27, 2026.",
+            "Measured across 536 sites with a fair value that day."
+          ]
+        },
+        {
+          "heading": "Drought, whole region — 75 drainage areas",
+          "lines": [
+            "The drought map for the week of Dec 22, 2026 was published on Dec 24, 2026.",
+            "The most severe class with land in it is exceptional drought (D4). 27 of 75 drainage areas have land in severe drought or worse.",
+            "8 areas lost some since Dec 15, 2026.",
+            "The largest change is Clearwater, down 72.9 points of its land at that class."
+          ]
+        }
+      ],
+      "caption": "Week ending Dec 28, 2026\n\nStorage covers 423 reservoirs, Lake Powell included, Lake Mead included.\n\nThese are changes over the last seven days.\n\nReadings are from Nov 29, 2026 to Dec 28, 2026.\n\n70 reservoirs have late readings.\n\nReservoir data file: Dec 28, 2026. Latest reservoir reading: Dec 28, 2026.\n\nSnow measurements to Dec 28, 2026.\n\nDrought map for Dec 22, 2026.\n\nReservoir storage — 423 reservoirs\n\nThe measured reservoirs gained 835,902 acre-feet between them.\n\nTheir seasonal storage moved from 45.3% full to 45.8%, up 0.6 points.\n\n105 fell, 187 rose and 13 did not move.\n\nThis covers the 305 reservoirs that report every day. The other 118 report once a month and cannot show a weekly change.\n\nThe week's movers, same reservoirs\n\nLargest fall by volume: Hungry Horse Lake fell 22,573 acre-feet, which is 0.7% of its own full level.\n\nLargest rise by volume: Franklin D. Roosevelt Lake rose 351,160 acre-feet, which is 3.7% of its own full level.\n\nLargest move for its own size: San Vicente rose 174,142 acre-feet, which is 71.1% of its own full level. That is 217.4% of what it held a week earlier.\n\nMountain snow, whole region — 536 reporting sites\n\nSnow gained ground against normal: 85.7% of normal on Dec 20, 2026, 91.1% on Dec 27, 2026.\n\nMeasured across 536 sites with a fair value that day.\n\nDrought, whole region — 75 drainage areas\n\nThe drought map for the week of Dec 22, 2026 was published on Dec 24, 2026.\n\nThe most severe class with land in it is exceptional drought (D4). 27 of 75 drainage areas have land in severe drought or worse.\n\n8 areas lost some since Dec 15, 2026.\n\nThe largest change is Clearwater, down 72.9 points of its land at that class.\n\nSource: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard).\n\nThis is a saved weekly summary. The live dashboard can show newer readings.",
+      "frame": {
+        "name": "Week ending Dec 28, 2026",
+        "figure": "+835,902 acre-feet",
+        "stored": "Net change over seven days",
+        "lines": [
+          "305 of 423 reservoirs reported a weekly change.",
+          "Snow: 91.1% of normal on Dec 27, 2026.",
+          "Drought map: Dec 22, 2026. All figures describe the whole region."
+        ],
+        "source": "Source: Data from several providers, shown on the Western Water Dashboard (buschbrian.github.io/western-water-dashboard)."
+      }
     }
   ]
 }
