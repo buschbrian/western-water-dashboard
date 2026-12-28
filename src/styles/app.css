@@ -325,6 +325,13 @@ arcgis-scale-bar {
  * "data ready" notice used to be. */
 .data-state[hidden] { display: none; }
 
+/* Mountain snow above storage, in winter (ADR-182). Its tiles are the
+ * storage summary's own, so the two read as one set of figures. */
+.snow-now { margin-block-end: 1.25rem; }
+.snow-now[hidden] { display: none; }
+.snow-now h3 { margin: 0 0 .5rem; font-size: var(--app-section-heading); }
+.snow-now a { display: inline-block; padding-block: .6rem; font-size: .875rem; }
+
 .summary {
   display: grid;
   grid-template-columns: 1fr 1fr;

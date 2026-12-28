@@ -256,8 +256,9 @@ export function pageLinksMarkup(current: PageId, search: string = ""): string {
  * first paint, which is worse than carrying nothing: a link that was right
  * when the page opened and is quietly wrong by the time it is clicked.
  *
- * Reads the ids the markup writes rather than a class, so a link this does
- * not know about is left alone instead of having a query appended to it.
+ * Reads the ids the markup writes, and the `data-page-link` a page puts on a
+ * link of its own to another page, so a link this does not know about is left
+ * alone instead of having a query appended to it.
  */
 export function updatePageLinks(search: string): void {
   for (const page of PAGES) {
@@ -265,5 +266,8 @@ export function updatePageLinks(search: string): void {
     for (const id of [`${page.id}-link`, `menu-${page.id}-link`]) {
       document.getElementById(id)?.setAttribute("href", linkHref(page.href, carried));
     }
+    document.querySelectorAll(`a[data-page-link="${page.id}"]`).forEach((link) => {
+      link.setAttribute("href", linkHref(page.href, carried));
+    });
   }
 }

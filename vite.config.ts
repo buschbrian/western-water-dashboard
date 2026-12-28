@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { writeSharePages } from "./src/build/share-pages";
+import { readSnowSummary, writeSnowSummary } from "./src/build/snow-summary";
 
 const root = process.cwd();
 const outDir = resolve(root, "dist");
@@ -95,6 +96,24 @@ function preserveRuntimeDataAndRedirects(): Plugin {
         if (!name.endsWith(".jpg")) await rm(resolve(photos, name), { recursive: true });
       }
       await writeSharePages(root, outDir);
+      await writeSnowSummary(root, outDir);
+    }
+  };
+}
+
+/** The build writes this file into dist/; the development server has no
+ * dist/, so it makes the same file when the front page asks (ADR-182). */
+function serveSnowSummary(): Plugin {
+  return {
+    name: "serve-snow-summary",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use("/data/snow-summary.json", (_request, response) => {
+        void readSnowSummary(root).then((summary) => {
+          response.setHeader("Content-Type", "application/json");
+          response.end(JSON.stringify(summary));
+        });
+      });
     }
   };
 }
@@ -129,5 +148,5 @@ export default defineConfig({
         .map((page) => [page.replace(/\.html$/, ""), resolve(root, page)]))
     }
   },
-  plugins: [preserveRuntimeDataAndRedirects()]
+  plugins: [preserveRuntimeDataAndRedirects(), serveSnowSummary()]
 });

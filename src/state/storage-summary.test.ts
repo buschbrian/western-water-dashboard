@@ -339,6 +339,15 @@ describe("the phone's summary over the map", () => {
     expect(none.lines[2]).toBe("Subtotal: 1 reservoir");
   });
 
+  it("adds mountain snow while the snow summary shows", () => {
+    const text = mapSummaryText({
+      place: "Utah", count: 60, percentFull: 33.4, percentOfNormal: 56.1, monthName: null,
+      subtotal: null, snowPercent: 91
+    });
+    expect(text.lines).toEqual(["Utah, 60 reservoirs", "33.4% full, 56.1% of normal",
+      "Mountain snow 91.0% of normal"]);
+  });
+
   it("says the figure is seasonal storage where the place holds other waters", () => {
     const text = mapSummaryText({
       place: "Middle Columbia", count: 11, percentFull: 12, percentOfNormal: null,

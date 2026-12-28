@@ -1,3 +1,4 @@
+import type { SnowSummaryText } from "../state/snow-summary";
 import type { DetailView } from "../state/detail";
 import { copyViewUrl } from "../state/share";
 import { describeDataState, type DataState } from "../state/shell";
@@ -862,6 +863,20 @@ export function setSummaryNote(name: "area-split" | "week", text: string | null)
   document.querySelectorAll<HTMLElement>(`[data-value="${name}"]`).forEach((element) => {
     element.hidden = text === null;
     element.textContent = text ?? "";
+  });
+}
+
+/** The winter snow summary above the storage figures, or nothing (ADR-182). */
+export function setSnowSummary(text: SnowSummaryText | null): void {
+  document.querySelectorAll<HTMLElement>(".snow-now").forEach((section) => {
+    section.hidden = text === null;
+    if (text === null) return;
+    for (const [name, value] of Object.entries(text)) {
+      const element = section.querySelector<HTMLElement>(`[data-snow="${name}"]`);
+      if (!element) continue;
+      element.textContent = value ?? "";
+      element.hidden = value === null;
+    }
   });
 }
 

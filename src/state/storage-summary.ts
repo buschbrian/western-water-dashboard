@@ -224,6 +224,9 @@ export interface MapSummaryInput {
   /** True when the area also holds steady pools or flood-control basins, so
    * the figure is its seasonal storage and says so (ADR-156). */
   seasonalOnly?: boolean;
+  /** Mountain snow as a percent of normal, while the front page's snow
+   * summary shows (ADR-182). */
+  snowPercent?: number | null;
 }
 
 function reservoirCount(count: number): string {
@@ -328,6 +331,9 @@ export function mapSummaryText(input: MapSummaryInput): MapSummaryText {
       ? full
       : `${full}, ${formatPercent(input.percentOfNormal)} of normal`;
   const lines = [first, second];
+  if (typeof input.snowPercent === "number") {
+    lines.push(`Mountain snow ${formatPercent(input.snowPercent)} of normal`);
+  }
   if (input.subtotal !== null) {
     const { count, percentFull } = input.subtotal;
     lines.push(`Subtotal: ${reservoirCount(count)}`

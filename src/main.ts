@@ -123,6 +123,7 @@ import {
   setSubtotal,
   setSummaryNote,
   setSummary,
+  setSnowSummary,
   setTableCaption,
   setTableRowOpen,
   wireCopyViewLinks,
@@ -132,6 +133,8 @@ import {
   wireTableRow
 } from "./ui/shell";
 import { updatePageLinks } from "./ui/page-header";
+import { loadSnowSummary } from "./data/snow-summary";
+import { describeSnowSummary, shownSnowPlace, type SnowSummary } from "./state/snow-summary";
 import { renderShell } from "./ui/shell-template";
 import { markSelectedInTable, renderTable } from "./ui/table";
 import { THEME_CHANGE_EVENT, wireTheme } from "./ui/theme";
@@ -310,6 +313,11 @@ const summaryStatus: {
   subtotal: false, subtotalReservoirs: 0, subtotalPercent: null, subtotalNormal: null
 };
 
+/** The build's snow figures (ADR-182), or null until they are in. */
+let snowSummary: SnowSummary | null = null;
+const snowStatus: { state: "loading" | "ready" | "failed"; percent: number | null } =
+  { state: "loading", percent: null };
+
 /** The headline, recomputed for whatever the scope control now includes. */
 function updateSummary(): void {
   const month = selectedMonth();
@@ -377,6 +385,12 @@ function updateSummary(): void {
   setSummaryNote("area-split", otherStorage.length ? otherStorage.join(" ")
     : month !== null && seasonalOnly ? PAST_MONTH_SEASONAL : null);
   setSummaryNote("week", describeStorageWeek(inScope, month));
+  /* The snow figures are the newest ones, so they leave with the newest
+   * reading when the slider goes to a past month. */
+  const snowPlace = month === null
+    ? shownSnowPlace(snowSummary, openingScope.selection.state) : null;
+  setSnowSummary(snowPlace && describeSnowSummary(snowPlace, place));
+  snowStatus.percent = snowPlace?.percent ?? null;
   setMapSummary(mapSummaryText({
     place: openingScope.selection.state === "all" ? "All states" : place,
     count: rollup.count,
@@ -385,7 +399,8 @@ function updateSummary(): void {
     monthName: month === null ? null : monthLabel(month),
     subtotal: subtotal === null ? null
       : { count: subtotal.count, percentFull: subtotal.percentFull },
-    seasonalOnly
+    seasonalOnly,
+    snowPercent: snowStatus.percent
   }));
 
   summaryStatus.percent = rollup.percentFull;
@@ -401,7 +416,8 @@ function updateSummary(): void {
 /* The summary's facts in the readiness signal, one field each. */
 function summaryReadiness(): Pick<DashboardReady,
   "summaryPercent" | "summaryNormal" | "summaryNormalBaseline" | "subtotalShown"
-  | "subtotalReservoirs" | "subtotalPercent" | "subtotalNormal"> {
+  | "subtotalReservoirs" | "subtotalPercent" | "subtotalNormal"
+  | "snowSummaryState" | "snowSummaryPercent"> {
   return {
     summaryPercent: summaryStatus.percent,
     summaryNormal: summaryStatus.normal,
@@ -409,7 +425,9 @@ function summaryReadiness(): Pick<DashboardReady,
     subtotalShown: summaryStatus.subtotal,
     subtotalReservoirs: summaryStatus.subtotalReservoirs,
     subtotalPercent: summaryStatus.subtotalPercent,
-    subtotalNormal: summaryStatus.subtotalNormal
+    subtotalNormal: summaryStatus.subtotalNormal,
+    snowSummaryState: snowStatus.state,
+    snowSummaryPercent: snowStatus.percent
   };
 }
 
@@ -1269,6 +1287,20 @@ if (!supportsDashboard(browserCapabilities())) {
    * is fixed, so it has no reason to wait on a fetch that may fail. A reader
    * looking at the loading state can already read what the map will mean. */
   document.querySelectorAll<HTMLElement>("[data-legend]").forEach(renderLegend);
+
+  /* A few kilobytes beside the reservoir payload, and never waited for: a
+   * failed or late file costs the page its snow lines and nothing else
+   * (ADR-182). Whichever arrives second draws the summary. */
+  void loadSnowSummary().then((summary) => {
+    snowSummary = summary;
+    snowStatus.state = "ready";
+  }, (error: unknown) => {
+    console.warn("The snow summary could not load:", error);
+    snowStatus.state = "failed";
+  }).then(() => {
+    if (window.__dashboardReady) window.__dashboardReady.snowSummaryState = snowStatus.state;
+    if (inScope.length > 0) updateSummary();
+  });
 
   /* The opening-scope rosters are fetched alongside the reservoir payload
    * and the map itself, not after either -- the owner's requirement is that

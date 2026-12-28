@@ -811,7 +811,7 @@ export function percentAmounts(point: CurvePoint): string | null {
 /* Two decimals under 10 inches. At one decimal a reader who divides the two
  * amounts gets a percent several points from the one shown: 1.04 over 1.36 is
  * 76%, and 1.0 over 1.4 is 71%. */
-function amountInches(value: number): string {
+export function amountInches(value: number): string {
   return value.toFixed(value < 10 ? 2 : 1);
 }
 
